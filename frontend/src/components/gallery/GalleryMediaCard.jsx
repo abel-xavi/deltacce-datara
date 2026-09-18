@@ -226,9 +226,9 @@ function ImageModal({ src, alt, onClose }) {
 function GalleryMediaImage({ media, label }) {
   const [isLoaded, setIsLoaded] = React.useState(false);
   const [isModalOpen, setIsModalOpen] = React.useState(false);
-  const deliveryUrl = buildCloudinaryDeliveryUrl(media.url, 'f_auto,q_auto:eco');
-  const hdUrl = buildCloudinaryDeliveryUrl(media.url, 'f_auto,q_auto:best');
-  const srcSet = buildCloudinaryImageSrcSet(media.url);
+  const deliveryUrl = media.local ? media.url : buildCloudinaryDeliveryUrl(media.url, 'f_auto,q_auto:eco');
+  const hdUrl = media.local ? media.url : buildCloudinaryDeliveryUrl(media.url, 'f_auto,q_auto:best');
+  const srcSet = media.local ? undefined : buildCloudinaryImageSrcSet(media.url);
 
   return (
     <>

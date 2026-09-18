@@ -6,6 +6,41 @@
   {
     "name": "Hackthon 2026",
     "tag": "hackthon_2026"
+  },
+  {
+    "name": "First Step",
+    "tag": "first_step",
+    "staticMedia": [
+      {
+        "id": "first-step-poster",
+        "url": "/assets/first-step-poster.png",
+        "local": true,
+        "type": "image",
+        "alt": "First Step event poster",
+        "aspectRatio": "768 / 1024"
+      },
+      {
+        "id": "first-commit-poster",
+        "url": "/assets/first-commit-poster.png",
+        "local": true,
+        "type": "image",
+        "alt": "First Commit workshop poster",
+        "aspectRatio": "768 / 1024"
+      },
+      {
+        "id": "github-workshop-poster",
+        "url": "/assets/github-workshop-poster.png",
+        "local": true,
+        "type": "image",
+        "alt": "Web Development and AI workshop poster",
+        "aspectRatio": "1080 / 1350"
+      }
+    ]
+  },
+  {
+    "name": "DELTA Inauguration",
+    "tag": "delta_inauguration",
+    "staticMedia": []
   }
 ]
 

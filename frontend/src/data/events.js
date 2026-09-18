@@ -3,7 +3,7 @@ export const events = [
     slug: 'agentic-ai-product-build-sprint',
     title: 'AGENTIC AI PRODUCT BUILD SPRINT',
     subtitle: 'Department of Computer Science and Engineering (Data Science)',
-    status: 'Sprint Active',
+    status: 'Completed',
     date: '8 August 2026 – 17 August 2026',
     submissionDeadline: '17 August 2026',
     location: 'Christ College of Engineering (Autonomous), Irinjalakuda',
@@ -11,6 +11,8 @@ export const events = [
     blurb: 'The Agentic AI Product Build Sprint is the flagship technical event of the Department of Computer Science and Engineering (Data Science), designed as a complete product-building journey. The event combined an industry-led Agentic AI workshop with a virtual product build sprint, giving participants the opportunity to learn emerging AI concepts, identify real-world problems, develop AI-powered solutions, and submit their final project.',
     audience: 'Students interested in Artificial Intelligence, Agentic AI, innovation, and product development',
     format: 'Offline Industry Workshop + Virtual Product Build Sprint',
+    teamPortal: true,
+    teamPortalClosed: true,
 
     formatDetails: [
       {
@@ -95,6 +97,25 @@ export const events = [
       { label: 'Final Submission', value: '17 August 2026' }
     ],
 
+    awards: [
+      {
+        title: 'First Prize',
+        team: 'Team MentoraX',
+        members: ['Alan Jaison (S3 CSDS)', 'Navaneeth K R (S3 CSDS)', 'Irine Milton (S5 CS)'],
+        project: 'MentoraX – Agentic AI Teacher Assistant',
+        description: 'An AI-powered teaching assistant that automates assignment evaluation, rubric-based grading, personalized feedback, result delivery, and class-level analytics while keeping teachers in control of final decisions.',
+        image: '/assets/agentic-ai-first-prize.png'
+      },
+      {
+        title: 'First Runner-Up',
+        team: 'Team InternX',
+        members: ['Jefin (S3 CS)', 'Trimil (S3 CSDS)', 'Vimal (S5 CS)'],
+        project: 'InternX – AI Internship Agent',
+        description: 'An autonomous AI agent that helps students discover suitable internships by analyzing profiles, checking eligibility, ranking opportunities, assisting with applications, and tracking their application journey.',
+        image: '/assets/agentic-ai-first-runner-up.png'
+      }
+    ],
+
     philosophy: 'Not Just a Hackathon. A Product Journey.',
 
     days: [
@@ -141,6 +162,102 @@ export const events = [
           }
         ]
       }
+    ]
+  },
+  {
+    slug: 'first-step',
+    title: 'FIRST STEP',
+    subtitle: 'DELTA presents a first-year learning series',
+    status: 'Completed',
+    date: '15 September – 23 September 2026',
+    location: 'Christ College of Engineering (Autonomous), Irinjalakuda',
+    tagline: 'A series of 3 workshops designed to help first-year students learn, explore, and build.',
+    blurb: 'FIRST STEP is a DELTA initiative for first-year students, created to build the skills, confidence, and curiosity needed to take their first steps into technology and innovation.',
+    audience: 'First-year students',
+    format: '3 Workshops',
+    poster: {
+      image: '/assets/first-step-poster.png',
+      alt: 'First Step event poster'
+    },
+    gallery: [
+      {
+        image: '/assets/first-commit-poster.png',
+        alt: 'First Commit workshop poster',
+        label: 'Workshop 01 / First Commit'
+      },
+      {
+        image: '/assets/github-workshop-poster.png',
+        alt: 'First Step workshop poster for Web Development and AI',
+        label: 'Workshop 02 / Web Development & AI'
+      }
+    ],
+    series: [
+      {
+        label: 'Workshop 01',
+        title: 'FIRST COMMIT',
+        date: '15 September 2026',
+        time: '2:30 PM – 3:30 PM',
+        description: 'An interactive introduction to Git and GitHub, designed to help first-year students take their first step into collaborative development.',
+        status: 'Completed'
+      },
+      {
+        label: 'Workshop 02',
+        title: 'WEB DEVELOPMENT & AI',
+        date: '23 September 2026',
+        time: '2:30 PM – 4:30 PM',
+        description: 'An interactive introduction to web development and AI, designed to help students turn ideas into working websites.',
+        status: 'Upcoming'
+      },
+      {
+        label: 'Workshop 03',
+        title: 'To be announced',
+        description: 'The third workshop in the First Step series will be announced soon.',
+        status: 'Upcoming'
+      }
+    ],
+    workshopOutcome: {
+      title: 'First Commit Workshop Outcome',
+      description: 'The first workshop introduced students to the foundations of collaborative development and gave them a practical starting point for working with Git and GitHub.',
+      topics: [
+        'Introduction to Git and version control',
+        'Getting started with GitHub',
+        'Creating and managing repositories',
+        'Commits, push, pull, and clone',
+        'Branches and basic GitHub collaboration',
+        'Building and managing a first repository'
+      ],
+      resourcePersons: ['Alen Babu — S3 CSDS', 'Sreehari C M — S3 CSDS']
+    },
+    overview: [
+      'FIRST STEP is curated by DELTA to empower first-year students with practical skills, confidence, and exposure to technology and innovation.',
+      'FIRST COMMIT marks the beginning of the series with a focused Git and GitHub workshop.'
+    ],
+    highlights: [
+      { label: 'Workshops', value: '3' },
+      { label: 'Audience', value: 'First Years' },
+      { label: 'First Workshop', value: 'Completed' }
+    ],
+    philosophy: 'Your first commit. Your first step. Your journey begins here.'
+  },
+  {
+    slug: 'delta-inauguration',
+    title: 'DELTA INAUGURATION',
+    subtitle: 'The beginning of the Data Oriented Thinkers’ Association',
+    status: 'Completed',
+    date: 'Completed before the Agentic AI results announcement',
+    location: 'Christ College of Engineering (Autonomous), Irinjalakuda',
+    tagline: 'The inauguration of DELTA, the student association for the Department of Computer Science and Engineering (Data Science).',
+    blurb: 'This event page will document the inauguration of DELTA and its beginning as a space for students to learn, build, collaborate, and explore data-oriented technology.',
+    audience: 'DELTA members, students, and faculty',
+    format: 'Inauguration Ceremony',
+    overview: [
+      'DELTA is the Data Oriented Thinkers’ Association of the Department of Computer Science and Engineering (Data Science) at Christ College of Engineering (Autonomous), Irinjalakuda.',
+      'The club inauguration has been completed and took place before the Agentic AI Product Build Sprint results were announced. Official event media can be added to the gallery when available.'
+    ],
+    highlights: [
+      { label: 'Event Type', value: 'Inauguration' },
+      { label: 'Department', value: 'CSDS' },
+      { label: 'Status', value: 'Completed' }
     ]
   }
 ];

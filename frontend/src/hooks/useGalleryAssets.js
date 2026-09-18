@@ -14,6 +14,14 @@ export function useGalleryAssets(events) {
     );
 
     events.forEach((event) => {
+      if (event.staticMedia) {
+        setEventStatesByTag((current) => ({
+          ...current,
+          [event.tag]: { status: 'loaded', assets: event.staticMedia, error: null },
+        }));
+        return;
+      }
+
       loadCloudinaryAssets(event.tag).then((result) => {
         if (!isMounted) {
           return;

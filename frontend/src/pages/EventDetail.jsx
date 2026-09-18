@@ -14,6 +14,7 @@ import {
   Layers,
   Target,
   Trophy,
+  CheckCircle2,
   Lock,
   Send,
   ShieldCheck,
@@ -80,13 +81,15 @@ export default function EventDetail() {
                     <CalendarDays className="w-3.5 h-3.5" />
                     {event.date}
                   </div>
-                  <Link
-                    to={`/events/${event.slug}/login`}
-                    className="inline-flex items-center gap-2 border border-indigo/20 bg-indigo hover:bg-indigo/90 text-white font-heading text-xs font-bold uppercase tracking-[0.18em] px-5 py-2 rounded-full shadow-sm hover:shadow transition-all duration-300"
-                  >
-                    <Lock className="w-3.5 h-3.5" />
-                    Team Login
-                  </Link>
+                  {event.teamPortal && !event.teamPortalClosed && (
+                    <Link
+                      to={`/events/${event.slug}/login`}
+                      className="inline-flex items-center gap-2 border border-indigo/20 bg-indigo hover:bg-indigo/90 text-white font-heading text-xs font-bold uppercase tracking-[0.18em] px-5 py-2 rounded-full shadow-sm hover:shadow transition-all duration-300"
+                    >
+                      <Lock className="w-3.5 h-3.5" />
+                      Team Login
+                    </Link>
+                  )}
                 </div>
               </div>
 
@@ -95,8 +98,122 @@ export default function EventDetail() {
               </p>
             </div>
 
+            {event.poster && (
+              <div className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] items-start">
+                <figure className="overflow-hidden rounded-3xl border border-indigo/10 bg-paper/70 shadow-md">
+                  <img src={event.poster.image} alt={event.poster.alt} className="w-full h-auto" />
+                </figure>
+                {event.gallery?.length > 0 && (
+                  <div className="space-y-3">
+                    <p className="font-heading text-[10px] text-teal font-bold uppercase tracking-[0.25em]">
+                      {"// WORKSHOP POSTERS"}
+                    </p>
+                    {event.gallery.map((item) => (
+                      <figure key={item.image} className="overflow-hidden rounded-3xl border border-indigo/10 bg-paper/70 shadow-md">
+                        <img src={item.image} alt={item.alt} className="w-full h-auto" />
+                        <figcaption className="px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider text-indigo">
+                          {item.label}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {event.series && (
+              <div className="border border-indigo/10 rounded-3xl p-6 bg-paper/70">
+                <h2 className="font-heading text-lg font-extrabold text-indigo uppercase tracking-wide mb-4">
+                  First Step Series
+                </h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {event.series.map((item) => (
+                    <div key={item.label} className="border border-indigo/10 rounded-2xl p-5 bg-paper/80">
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <span className="font-heading text-[10px] text-teal font-bold uppercase tracking-widest">
+                          {item.label}
+                        </span>
+                        <span className="font-heading text-[10px] text-signal font-bold uppercase tracking-widest">
+                          {item.status}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-base font-extrabold text-indigo uppercase mb-2">
+                        {item.title}
+                      </h3>
+                      {(item.date || item.time) && (
+                        <p className="font-heading text-xs text-signal uppercase tracking-wider mb-2">
+                          {[item.date, item.time].filter(Boolean).join(' / ')}
+                        </p>
+                      )}
+                      <p className="font-body text-sm text-ink/80 leading-relaxed">{item.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {event.workshopOutcome && (
+              <div className="border border-indigo/10 rounded-3xl p-6 bg-indigo/5">
+                <div className="flex items-center gap-2 mb-3">
+                  <CheckCircle2 className="w-5 h-5 text-teal" />
+                  <h2 className="font-heading text-lg font-extrabold text-indigo uppercase tracking-wide">
+                    {event.workshopOutcome.title}
+                  </h2>
+                </div>
+                <p className="font-body text-sm text-ink/80 leading-relaxed mb-5">
+                  {event.workshopOutcome.description}
+                </p>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {event.workshopOutcome.topics.map((topic) => (
+                    <div key={topic} className="flex items-start gap-3 border border-indigo/10 rounded-xl p-3.5 bg-paper/80">
+                      <CheckCircle2 className="w-4 h-4 text-signal mt-0.5 shrink-0" />
+                      <span className="font-body text-sm text-ink/85">{topic}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="font-body text-sm text-ink/80 leading-relaxed mt-5">
+                  <strong className="text-indigo">Resource persons:</strong> {event.workshopOutcome.resourcePersons.join(' | ')}
+                </p>
+              </div>
+            )}
+
+            {event.awards && (
+              <div className="border border-indigo/10 rounded-3xl p-6 bg-paper/70">
+                <div className="flex items-center gap-2 mb-5">
+                  <Trophy className="w-5 h-5 text-signal" />
+                  <h2 className="font-heading text-lg font-extrabold text-indigo uppercase tracking-wide">
+                    Sprint Results
+                  </h2>
+                </div>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {event.awards.map((award) => (
+                    <article key={award.team} className="overflow-hidden border border-indigo/10 rounded-2xl bg-paper/80">
+                      <img src={award.image} alt={`${award.team} - ${award.title}`} className="w-full h-auto" />
+                      <div className="p-5">
+                        <p className="font-heading text-[10px] text-signal font-bold uppercase tracking-[0.2em] mb-2">
+                          {award.title}
+                        </p>
+                        <h3 className="font-heading text-xl font-extrabold text-indigo uppercase tracking-wide mb-2">
+                          {award.team}
+                        </h3>
+                        <p className="font-body text-sm text-ink/80 leading-relaxed mb-3">
+                          <strong className="text-indigo">Members:</strong> {award.members.join(' · ')}
+                        </p>
+                        <p className="font-body text-sm text-ink/80 leading-relaxed mb-3">
+                          <strong className="text-indigo">Project:</strong> {award.project}
+                        </p>
+                        <p className="font-body text-sm text-ink/80 leading-relaxed">
+                          {award.description}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Prominent Team Submission Portal Banner */}
-            <div className="relative border-2 border-signal/40 bg-indigo/5 rounded-3xl p-8 shadow-md overflow-hidden">
+            {event.teamPortal && <div className="relative border-2 border-signal/40 bg-indigo/5 rounded-3xl p-8 shadow-md overflow-hidden">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
                 <div className="space-y-2 text-center md:text-left">
                   <div className="inline-flex items-center gap-2 text-signal font-heading text-[10px] font-bold uppercase tracking-[0.25em] bg-signal/10 border border-signal/20 px-3 py-1 rounded-full">
@@ -106,23 +223,32 @@ export default function EventDetail() {
                     TEAM SUBMISSION PORTAL
                   </h2>
                   <p className="font-body text-sm text-ink/80 max-w-xl">
-                    Submit your final project GitHub repository and presentation before the final deadline on <strong className="text-indigo">17 August 2026</strong>.
+                    {event.teamPortalClosed
+                      ? <>The submission deadline has passed. The portal is now closed and the final sprint results are published below.</>
+                      : <>Submit your final project GitHub repository and presentation before the final deadline on <strong className="text-indigo">17 August 2026</strong>.</>}
                   </p>
                 </div>
                 <div className="flex flex-col items-center md:items-end gap-3 shrink-0">
-                  <Link
-                    to={`/events/${event.slug}/login`}
-                    className="inline-flex items-center gap-2.5 bg-indigo hover:bg-indigo/90 text-white font-heading text-sm font-bold uppercase tracking-[0.2em] px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300"
-                  >
-                    <Lock className="w-4 h-4" />
-                    Team Login
-                  </Link>
+                  {event.teamPortalClosed ? (
+                    <span className="inline-flex items-center gap-2.5 bg-ink/20 text-ink/60 font-heading text-sm font-bold uppercase tracking-[0.2em] px-8 py-4 rounded-2xl">
+                      <Lock className="w-4 h-4" />
+                      Deadline Exceeded
+                    </span>
+                  ) : (
+                    <Link
+                      to={`/events/${event.slug}/login`}
+                      className="inline-flex items-center gap-2.5 bg-indigo hover:bg-indigo/90 text-white font-heading text-sm font-bold uppercase tracking-[0.2em] px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300"
+                    >
+                      <Lock className="w-4 h-4" />
+                      Team Login
+                    </Link>
+                  )}
                   <span className="font-heading text-[10px] text-ink/60 uppercase tracking-widest">
-                    Deadline: 17 August 2026
+                    {event.teamPortalClosed ? 'Submission portal closed' : 'Deadline: 17 August 2026'}
                   </span>
                 </div>
               </div>
-            </div>
+            </div>}
 
             {/* Event Information Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
