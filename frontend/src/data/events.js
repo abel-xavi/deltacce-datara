@@ -1,3 +1,37 @@
+const shortMonths = {
+  January: 'Jan',
+  February: 'Feb',
+  March: 'Mar',
+  April: 'Apr',
+  May: 'May',
+  June: 'Jun',
+  July: 'Jul',
+  August: 'Aug',
+  September: 'Sep',
+  October: 'Oct',
+  November: 'Nov',
+  December: 'Dec'
+};
+
+export function formatEventDate(value) {
+  if (!value || !/^\d+\s+\w+/.test(value)) {
+    return value;
+  }
+
+  const normalized = value.replace(/\s*[–—]\s*/g, ' - ');
+  const parts = normalized.split(' - ');
+  const first = parts[0].replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g, (month) => shortMonths[month]);
+  const second = parts[1]?.replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g, (month) => shortMonths[month]);
+
+  if (!second) {
+    return first;
+  }
+
+  const year = second.match(/\b\d{4}\b/)?.[0];
+  const firstWithYear = year && !/\b\d{4}\b/.test(first) ? `${first} ${year}` : first;
+  return `${firstWithYear} - ${second}`;
+}
+
 export const events = [
   {
     slug: 'agentic-ai-product-build-sprint',
@@ -171,10 +205,10 @@ export const events = [
     status: 'Completed',
     date: '15 September – 23 September 2026',
     location: 'Christ College of Engineering (Autonomous), Irinjalakuda',
-    tagline: 'A series of 3 workshops designed to help first-year students learn, explore, and build.',
+    tagline: 'A series of 3 workshops and 1 competition designed to help first-year students learn, explore, and build.',
     blurb: 'FIRST STEP is a DELTA initiative for first-year students, created to build the skills, confidence, and curiosity needed to take their first steps into technology and innovation.',
     audience: 'First-year students',
-    format: '3 Workshops',
+    format: '3 Workshops + 1 Competition',
     poster: {
       image: '/assets/first-step-poster.png',
       alt: 'First Step event poster'

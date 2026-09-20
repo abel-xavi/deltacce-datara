@@ -1,10 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SectionHeading from '../components/SectionHeading';
-import { events } from '../data/events';
+import { events, formatEventDate } from '../data/events';
 import { ArrowRight } from 'lucide-react';
 
 export default function Events() {
+  const orderedEvents = [...events].sort((a, b) => {
+    const order = ['agentic-ai-product-build-sprint', 'delta-inauguration', 'first-step'];
+    return order.indexOf(a.slug) - order.indexOf(b.slug);
+  });
+
   return (
     <div className="px-6">
       <div className="max-w-5xl mx-auto">
@@ -28,7 +33,7 @@ export default function Events() {
         <section className="mb-12 md:mb-20">
           <SectionHeading eyebrow="01 / HIGHLIGHTS" heading="Featured Events" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
-            {events.map((event) => (
+            {orderedEvents.map((event) => (
               <Link
                 key={event.slug}
                 to={`/events/${event.slug}`}
@@ -38,7 +43,7 @@ export default function Events() {
                   <span className="font-heading text-[10px] text-teal font-bold tracking-[0.25em] uppercase">
                     {event.status || 'Completed'}
                   </span>
-                  <span className="text-signal text-sm font-semibold">{event.date}</span>
+                  <span className="text-signal text-sm font-semibold text-right">{formatEventDate(event.date)}</span>
                 </div>
 
                 <div>

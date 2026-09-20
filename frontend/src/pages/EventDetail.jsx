@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { events } from '../data/events';
+import { events, formatEventDate } from '../data/events';
 import {
   ArrowLeft,
   CalendarDays,
@@ -79,7 +79,7 @@ export default function EventDetail() {
                   )}
                   <div className="inline-flex items-center gap-2 border border-signal/20 bg-signal/10 text-signal px-4 py-2 rounded-full text-xs font-bold font-heading uppercase tracking-wider">
                     <CalendarDays className="w-3.5 h-3.5" />
-                    {event.date}
+                    {formatEventDate(event.date)}
                   </div>
                   {event.teamPortal && !event.teamPortalClosed && (
                     <Link
@@ -474,7 +474,7 @@ export default function EventDetail() {
             )}
 
             {/* Day Resources Links */}
-            {event.days && event.days.length > 0 && (
+            {event.days && event.days.length > 0 && !event.series && (
               <div>
                 <h2 className="font-heading text-lg font-extrabold text-indigo uppercase tracking-wide mb-4">
                   Event Phases & Resources
