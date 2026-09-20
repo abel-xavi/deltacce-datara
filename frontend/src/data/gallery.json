@@ -4,8 +4,9 @@
     "tag": "event_agentic_ai"
   },
   {
-    "name": "Hackthon 2026",
-    "tag": "hackthon_2026"
+    "name": "DELTA Inauguration",
+    "tag": "delta_inauguration",
+    "staticMedia": []
   },
   {
     "name": "First Step",
@@ -47,7 +48,7 @@
         "local": true,
         "type": "video",
         "alt": "First Commit workshop glimpse",
-        "aspectRatio": "16 / 9"
+        "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-img-5837",
@@ -55,7 +56,7 @@
         "local": true,
         "type": "video",
         "alt": "First Commit workshop glimpse",
-        "aspectRatio": "16 / 9"
+        "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-img-5862",
@@ -63,7 +64,7 @@
         "local": true,
         "type": "video",
         "alt": "First Commit workshop glimpse",
-        "aspectRatio": "16 / 9"
+        "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-img-5863",
@@ -71,7 +72,7 @@
         "local": true,
         "type": "video",
         "alt": "First Commit workshop glimpse",
-        "aspectRatio": "16 / 9"
+        "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-overview",
@@ -82,11 +83,6 @@
         "aspectRatio": "9 / 16"
       }
     ]
-  },
-  {
-    "name": "DELTA Inauguration",
-    "tag": "delta_inauguration",
-    "staticMedia": []
   }
 ]
 
