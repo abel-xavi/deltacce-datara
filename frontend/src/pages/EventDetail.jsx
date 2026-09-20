@@ -128,7 +128,11 @@ export default function EventDetail() {
                 </h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {event.series.map((item) => (
-                    <div key={item.label} className="border border-indigo/10 rounded-2xl p-5 bg-paper/80">
+                    <Link
+                      key={item.label}
+                      to={`/events/${event.slug}/${item.slug}`}
+                      className="group border border-indigo/10 rounded-2xl p-5 bg-paper/80 hover:border-signal/30 hover:-translate-y-1 transition-all duration-300"
+                    >
                       <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="font-heading text-[10px] text-teal font-bold uppercase tracking-widest">
                           {item.label}
@@ -137,7 +141,7 @@ export default function EventDetail() {
                           {item.status}
                         </span>
                       </div>
-                      <h3 className="font-heading text-base font-extrabold text-indigo uppercase mb-2">
+                      <h3 className="font-heading text-base font-extrabold text-indigo uppercase mb-2 group-hover:text-signal transition-colors">
                         {item.title}
                       </h3>
                       {(item.date || item.time) && (
@@ -146,7 +150,7 @@ export default function EventDetail() {
                         </p>
                       )}
                       <p className="font-body text-sm text-ink/80 leading-relaxed">{item.description}</p>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>

@@ -113,6 +113,22 @@ export default function EventDay() {
               {day.summary}
             </p>
 
+            {day.workshopMedia?.type === 'video' && (
+              <section className="border border-indigo/10 rounded-3xl p-6 bg-paper/70 mb-8">
+                <p className="font-heading text-[10px] text-teal font-bold uppercase tracking-[0.25em] mb-4">
+                  {"// WORKSHOP GLIMPSE"}
+                </p>
+                <video
+                  src={day.workshopMedia.src}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={day.workshopMedia.alt}
+                  className="w-full max-h-[70vh] rounded-2xl border border-indigo/10 bg-ink object-contain"
+                />
+              </section>
+            )}
+
             <div className="space-y-6">
               {day.sections?.map((section, index) => renderSection(section, index))}
             </div>

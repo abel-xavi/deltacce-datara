@@ -188,13 +188,14 @@ export const events = [
       {
         image: '/assets/github-workshop-poster.png',
         alt: 'First Step workshop poster for Web Development and AI',
-        label: 'Workshop 02 / Web Development & AI'
+        label: 'Workshop 02 / First Prompt'
       }
     ],
     series: [
       {
         label: 'Workshop 01',
         title: 'FIRST COMMIT',
+        slug: 'first-commit',
         date: '15 September 2026',
         time: '2:30 PM – 3:30 PM',
         description: 'An interactive introduction to Git and GitHub, designed to help first-year students take their first step into collaborative development.',
@@ -202,7 +203,8 @@ export const events = [
       },
       {
         label: 'Workshop 02',
-        title: 'WEB DEVELOPMENT & AI',
+        title: 'FIRST PROMPT',
+        slug: 'first-prompt',
         date: '23 September 2026',
         time: '2:30 PM – 4:30 PM',
         description: 'An interactive introduction to web development and AI, designed to help students turn ideas into working websites.',
@@ -210,34 +212,89 @@ export const events = [
       },
       {
         label: 'Workshop 03',
-        title: 'To be announced',
+        title: 'To Be Announced',
+        slug: 'workshop-03',
         description: 'The third workshop in the First Step series will be announced soon.',
+        status: 'Upcoming'
+      },
+      {
+        label: 'Competition',
+        title: 'FIRST STEP COMPETITION',
+        slug: 'first-step-competition',
+        description: 'The First Step series competition will be announced soon.',
         status: 'Upcoming'
       }
     ],
-    workshopOutcome: {
-      title: 'First Commit Workshop Outcome',
-      description: 'The first workshop introduced students to the foundations of collaborative development and gave them a practical starting point for working with Git and GitHub.',
-      topics: [
-        'Introduction to Git and version control',
-        'Getting started with GitHub',
-        'Creating and managing repositories',
-        'Commits, push, pull, and clone',
-        'Branches and basic GitHub collaboration',
-        'Building and managing a first repository'
-      ],
-      resourcePersons: ['Alen Babu — S3 CSDS', 'Sreehari C M — S3 CSDS']
-    },
     overview: [
       'FIRST STEP is curated by DELTA to empower first-year students with practical skills, confidence, and exposure to technology and innovation.',
       'FIRST COMMIT marks the beginning of the series with a focused Git and GitHub workshop.'
     ],
     highlights: [
       { label: 'Workshops', value: '3' },
+      { label: 'Competition', value: '1' },
       { label: 'Audience', value: 'First Years' },
       { label: 'First Workshop', value: 'Completed' }
     ],
-    philosophy: 'Your first commit. Your first step. Your journey begins here.'
+    philosophy: 'Your first commit. Your first step. Your journey begins here.',
+    days: [
+      {
+        slug: 'first-commit',
+        label: 'Workshop 01',
+        title: 'FIRST COMMIT',
+        summary: 'An interactive introduction to Git and GitHub, designed to help first-year students take their first step into collaborative development.',
+        workshopMedia: {
+          type: 'video',
+          src: '/assets/first-commit/lv_0_20260916213504.mp4',
+          alt: 'First Commit workshop overview'
+        },
+        sections: [
+          {
+            title: 'Workshop Outcome',
+            type: 'checklist',
+            items: [
+              'Introduction to Git and version control',
+              'Getting started with GitHub',
+              'Creating and managing repositories',
+              'Commits, push, pull, and clone',
+              'Branches and basic GitHub collaboration',
+              'Building and managing a first repository'
+            ]
+          },
+          {
+            title: 'Resource Persons',
+            type: 'paragraph',
+            items: ['Alen Babu — S3 CSDS', 'Sreehari C M — S3 CSDS']
+          }
+        ]
+      },
+      {
+        slug: 'first-prompt',
+        label: 'Workshop 02',
+        title: 'FIRST PROMPT',
+        summary: 'An interactive introduction to web development and AI, designed to help students turn ideas into working websites.',
+        sections: [
+          { title: 'Details', type: 'paragraph', items: ['23 September 2026', '2:30 PM – 4:30 PM', 'Status: Upcoming'] }
+        ]
+      },
+      {
+        slug: 'workshop-03',
+        label: 'Workshop 03',
+        title: 'TO BE ANNOUNCED',
+        summary: 'The third workshop in the First Step series will be announced soon.',
+        sections: [
+          { title: 'Details', type: 'paragraph', items: ['More details will be announced soon.'] }
+        ]
+      },
+      {
+        slug: 'first-step-competition',
+        label: 'Competition',
+        title: 'FIRST STEP COMPETITION',
+        summary: 'A competition connected to the First Step learning series will be announced soon.',
+        sections: [
+          { title: 'Details', type: 'paragraph', items: ['Competition format and dates will be announced soon.'] }
+        ]
+      }
+    ]
   },
   {
     slug: 'delta-inauguration',
