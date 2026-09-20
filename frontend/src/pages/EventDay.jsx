@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, BookOpen, CheckCircle2, Compass, Sparkles } from 'lucide-react';
 import { events } from '../data/events';
+import { buildCloudinaryDeliveryUrl } from '../utils/cloudinary';
 
 function WorkshopVideo({ media }) {
   const videoRef = React.useRef(null);
@@ -11,7 +12,7 @@ function WorkshopVideo({ media }) {
     <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-indigo/10 bg-ink shadow-md aspect-[9/16]">
       <video
         ref={videoRef}
-        src={media.src}
+        src={buildCloudinaryDeliveryUrl(media.src, 'f_auto,q_auto:eco')}
         muted
         loop
         playsInline
@@ -145,7 +146,25 @@ export default function EventDay() {
                 <p className="font-heading text-[10px] text-teal font-bold uppercase tracking-[0.25em] mb-4">
                   {"// WORKSHOP GLIMPSE"}
                 </p>
-                <WorkshopVideo media={day.workshopMedia} />
+                <div className="grid items-start gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+                  {day.poster && (
+                    <figure className="overflow-hidden rounded-2xl border border-indigo/10 bg-paper shadow-md">
+                      <img src={day.poster.image} alt={day.poster.alt} className="w-full h-auto" />
+                    </figure>
+                  )}
+                  <WorkshopVideo media={day.workshopMedia} />
+                </div>
+              </section>
+            )}
+
+            {day.poster && !day.workshopMedia && (
+              <section className="border border-indigo/10 rounded-3xl p-6 bg-paper/70 mb-8">
+                <p className="font-heading text-[10px] text-teal font-bold uppercase tracking-[0.25em] mb-4">
+                  {"// WORKSHOP POSTER"}
+                </p>
+                <figure className="mx-auto max-w-md overflow-hidden rounded-2xl border border-indigo/10 bg-paper shadow-md">
+                  <img src={day.poster.image} alt={day.poster.alt} className="w-full h-auto" />
+                </figure>
               </section>
             )}
 

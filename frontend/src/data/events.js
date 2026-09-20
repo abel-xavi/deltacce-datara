@@ -276,6 +276,10 @@ export const events = [
         label: 'Workshop 01',
         title: 'FIRST COMMIT',
         summary: 'An interactive introduction to Git and GitHub, designed to help first-year students take their first step into collaborative development.',
+        poster: {
+          image: 'https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881186/xjsxgwgmksby7jcewqyp.png',
+          alt: 'First Commit workshop poster'
+        },
         workshopMedia: {
           type: 'video',
           src: 'https://res.cloudinary.com/dt9kum1nb/video/upload/v1789881238/l4uwpug4mmghx8cw2cqv.mp4',
@@ -306,6 +310,10 @@ export const events = [
         label: 'Workshop 02',
         title: 'FIRST PROMPT',
         summary: 'An interactive introduction to web development and AI, designed to help students turn ideas into working websites.',
+        poster: {
+          image: '/assets/github-workshop-poster.png',
+          alt: 'First Prompt workshop poster'
+        },
         sections: [
           { title: 'Details', type: 'paragraph', items: ['23 September 2026', '2:30 PM – 4:30 PM', 'Status: Upcoming'] }
         ]
