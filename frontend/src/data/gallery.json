@@ -38,6 +38,52 @@
     ]
   },
   {
+    "name": "First Commit",
+    "tag": "first_commit",
+    "staticMedia": [
+      {
+        "id": "first-commit-img-5831",
+        "url": "/assets/first-commit/IMG_5831.MOV",
+        "local": true,
+        "type": "video",
+        "alt": "First Commit workshop glimpse",
+        "aspectRatio": "16 / 9"
+      },
+      {
+        "id": "first-commit-img-5837",
+        "url": "/assets/first-commit/IMG_5837.MOV",
+        "local": true,
+        "type": "video",
+        "alt": "First Commit workshop glimpse",
+        "aspectRatio": "16 / 9"
+      },
+      {
+        "id": "first-commit-img-5862",
+        "url": "/assets/first-commit/IMG_5862.MOV",
+        "local": true,
+        "type": "video",
+        "alt": "First Commit workshop glimpse",
+        "aspectRatio": "16 / 9"
+      },
+      {
+        "id": "first-commit-img-5863",
+        "url": "/assets/first-commit/IMG_5863.MOV",
+        "local": true,
+        "type": "video",
+        "alt": "First Commit workshop glimpse",
+        "aspectRatio": "16 / 9"
+      },
+      {
+        "id": "first-commit-overview",
+        "url": "/assets/first-commit/lv_0_20260916213504.mp4",
+        "local": true,
+        "type": "video",
+        "alt": "First Commit workshop overview",
+        "aspectRatio": "9 / 16"
+      }
+    ]
+  },
+  {
     "name": "DELTA Inauguration",
     "tag": "delta_inauguration",
     "staticMedia": []
