@@ -104,7 +104,7 @@ export const events = [
     resourcePerson: {
       name: 'Mr. Alosh Denny',
       role: 'AI Consultant / AGI Developer',
-      image: '/assets/resource_person.jpg',
+      image: 'https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881195/v4zlxc1fuymtqaer6ess.jpg',
       bio: 'Mr. Alosh Denny is an AI/AGI developer from Thrissur, Kerala, with expertise spanning Embedded IoT, Robotics, and Generative AI.',
       highlights: [
         'NVIDIA Certified Associate in AI Infrastructure & Operations with experience working with emerging AI technologies and large-scale AI models.',
@@ -138,7 +138,7 @@ export const events = [
         members: ['Alan Jaison (S3 CSDS)', 'Navaneeth K R (S3 CSDS)', 'Irine Milton (S5 CS)'],
         project: 'MentoraX – Agentic AI Teacher Assistant',
         description: 'An AI-powered teaching assistant that automates assignment evaluation, rubric-based grading, personalized feedback, result delivery, and class-level analytics while keeping teachers in control of final decisions.',
-        image: '/assets/agentic-ai-first-prize.png'
+        image: 'https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881177/fgxechuc2wqjosihstxu.png'
       },
       {
         title: 'First Runner-Up',
@@ -146,7 +146,7 @@ export const events = [
         members: ['Jefin (S3 CS)', 'Trimil (S3 CSDS)', 'Vimal (S5 CS)'],
         project: 'InternX – AI Internship Agent',
         description: 'An autonomous AI agent that helps students discover suitable internships by analyzing profiles, checking eligibility, ranking opportunities, assisting with applications, and tracking their application journey.',
-        image: '/assets/agentic-ai-first-runner-up.png'
+        image: 'https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881177/reb9witvyp64yutvz5gh.png'
       }
     ],
 
@@ -210,12 +210,12 @@ export const events = [
     audience: 'First-year students',
     format: '3 Workshops + 1 Competition',
     poster: {
-      image: '/assets/first-step-poster.png',
+      image: 'https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881186/cbakcnpcem6fd0ogjaug.png',
       alt: 'First Step event poster'
     },
     gallery: [
       {
-        image: '/assets/first-commit-poster.png',
+        image: 'https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881186/xjsxgwgmksby7jcewqyp.png',
         alt: 'First Commit workshop poster',
         label: 'Workshop 01 / First Commit'
       },
@@ -278,7 +278,7 @@ export const events = [
         summary: 'An interactive introduction to Git and GitHub, designed to help first-year students take their first step into collaborative development.',
         workshopMedia: {
           type: 'video',
-          src: '/assets/first-commit/lv_0_20260916213504.mp4',
+          src: 'https://res.cloudinary.com/dt9kum1nb/video/upload/v1789881238/l4uwpug4mmghx8cw2cqv.mp4',
           alt: 'First Commit workshop overview'
         },
         sections: [

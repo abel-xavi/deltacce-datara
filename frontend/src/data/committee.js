@@ -5,7 +5,7 @@ export const committeeData = {
       name: "Ms. Rinsu Aravind",
       role: "HOD, Data Science Department",
       department: "Data Science & Computer Engineering",
-      driveId: "/assets/rinsu_aravind.png",
+      driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881197/nnio8guuzjx2ivlksfk1.jpg",
       bio: "Head of Data Science Department, guiding DELTA's operations and bridging student innovations with department milestones.",
       socials: {
         linkedin: "https://linkedin.com",
@@ -17,7 +17,7 @@ export const committeeData = {
       name: "Ms. Noufala T S",
       role: "Faculty Coordinator",
       department: "Data Science & Computer Engineering",
-      driveId: "/assets/noufala_ts.png",
+      driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881193/bwf6xsqxlwx2f1pegrfb.jpg",
       bio: "Faculty Coordinator, guiding DELTA's events, student mentoring, and executive execution.",
       socials: {
         linkedin: "https://linkedin.com",
@@ -64,7 +64,7 @@ export const committeeData = {
       name: "George",
       role: "Treasurer",
       batch: "S3 CSDS",
-      driveId: "/assets/george.png",
+      driveId: "https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881341/cw0y1ztm7au2uuqolsgq.jpg",
       socials: {
         linkedin: "https://linkedin.com",
         instagram: "https://instagram.com"

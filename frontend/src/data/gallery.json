@@ -14,16 +14,14 @@
     "staticMedia": [
       {
         "id": "first-step-poster",
-        "url": "/assets/first-step-poster.png",
-        "local": true,
+        "url": "https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881186/cbakcnpcem6fd0ogjaug.png",
         "type": "image",
         "alt": "First Step event poster",
         "aspectRatio": "768 / 1024"
       },
       {
         "id": "first-commit-poster",
-        "url": "/assets/first-commit-poster.png",
-        "local": true,
+        "url": "https://res.cloudinary.com/dt9kum1nb/image/upload/v1789881186/xjsxgwgmksby7jcewqyp.png",
         "type": "image",
         "alt": "First Commit workshop poster",
         "aspectRatio": "768 / 1024"
@@ -44,40 +42,35 @@
     "staticMedia": [
       {
         "id": "first-commit-img-5831",
-        "url": "/assets/first-commit/IMG_5831.MOV",
-        "local": true,
+        "url": "https://res.cloudinary.com/dt9kum1nb/video/upload/v1789881230/pemkb3aabemlp3irczyk.mov",
         "type": "video",
         "alt": "First Commit workshop glimpse",
         "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-img-5837",
-        "url": "/assets/first-commit/IMG_5837.MOV",
-        "local": true,
+        "url": "https://res.cloudinary.com/dt9kum1nb/video/upload/v1789881233/kxw1sf06bkpvbv7mcq2m.mov",
         "type": "video",
         "alt": "First Commit workshop glimpse",
         "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-img-5862",
-        "url": "/assets/first-commit/IMG_5862.MOV",
-        "local": true,
+        "url": "https://res.cloudinary.com/dt9kum1nb/video/upload/v1789881222/ffcglp3d8kftwki6no7z.mov",
         "type": "video",
         "alt": "First Commit workshop glimpse",
         "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-img-5863",
-        "url": "/assets/first-commit/IMG_5863.MOV",
-        "local": true,
+        "url": "https://res.cloudinary.com/dt9kum1nb/video/upload/v1789881222/helee4zgoujjbr9fpavm.mov",
         "type": "video",
         "alt": "First Commit workshop glimpse",
         "aspectRatio": "9 / 16"
       },
       {
         "id": "first-commit-overview",
-        "url": "/assets/first-commit/lv_0_20260916213504.mp4",
-        "local": true,
+        "url": "https://res.cloudinary.com/dt9kum1nb/video/upload/v1789881238/l4uwpug4mmghx8cw2cqv.mp4",
         "type": "video",
         "alt": "First Commit workshop overview",
         "aspectRatio": "9 / 16"
