@@ -7,7 +7,7 @@ function GalleryMediaVideo({ media, label, scrollRootRef, canAutoplay }) {
   const isVisibleRef = React.useRef(false);
   const [isLoaded, setIsLoaded] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
-  const videoUrl = buildCloudinaryDeliveryUrl(media.url, 'f_auto,q_auto:eco');
+  const videoUrl = media.local ? media.url : buildCloudinaryDeliveryUrl(media.url, 'f_auto,q_auto:eco');
 
   const isHoverDevice = () =>
     typeof window !== 'undefined' &&

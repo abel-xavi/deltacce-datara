@@ -3,6 +3,33 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, BookOpen, CheckCircle2, Compass, Sparkles } from 'lucide-react';
 import { events } from '../data/events';
 
+function WorkshopVideo({ media }) {
+  const videoRef = React.useRef(null);
+  const isHoverDevice = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  return (
+    <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-indigo/10 bg-ink shadow-md aspect-[9/16]">
+      <video
+        ref={videoRef}
+        src={media.src}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={media.alt}
+        onMouseEnter={() => isHoverDevice() && videoRef.current?.play().catch(() => {})}
+        onMouseLeave={() => isHoverDevice() && videoRef.current?.pause()}
+        onClick={() => {
+          if (isHoverDevice() || !videoRef.current) return;
+          if (videoRef.current.paused) videoRef.current.play().catch(() => {});
+          else videoRef.current.pause();
+        }}
+        className="h-full w-full cursor-pointer object-contain"
+      />
+    </div>
+  );
+}
+
 function renderSection(section, index) {
   if (section.type === 'checklist') {
     return (
@@ -118,14 +145,7 @@ export default function EventDay() {
                 <p className="font-heading text-[10px] text-teal font-bold uppercase tracking-[0.25em] mb-4">
                   {"// WORKSHOP GLIMPSE"}
                 </p>
-                <video
-                  src={day.workshopMedia.src}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  aria-label={day.workshopMedia.alt}
-                  className="w-full max-h-[70vh] rounded-2xl border border-indigo/10 bg-ink object-contain"
-                />
+                <WorkshopVideo media={day.workshopMedia} />
               </section>
             )}
 
