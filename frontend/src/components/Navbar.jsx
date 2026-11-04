@@ -13,6 +13,7 @@ import {
   Users,
   X,
   Images,
+  Sparkles,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -125,7 +126,7 @@ function DesktopNavItem({ item, active }) {
     <NavLink
       to={item.path}
       end={item.path === '/'}
-      className="group relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
+      className="group relative inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 lg:px-3.5 lg:py-2 text-xs lg:text-[13px] font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
       style={{
         color: active ? COLORS.active : COLORS.inactive,
         borderColor: active ? 'rgba(255,85,0,0.22)' : 'transparent',
@@ -151,7 +152,7 @@ function MoreButton({ open, active, onToggle }) {
       aria-expanded={open}
       aria-haspopup="menu"
       onClick={onToggle}
-      className="group relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
+      className="group relative inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 lg:px-3.5 lg:py-2 text-xs lg:text-[13px] font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
       style={{
         color: active ? COLORS.active : COLORS.inactive,
         borderColor: active ? 'rgba(255,85,0,0.22)' : 'transparent',
@@ -170,7 +171,7 @@ function MoreButton({ open, active, onToggle }) {
   );
 }
 
-function MobileMenuPanel({ open, pathname, onNavigate, onClose }) {
+function MobileMenuPanel({ open, pathname, onNavigate, onClose, onDataraClick }) {
   return (
     <AnimatePresence>
       {open && (
@@ -215,6 +216,44 @@ function MobileMenuPanel({ open, pathname, onNavigate, onClose }) {
               </div>
 
               <nav aria-label="Mobile" className="grid max-h-[70vh] grid-cols-2 gap-2.5 overflow-y-auto p-3">
+                <button
+                  type="button"
+                  aria-current={pathname.startsWith('/datara') || pathname.startsWith('/pre-events') ? 'page' : undefined}
+                  onClick={() => {
+                    onClose();
+                    if (onDataraClick) {
+                      onDataraClick();
+                    } else {
+                      onNavigate('/datara');
+                    }
+                  }}
+                  className="col-span-2 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors duration-200"
+                  style={{
+                    color: pathname.startsWith('/datara') || pathname.startsWith('/pre-events') ? COLORS.active : COLORS.brand,
+                    borderColor: pathname.startsWith('/datara') || pathname.startsWith('/pre-events') ? 'rgba(255,85,0,0.40)' : 'rgba(255,85,0,0.25)',
+                    background: pathname.startsWith('/datara') || pathname.startsWith('/pre-events') ? 'rgba(255,85,0,0.12)' : 'rgba(255,85,0,0.06)',
+                    boxShadow: FEATURED_SHADOW,
+                  }}
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-signal/30 bg-white/90"
+                    >
+                      <Sparkles strokeWidth={2.1} className="h-5 w-5 text-signal" />
+                    </span>
+                    <div>
+                      <span className="font-datara font-bold text-sm tracking-wide block uppercase">
+                        Datara 27
+                      </span>
+                      <span className="font-body text-[11px] text-ink/60">
+                        Hackathon Pre-Events
+                      </span>
+                    </div>
+                  </div>
+                  <span className="font-heading text-[10px] text-signal font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-signal/25 bg-signal/10">
+                    Pre-Events
+                  </span>
+                </button>
                 {MOBILE_ITEMS.map((item, index) => {
                   const active = pathMatches(pathname, item.path);
                   const Icon = item.icon;
@@ -274,7 +313,7 @@ function MobileMenuPanel({ open, pathname, onNavigate, onClose }) {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ onDataraClick }) {
   const [desktopMoreOpen, setDesktopMoreOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -368,11 +407,36 @@ export default function Navbar() {
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-transparent">
       <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 pt-3 sm:px-6 lg:px-8">
-        <BrandLink />
+        <div className="flex shrink-0 items-center md:w-36">
+          <BrandLink />
+        </div>
 
-        <div className="hidden md:flex md:ml-auto">
+        <div className="hidden md:flex md:items-center md:justify-center md:gap-2.5 flex-1">
+          {/* Datara 26 pill integrated in the circled location */}
+          <NavLink
+            to="/datara"
+            onClick={(e) => {
+              if (onDataraClick) {
+                e.preventDefault();
+                onDataraClick();
+              }
+            }}
+            className={({ isActive }) =>
+              `group relative inline-flex items-center gap-2 rounded-full border px-3 py-1.5 lg:px-3.5 lg:py-2 text-xs lg:text-[13px] font-datara font-bold uppercase tracking-wider transition-all duration-200 select-none shrink-0 ${
+                isActive || pathname.startsWith('/datara') || pathname.startsWith('/pre-events')
+                  ? 'border-signal/50 bg-signal/15 text-signal shadow-sm'
+                  : 'border-white/40 bg-white/85 text-indigo hover:border-signal/30 hover:text-signal hover:bg-white shadow-[0_2px_10px_-6px_rgba(14,48,97,0.20)]'
+              }`
+            }
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-signal"></span>
+            </span>
+            <span>Datara 27</span>
+          </NavLink>
           <div
-            className="relative flex items-center gap-1 rounded-full border px-2 py-1.5"
+            className="relative flex items-center gap-0.5 lg:gap-1 rounded-full border px-1.5 py-1 lg:px-2 lg:py-1.5"
             style={{
               borderColor: COLORS.border,
               background: 'rgba(255,255,255,0.85)',
@@ -437,6 +501,8 @@ export default function Navbar() {
           </div>
         </div>
 
+        <div className="hidden md:block md:w-36 shrink-0 pointer-events-none" aria-hidden="true" />
+
         <div className="flex md:hidden">
           <button
             type="button"
@@ -462,6 +528,7 @@ export default function Navbar() {
           pathname={pathname}
           onNavigate={navigate}
           onClose={() => setMobileMenuOpen(false)}
+          onDataraClick={onDataraClick}
         />
       </div>
     </header>
