@@ -1,0 +1,45 @@
+/* Scoped DATARA '27 Design System Tokens & Utilities */
+.datara-root {
+  --datara-purple: #48116D;
+  --datara-magenta: #D81B81;
+  --datara-lime: #C7F23B;
+  --datara-yellow: #FFBC38;
+  --datara-sky: #64C7ED;
+  --datara-turquoise: #00C5C2;
+  --datara-offwhite: #FAF8F5;
+  --datara-lavender: #EAE5F0;
+  --datara-ink: #171717;
+
+  background-color: var(--datara-offwhite);
+  color: var(--datara-ink);
+  font-family: 'Manrope', sans-serif;
+}
+
+.datara-root h1,
+.datara-root h2,
+.datara-root h3,
+.datara-root h4,
+.datara-heading {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Smooth focus rings for keyboard accessibility */
+.datara-root a:focus-visible,
+.datara-root button:focus-visible,
+.datara-root input:focus-visible,
+.datara-root textarea:focus-visible,
+.datara-root select:focus-visible {
+  outline: 2px solid var(--datara-magenta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datara-root *,
+  .datara-root *::before,
+  .datara-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

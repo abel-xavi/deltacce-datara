@@ -20,6 +20,7 @@ import EventLogin from './pages/EventLogin';
 import TeamDashboard from './pages/TeamDashboard';
 import EventAdminDashboard from './pages/EventAdminDashboard';
 import Contact from './pages/Contact';
+import DataraRoutes from './datara/routes/DataraRoutes';
 
 function AppContent({ showIntro, setShowIntro }) {
   return (
@@ -48,6 +49,7 @@ function AppContent({ showIntro, setShowIntro }) {
             <Route path="/admin" element={<EventAdminDashboard />} />
             <Route path="/events/:slug/:daySlug" element={<EventDay />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/datara/*" element={<DataraRoutes />} />
             {/* Catch all redirect for old mentor dashboard route */}
             <Route path="/events/:slug/mentor-dashboard" element={<Navigate to="/events/agentic-ai-product-build-sprint/login" replace />} />
           </Routes>

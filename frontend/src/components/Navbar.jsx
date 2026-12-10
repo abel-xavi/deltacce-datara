@@ -17,6 +17,7 @@ import {
 
 const NAV_ITEMS = [
   { name: 'Home', path: '/', icon: Home },
+  { name: "DATARA '27", path: '/datara', icon: CalendarDays },
   { name: 'Events', path: '/events', icon: CalendarDays },
   { name: 'About', path: '/about', icon: Info },
   { name: 'Committee', path: '/committee', icon: Users },
