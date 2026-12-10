@@ -5,6 +5,10 @@
    Strictly scoped to .datara-root so zero styles leak to the Delta CCE site.
    ========================================================================== */
 
+html.datara-html {
+  font-size: 16px !important;
+}
+
 .datara-root {
   --datara-violet: #5b1e84;
   --datara-violet-deep: #3d105e;

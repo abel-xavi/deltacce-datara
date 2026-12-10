@@ -2,13 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
+@layer base {
+  :root {
+    --color-indigo: #0e3061;
+    --color-signal: #fe572a;
+    --color-teal: #065964;
+    --color-ink: #2a2a28;
+    --color-paper: #f7f1e4;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 20px; /* Scales all rem-based sizes dynamically on desktop */
+    }
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased font-light;
+    margin: 0;
+  }
+
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-indigo tracking-normal font-normal;
+  }
 }
 
-body {
-  margin: 0;
-  background-color: #fffdf7;
-  color: #14091e;
+/* Custom scrollbar matching the visual brand style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f1e4; /* paper */
+}
+::-webkit-scrollbar-thumb {
+  background: #0e3061; /* indigo */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fe572a; /* signal */
 }

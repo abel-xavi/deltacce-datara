@@ -12,9 +12,11 @@ export default function DataraLayout({ children }) {
     const previousTitle = document.title;
     document.title = "DATARA '27 — Data Science Department Fest 2027";
     document.body.classList.remove('has-custom-cursor');
+    document.documentElement.classList.add('datara-html');
 
     return () => {
       document.title = previousTitle;
+      document.documentElement.classList.remove('datara-html');
     };
   }, []);
 
