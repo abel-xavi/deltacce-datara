@@ -1,4 +1,5 @@
 import { getEventWindow, getEventStatus, EVENT_STATUS_LABEL } from '../utils/eventStatus';
+import { getISTDateKey } from '../utils/datetime';
 import { safeExternalUrl } from '../utils/url';
 import { buildGoogleCalendarUrl } from '../utils/calendar';
 import { onlyPublished } from './visibility';
@@ -35,9 +36,25 @@ export function selectEvents(rows, { now = new Date() } = {}) {
       };
     })
     .sort((a, b) => {
-      if (a.startsAt && b.startsAt) return a.startsAt.getTime() - b.startsAt.getTime();
+      if (a.startsAt && b.startsAt) {
+        // Same IST day: events with a confirmed start time come first, in time
+        // order. A date-only event has no real start time (we store midnight
+        // only as a placeholder), so it must not sort ahead of timed events.
+        const aDay = getISTDateKey(a.startsAt);
+        const bDay = getISTDateKey(b.startsAt);
+        if (aDay !== bDay) return a.startsAt.getTime() - b.startsAt.getTime();
+        const aTimed = hasStartTime(a);
+        const bTimed = hasStartTime(b);
+        if (aTimed !== bTimed) return aTimed ? -1 : 1;
+        if (a.startsAt.getTime() !== b.startsAt.getTime()) return a.startsAt.getTime() - b.startsAt.getTime();
+        return String(a.title || '').localeCompare(String(b.title || ''));
+      }
       if (a.startsAt) return -1;
       if (b.startsAt) return 1;
       return String(a.title || '').localeCompare(String(b.title || ''));
     });
+}
+
+function hasStartTime(event) {
+  return event.start_time !== null && event.start_time !== undefined && String(event.start_time).trim() !== '';
 }

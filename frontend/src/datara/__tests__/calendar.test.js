@@ -1,3 +1,4 @@
+/* eslint-disable no-script-url -- these tests feed javascript: URLs on purpose to prove they are rejected */
 import { buildGoogleCalendarUrl, buildIcs, buildIcsDataUrl, getCalendarWindow, icsFileName } from '../utils/calendar';
 import { safeExternalUrl } from '../utils/url';
 

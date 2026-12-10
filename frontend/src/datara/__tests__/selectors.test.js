@@ -1,3 +1,4 @@
+/* eslint-disable no-script-url -- these tests feed javascript: URLs on purpose to prove they are rejected */
 import { selectSchedule } from '../selectors/schedule';
 import { selectAnnouncements } from '../selectors/announcements';
 import { selectPartners } from '../selectors/partners';
@@ -214,6 +215,20 @@ describe('selectEvents', () => {
     expect(r.map((x) => x.id)).toEqual(['early', 'late', 'tbd']);
     expect(r[2].timingLabel).toBe('TBD');
     expect(r[2].timing).toBeNull();
+  });
+
+  test('on the same day, date-only events sort after events with a confirmed start time', () => {
+    const r = selectEvents(
+      [
+        e({ id: 'dateonly', title: 'AAA date only', start_time: null, end_time: null }),
+        e({ id: 'afternoon', start_time: '14:00', end_time: '15:00' }),
+        e({ id: 'morning', start_time: '10:00', end_time: '13:00' }),
+        e({ id: 'otherday', start_date: '2027-01-15', end_date: '2027-01-15', start_time: null, end_time: null }),
+      ],
+      { now: NOW }
+    );
+    // A date-only event on an EARLIER day still comes first.
+    expect(r.map((x) => x.id)).toEqual(['otherday', 'morning', 'afternoon', 'dateonly']);
   });
 
   test('computes timing label', () => {
