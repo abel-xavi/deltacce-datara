@@ -15,7 +15,7 @@ export default function SecondaryButton({
   ...rest
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#48116D] bg-transparent px-6 py-2.5 text-sm font-semibold text-[#48116D] transition-all duration-200 hover:bg-[#48116D] hover:text-[#FAF8F5] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none';
+    'datara-mono-label inline-flex items-center justify-center gap-2 border-2 border-[#14091E] bg-white px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-[#14091E] shadow-[4px_4px_0_#14091E] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#5B1E84] hover:text-white active:translate-x-0 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none';
 
   if (to) {
     return (

@@ -8,6 +8,8 @@ import WomenInExcellence from '../pages/WomenInExcellence';
 import ProShow from '../pages/ProShow';
 import TechnicalPreEvents from '../pages/TechnicalPreEvents';
 import DataraSchedule from '../pages/DataraSchedule';
+import DataraTeam from '../pages/DataraTeam';
+import DataraRegistration from '../pages/DataraRegistration';
 import DataraAnnouncements from '../pages/DataraAnnouncements';
 import DataraPartners from '../pages/DataraPartners';
 import DataraGallery from '../pages/DataraGallery';
@@ -25,6 +27,8 @@ export default function DataraRoutes() {
       <Route path="events/proshow" element={<ProShow />} />
       <Route path="events/pre-events" element={<TechnicalPreEvents />} />
       <Route path="schedule" element={<DataraSchedule />} />
+      <Route path="team" element={<DataraTeam />} />
+      <Route path="registration" element={<DataraRegistration />} />
       <Route path="announcements" element={<DataraAnnouncements />} />
       <Route path="partners" element={<DataraPartners />} />
       <Route path="gallery" element={<DataraGallery />} />

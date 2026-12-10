@@ -1,48 +1,38 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, ExternalLink, Sparkles, Trophy } from 'lucide-react';
+import { ArrowRight, ExternalLink, Sparkles, Mountain } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
-import SectionHeading from '../components/SectionHeading';
-import PrimaryButton from '../components/PrimaryButton';
-import SecondaryButton from '../components/SecondaryButton';
 import Countdown from '../components/Countdown';
 import EventCard from '../components/EventCard';
-import AnnouncementCard from '../components/AnnouncementCard';
-import PartnerCard from '../components/PartnerCard';
-import GalleryGrid from '../components/GalleryGrid';
-import EmptyState from '../components/EmptyState';
+import PrimaryButton from '../components/PrimaryButton';
+import SecondaryButton from '../components/SecondaryButton';
+import SectionHeading from '../components/SectionHeading';
 import {
+  ABOUT_PILLARS,
   DATARA_META,
   FEATURED_EVENTS,
   HACKNSKY_INFO,
   IMPORTANT_DATES,
 } from '../data/events';
-import { INITIAL_ANNOUNCEMENTS } from '../data/announcements';
-import { INITIAL_PARTNERS } from '../data/partners';
-import { INITIAL_GALLERY_IMAGES } from '../data/gallery';
 
 function computeCountdown(targetIso, endIso) {
   const now = Date.now();
-  const start = new Date(targetIso).getTime();
+  const target = new Date(targetIso).getTime();
   const end = new Date(endIso).getTime();
 
-  if (now >= start && now <= end) {
+  if (now >= target && now <= end) {
     return { phase: 'during', parts: { days: 0, hours: 0, minutes: 0, seconds: 0 } };
   }
   if (now > end) {
     return { phase: 'after', parts: { days: 0, hours: 0, minutes: 0, seconds: 0 } };
   }
 
-  const diff = Math.max(0, start - now);
-  return {
-    phase: 'before',
-    parts: {
-      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-      minutes: Math.floor((diff / (1000 * 60)) % 60),
-      seconds: Math.floor((diff / 1000) % 60),
-    },
-  };
+  const diff = Math.max(0, target - now);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return { phase: 'before', parts: { days, hours, minutes, seconds } };
 }
 
 export default function DataraHome() {
@@ -59,131 +49,227 @@ export default function DataraHome() {
 
   return (
     <DataraLayout>
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden bg-[#48116D] text-[#FAF8F5]">
-        <div
-          className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#D81B81]/30 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#00C5C2]/20 blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C7F23B]/40 bg-[#C7F23B]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#C7F23B]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {DATARA_META.period}
-            </span>
-
-            <h1 className="mt-6 datara-heading text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#FAF8F5]">
-              {DATARA_META.name}
-            </h1>
-
-            <p className="mt-4 datara-heading text-xl sm:text-2xl font-bold tracking-[0.14em] text-[#FFBC38]">
-              {DATARA_META.tagline}
-            </p>
-
-            <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#EAE5F0]/90">
-              A celebration of ideas, innovation, and the Data Science community — organised by{' '}
-              {DATARA_META.organiser}, {DATARA_META.department}, {DATARA_META.college}.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <PrimaryButton
-                to="/datara/events"
-                className="!bg-[#C7F23B] !text-[#171717] hover:!bg-[#FFBC38]"
-              >
-                Explore Events
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </PrimaryButton>
-              <Link
-                to="/datara/schedule"
-                className="inline-flex items-center gap-2 rounded-full border border-[#FAF8F5]/35 px-6 py-3 text-sm font-semibold text-[#FAF8F5] transition-colors hover:bg-white/10"
-              >
-                View Schedule
-              </Link>
-            </div>
-          </div>
-
-          {/* Asymmetric Hero Info Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-white/15 bg-white/10 p-7 backdrop-blur-sm">
-              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#64C7ED]">
-                Main Day
-              </div>
-              <div className="mt-2 datara-heading text-3xl font-bold text-[#FAF8F5]">
-                {DATARA_META.mainDayDate}
-              </div>
-              <p className="mt-2 text-sm text-[#EAE5F0]/80">
-                Department Day · Women in Excellence · Pro Show
+      {/* 1. HERO — Brochure Page 1 Right: Royal Violet Halftone + Sticker Display */}
+      <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <p className="datara-mono-label text-xs sm:text-sm font-extrabold uppercase tracking-[0.26em] text-[#F5E11B]">
+                DELTA PRESENTS
               </p>
-              <div className="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-[#EAE5F0]/75">
-                <span>Timezone: {DATARA_META.timezone}</span>
-                <span>Irinjalakuda, Kerala</span>
+
+              {/* Brochure Sticker Title */}
+              <div className="py-2">
+                <div className="datara-sticker-badge px-6 py-4 sm:px-8 sm:py-5">
+                  <h1 className="datara-display text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-none text-white">
+                    Datara <span className="text-[#F5E11B]">‘27</span>
+                  </h1>
+                </div>
+              </div>
+
+              <div className="inline-block border-2 border-[#14091E] bg-[#F5E11B] px-4 py-2 text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#14091E] shadow-[4px_4px_0_#14091E]">
+                {DATARA_META.subtitle}
+              </div>
+
+              <div className="space-y-2">
+                <p className="datara-display text-xl sm:text-2xl font-extrabold tracking-wide text-[#E61C7A]">
+                  {DATARA_META.tagline}
+                </p>
+                <p className="max-w-2xl text-base sm:text-lg font-medium text-white/90">
+                  {DATARA_META.intro}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-4 pt-2">
+                <PrimaryButton to="/datara/registration">
+                  Register &amp; Participate
+                  <ArrowRight className="h-4 w-4" />
+                </PrimaryButton>
+                <SecondaryButton to="/datara/events">
+                  Explore Flagship Events
+                </SecondaryButton>
+              </div>
+            </div>
+
+            {/* Brochure Dual Date Card */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="border-[3px] border-[#14091E] bg-[#E61C7A] shadow-[7px_7px_0_#14091E]">
+                <div className="grid grid-cols-2 border-b-[3px] border-[#14091E] bg-[#F5E11B] text-[#14091E]">
+                  <div className="border-r-[3px] border-[#14091E] px-4 py-3 text-center">
+                    <span className="datara-mono-label text-xs font-extrabold uppercase tracking-wider">
+                      Main Day
+                    </span>
+                  </div>
+                  <div className="px-4 py-3 text-center">
+                    <span className="datara-mono-label text-xs font-extrabold uppercase tracking-wider">
+                      HACKnSKY
+                    </span>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 text-white">
+                  <div className="border-r-[3px] border-[#14091E] px-4 py-5 text-center">
+                    <div className="datara-display text-xl sm:text-2xl font-extrabold">
+                      16 JAN 2027
+                    </div>
+                  </div>
+                  <div className="px-4 py-5 text-center">
+                    <div className="datara-display text-xl sm:text-2xl font-extrabold">
+                      22, 23 JAN 2027
+                    </div>
+                  </div>
+                </div>
+                <div className="border-t-[3px] border-[#14091E] bg-[#3D105E] px-4 py-2.5 text-center">
+                  <p className="datara-mono-label text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5E11B]">
+                    Department Day · DISHA ’27 · Pro Show · HACKnSKY
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-2 border-[#14091E] bg-white/10 px-5 py-4 text-sm text-white/90">
+                <p className="font-bold text-[#F5E11B]">{DATARA_META.organiser}</p>
+                <p className="text-xs mt-1 text-white/80">
+                  {DATARA_META.department} · {DATARA_META.college}
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Countdown Section */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 -mt-8 relative z-10">
-        <div className="rounded-3xl border border-[#48116D]/15 bg-[#FAF8F5] p-6 sm:p-8 shadow-md">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D81B81]">
-                Countdown to Main Day
+      {/* 2. COUNTDOWN & TIMELINE — Brochure Page 1 Left: Acid Yellow Halftone + Violet Timeline Bars */}
+      <section className="datara-bg-yellow border-b-[3px] border-[#14091E] text-[#14091E]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            {/* Left: Countdown to Main Day */}
+            <div className="lg:col-span-5 space-y-5">
+              <span className="datara-mono-label inline-block border-2 border-[#14091E] bg-[#5B1E84] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#F5E11B] shadow-[3px_3px_0_#14091E]">
+                Countdown · Asia/Kolkata
               </span>
-              <h2 className="mt-1 datara-heading text-2xl font-bold text-[#171717]">
-                {DATARA_META.mainDayDate} ({DATARA_META.timezone})
+              <h2 className="datara-display text-3xl sm:text-4xl font-extrabold text-[#14091E]">
+                Counting Down to Main Day
               </h2>
+              <p className="text-sm sm:text-base font-medium text-[#14091E]/85">
+                16 January 2027 · Christ College of Engineering (Autonomous), Irinjalakuda.
+              </p>
+              <Countdown parts={countdown.parts} phase={countdown.phase} />
             </div>
-            <Countdown parts={countdown.parts} phase={countdown.phase} />
+
+            {/* Right: 6-Row Brochure Milestone Timeline */}
+            <div className="lg:col-span-7 space-y-3">
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#14091E]">
+                  Festival Roadmap
+                </h3>
+                <Link
+                  to="/datara/schedule"
+                  className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#5B1E84] underline decoration-2 underline-offset-4 hover:text-[#E61C7A]"
+                >
+                  Full Schedule →
+                </Link>
+              </div>
+
+              {IMPORTANT_DATES.map((item) => (
+                <div
+                  key={item.shortDate}
+                  className="flex flex-col sm:flex-row sm:items-center border-2 border-[#14091E] bg-[#5B1E84] text-white shadow-[4px_4px_0_#14091E]"
+                >
+                  <div className="sm:w-32 shrink-0 border-b-2 sm:border-b-0 sm:border-r-2 border-[#14091E] bg-[#E61C7A] px-4 py-2.5 text-center">
+                    <span className="datara-mono-label text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
+                      {item.shortDate}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 items-center justify-between gap-3 px-4 py-2.5">
+                    <span className="datara-mono-label text-sm sm:text-base font-bold uppercase tracking-wide">
+                      {item.title}
+                    </span>
+                    <span className="datara-mono-label hidden md:inline-block text-[11px] font-bold uppercase text-[#F5E11B]">
+                      {item.date}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. About Preview */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <SectionHeading
-              eyebrow="About DATARA '27"
-              title="Where Data Science meets creativity and community."
-              subtitle={`${DATARA_META.name} is the flagship department festival organised by ${DATARA_META.organiser} at ${DATARA_META.college}.`}
-            />
-            <div className="mt-6">
-              <SecondaryButton to="/datara/about">Read More About DATARA</SecondaryButton>
+      {/* 3. ABOUT US & 3 PILLARS — Brochure Page 2 Left */}
+      <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16 space-y-8">
+          <div className="space-y-3">
+            <h2 className="datara-display datara-pop-title-yellow text-4xl sm:text-5xl font-extrabold lowercase">
+              about us
+            </h2>
+            <div className="inline-block border-2 border-[#14091E] bg-[#F5E11B] px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-[#5B1E84] shadow-[4px_4px_0_#14091E]">
+              THE PEOPLE. THE PURPOSE. THE VISION.
             </div>
           </div>
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-[#EAE5F0] p-5">
-              <div className="datara-heading text-2xl font-bold text-[#48116D]">4+</div>
-              <div className="mt-1 text-xs font-semibold text-[#171717]/75">Flagship Experiences</div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="datara-card-magenta p-6 sm:p-8 space-y-3">
+              <h3 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#F5E11B]">
+                Data Oriented Thinkers’ Association (DELTA)
+              </h3>
+              <p className="text-sm sm:text-base leading-relaxed text-white/95">
+                DELTA is the student association of the Department of Computer Science and Engineering
+                (Data Science), dedicated to fostering innovation, technical excellence, creativity and
+                collaboration through meaningful learning experiences and student-led initiatives.
+              </p>
             </div>
-            <div className="rounded-2xl bg-[#FFBC38]/25 p-5">
-              <div className="datara-heading text-2xl font-bold text-[#171717]">5</div>
-              <div className="mt-1 text-xs font-semibold text-[#171717]/75">Women in Excellence Awards</div>
+
+            <div className="datara-card-magenta p-6 sm:p-8 space-y-3">
+              <h3 className="datara-display text-xl sm:text-2xl font-extrabold uppercase text-[#F5E11B]">
+                DATARA ’27
+              </h3>
+              <p className="text-sm sm:text-base leading-relaxed text-white/95">
+                The flagship department festival organised by DELTA, bringing together technology,
+                recognition, creativity and celebration — encouraging individuals to build, rise and
+                reach beyond conventional boundaries.
+              </p>
             </div>
+          </div>
+
+          {/* 3 Brochure Pillars: BUILD / RISE / REACH BEYOND */}
+          <div className="grid gap-4 sm:grid-cols-3">
+            {ABOUT_PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                style={{ backgroundColor: pillar.bg, color: pillar.text }}
+                className="border-2 border-[#14091E] p-5 shadow-[5px_5px_0_#14091E]"
+              >
+                <div className="datara-display text-2xl font-extrabold">{pillar.title}</div>
+                <div className="datara-mono-label mt-1 text-xs font-extrabold uppercase tracking-wider">
+                  {pillar.subtitle}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <PrimaryButton to="/datara/about">
+              Read Full Story &amp; Vision
+              <ArrowRight className="h-4 w-4" />
+            </PrimaryButton>
           </div>
         </div>
       </section>
 
-      {/* 4. Featured Events */}
-      <section className="bg-[#EAE5F0]/55 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <SectionHeading
-              eyebrow="Flagship Experiences"
-              title="Featured Events"
-              subtitle="Explore the core highlights of DATARA '27."
-            />
-            <SecondaryButton to="/datara/events">All Events</SecondaryButton>
+      {/* 4. FLAGSHIP EVENTS — Brochure Page 2 Right */}
+      <section className="bg-[#FFFDF7] border-b-[3px] border-[#14091E]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 className="datara-display datara-pop-title text-4xl sm:text-5xl font-extrabold lowercase">
+                flagship events
+              </h2>
+              <div className="mt-3 inline-block border-2 border-[#14091E] bg-[#5B1E84] px-4 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#F5E11B] shadow-[3px_3px_0_#14091E]">
+                FOUR EXPERIENCES. ONE CELEBRATION.
+              </div>
+            </div>
+            <SecondaryButton to="/datara/events">View All Events</SecondaryButton>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURED_EVENTS.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
@@ -191,146 +277,77 @@ export default function DataraHome() {
         </div>
       </section>
 
-      {/* 5. HACKnSKY Promotional Section */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
-        <div className="rounded-3xl bg-[#171717] text-[#FAF8F5] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8">
-            <span className="inline-block rounded-full bg-[#00C5C2]/20 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#00C5C2]">
-              Separate Event & Website
-            </span>
-            <h2 className="mt-4 datara-heading text-3xl sm:text-4xl font-bold text-[#FAF8F5]">
-              {HACKNSKY_INFO.title}
-            </h2>
-            <p className="mt-2 text-sm font-semibold text-[#C7F23B]">
-              {HACKNSKY_INFO.tagline} · {HACKNSKY_INFO.dates}
-            </p>
-            <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#EAE5F0]/80 leading-relaxed">
-              {HACKNSKY_INFO.description}
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-between gap-5">
-            <div className="rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-left lg:text-right w-full lg:w-auto">
-              <div className="flex items-center lg:justify-end gap-2 text-xs font-bold uppercase tracking-wider text-[#FFBC38]">
-                <Trophy className="h-4 w-4" aria-hidden="true" />
-                Prize Pool
-              </div>
-              <div className="mt-1 datara-heading text-3xl font-bold text-[#FAF8F5]">
-                {HACKNSKY_INFO.prizePool}
-              </div>
-            </div>
-
-            {HACKNSKY_INFO.externalUrl ? (
-              <PrimaryButton
-                href={HACKNSKY_INFO.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="!bg-[#00C5C2] !text-[#171717]"
-              >
-                Visit HACKnSKY Website
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </PrimaryButton>
-            ) : (
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold text-[#EAE5F0]/80">
-                Official HACKnSKY URL: TBD
-              </span>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Important Dates Timeline */}
-      <section className="bg-white py-20 border-y border-[#48116D]/10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            eyebrow="Key Milestones"
-            title="Important Dates"
-            subtitle="Confirmed dates across the DATARA '27 event period."
-          />
-
-          <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {IMPORTANT_DATES.map((item, idx) => (
-              <li
-                key={item.date}
-                className="rounded-2xl border border-[#48116D]/15 bg-[#FAF8F5] p-5 flex items-start gap-4"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#48116D] text-xs font-bold text-[#C7F23B]">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D81B81]">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    {item.date}
-                  </div>
-                  <div className="mt-1 datara-heading text-base font-bold text-[#171717]">
-                    {item.title}
-                  </div>
+      {/* 5. HACKnSKY SPOTLIGHT — Brochure Page 2 Right */}
+      <section className="datara-bg-violet border-b-[3px] border-[#14091E] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
+          <div className="border-[3px] border-[#14091E] bg-[#3D105E] p-6 sm:p-10 shadow-[8px_8px_0_#F5E11B]">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8 space-y-4">
+                <div className="inline-flex items-center gap-2 border-2 border-[#14091E] bg-[#9AC21E] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#14091E]">
+                  <Mountain className="h-4 w-4" />
+                  04 / {HACKNSKY_INFO.dates} · {HACKNSKY_INFO.tagline}
                 </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+                <h2 className="datara-display text-3xl sm:text-5xl font-extrabold text-[#F5E11B]">
+                  {HACKNSKY_INFO.title}
+                </h2>
+                <p className="text-base sm:text-lg text-white/90 max-w-2xl">
+                  {HACKNSKY_INFO.description}
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <span className="datara-mono-label border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1.5 text-xs font-extrabold uppercase text-white">
+                    {HACKNSKY_INFO.prizePool}
+                  </span>
+                  <span className="datara-mono-label border-2 border-[#14091E] bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-[#14091E]">
+                    {HACKNSKY_INFO.meta}
+                  </span>
+                  <span className="datara-mono-label border-2 border-[#14091E] bg-[#F5E11B] px-3 py-1.5 text-xs font-extrabold uppercase text-[#14091E]">
+                    {HACKNSKY_INFO.destinations}
+                  </span>
+                </div>
+              </div>
 
-      {/* 7. Announcements Preview */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <SectionHeading eyebrow="Updates" title="Latest Announcements" />
-          <SecondaryButton to="/datara/announcements">All Announcements</SecondaryButton>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {INITIAL_ANNOUNCEMENTS.map((item) => (
-            <AnnouncementCard key={item.id} item={item} />
-          ))}
-        </div>
-      </section>
-
-      {/* 8. Partners Preview */}
-      <section className="bg-[#EAE5F0]/45 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <SectionHeading eyebrow="Collaborations" title="Partners & Sponsors" />
-            <SecondaryButton to="/datara/partners">View Partners</SecondaryButton>
-          </div>
-          {INITIAL_PARTNERS.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-              {INITIAL_PARTNERS.map((p) => (
-                <PartnerCard key={p.id} partner={p} />
-              ))}
+              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+                <PrimaryButton
+                  href={HACKNSKY_INFO.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit hacknsky.in
+                  <ExternalLink className="h-4 w-4" />
+                </PrimaryButton>
+                <SecondaryButton to="/datara/registration">
+                  Registration Info
+                </SecondaryButton>
+              </div>
             </div>
-          ) : (
-            <EmptyState
-              title="Partners to be Announced"
-              description="Approved sponsors and institutional partners will be showcased here once confirmed."
-            />
-          )}
-        </div>
-      </section>
-
-      {/* 9. Gallery Preview */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <SectionHeading eyebrow="Moments" title="Gallery" />
-          <SecondaryButton to="/datara/gallery">Full Gallery</SecondaryButton>
-        </div>
-        <GalleryGrid images={INITIAL_GALLERY_IMAGES} />
-      </section>
-
-      {/* 10. Contact CTA */}
-      <section className="bg-[#48116D] text-[#FAF8F5] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h2 className="datara-heading text-3xl font-bold">Have questions or want to partner?</h2>
-            <p className="mt-2 text-sm text-[#EAE5F0]/85">
-              Reach out to the DATARA '27 organising team for enquiries or sponsorships.
-            </p>
           </div>
-          <PrimaryButton
-            to="/datara/contact"
-            className="!bg-[#C7F23B] !text-[#171717] hover:!bg-[#FFBC38]"
-          >
-            Contact Us
-          </PrimaryButton>
+        </div>
+      </section>
+
+      {/* 6. LET'S BUILD TOGETHER — Brochure Page 1 Left White Callout */}
+      <section className="datara-bg-yellow text-[#14091E]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
+          <div className="datara-card bg-white p-6 sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-8 space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#E61C7A]">
+                  <Sparkles className="h-4 w-4" />
+                  Partnerships &amp; Sponsorships
+                </div>
+                <SectionHeading
+                  title="LET’S BUILD TOGETHER."
+                  subtitle="Join us in empowering young innovators, celebrating excellence and creating extraordinary experiences."
+                />
+                <p className="datara-mono-label text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#5B1E84]">
+                  SPONSORSHIPS · STRATEGIC COLLABORATIONS · INSTITUTIONAL PARTNERSHIPS
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+                <PrimaryButton to="/datara/partners">Partner With Us</PrimaryButton>
+                <SecondaryButton to="/datara/contact">Contact Team</SecondaryButton>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </DataraLayout>

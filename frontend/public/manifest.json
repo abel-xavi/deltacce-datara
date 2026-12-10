@@ -1,20 +1,8 @@
 {
-  "short_name": "DELTA",
-  "name": "DELTA CCE",
-  "icons": [
-    {
-      "src": "assets/delta.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "assets/delta.png",
-      "type": "image/png",
-      "sizes": "512x512"
-    }
-  ],
+  "short_name": "DATARA '27",
+  "name": "DATARA '27 — Data Science Department Fest 2027",
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#0e3061",
-  "background_color": "#f7f1e4"
+  "theme_color": "#5B1E84",
+  "background_color": "#FFFDF7"
 }

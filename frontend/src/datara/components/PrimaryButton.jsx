@@ -2,8 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
- * Primary CTA button for DATARA '27.
- * Supports rendering as a React Router Link (`to`), anchor (`href`), or button.
+ * Primary CTA button for DATARA '27 (Brochure-inspired Acid Yellow / Magenta pop-art block).
  */
 export default function PrimaryButton({
   children,
@@ -16,7 +15,7 @@ export default function PrimaryButton({
   ...rest
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-[#48116D] px-6 py-3 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-all duration-200 hover:bg-[#D81B81] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none';
+    'datara-mono-label inline-flex items-center justify-center gap-2 border-2 border-[#14091E] bg-[#F5E11B] px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-[#14091E] shadow-[4px_4px_0_#14091E] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#E61C7A] hover:text-white active:translate-x-0 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none';
 
   if (to) {
     return (

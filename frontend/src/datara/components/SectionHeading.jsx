@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Editorial section heading with optional eyebrow and subtitle.
+ * Brochure-inspired section heading with optional eyebrow badge and subtitle.
  */
 export default function SectionHeading({
   eyebrow,
@@ -17,24 +17,24 @@ export default function SectionHeading({
     <div className={`max-w-3xl ${alignClass} ${className}`}>
       {eyebrow && (
         <span
-          className={`inline-block text-xs font-bold uppercase tracking-[0.2em] mb-2 ${
-            dark ? 'text-[#C7F23B]' : 'text-[#D81B81]'
+          className={`datara-mono-label inline-block border-2 border-[#14091E] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] mb-3 shadow-[3px_3px_0_#14091E] ${
+            dark ? 'bg-[#F5E11B] text-[#14091E]' : 'bg-[#E61C7A] text-white'
           }`}
         >
           {eyebrow}
         </span>
       )}
       <h2
-        className={`datara-heading text-3xl sm:text-4xl font-bold tracking-tight ${
-          dark ? 'text-[#FAF8F5]' : 'text-[#171717]'
+        className={`datara-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight ${
+          dark ? 'text-white' : 'text-[#14091E]'
         }`}
       >
         {title}
       </h2>
       {subtitle && (
         <p
-          className={`mt-3 text-base leading-relaxed ${
-            dark ? 'text-[#EAE5F0]/85' : 'text-[#171717]/75'
+          className={`mt-3 text-base sm:text-lg leading-relaxed ${
+            dark ? 'text-white/85' : 'text-[#574864]'
           }`}
         >
           {subtitle}

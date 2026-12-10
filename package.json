@@ -1,8 +1,0 @@
-{
-  "scripts": {
-    "start": "cd frontend && npm start"
-  },
-  "dependencies": {
-    "@supabase/server": "^1.4.1"
-  }
-}

@@ -4,74 +4,84 @@ import { ArrowUpRight, Calendar, Clock, MapPin } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 
 /**
- * Reusable EventCard for DATARA '27.
+ * Brochure-styled Flagship EventCard for DATARA '27.
+ * Inspired by the numbered magenta/violet event blocks on Page 2 of the brochure.
  */
 export default function EventCard({ event }) {
   if (!event) return null;
 
   return (
-    <article className="group flex flex-col justify-between rounded-3xl border border-[#48116D]/15 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#D81B81]/40 hover:shadow-md">
+    <article className="datara-card group flex flex-col justify-between overflow-hidden bg-white">
       <div>
-        {event.poster ? (
-          <div className="mb-5 overflow-hidden rounded-2xl bg-[#EAE5F0] aspect-[16/9]">
-            <img
-              src={event.poster}
-              alt={`${event.title} poster`}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
-        ) : (
-          <div className="mb-5 flex aspect-[16/9] items-center justify-center rounded-2xl bg-gradient-to-br from-[#48116D] via-[#48116D]/90 to-[#D81B81]/80 p-4 text-center">
-            <span className="datara-heading text-lg font-bold tracking-wide text-[#FAF8F5]">
-              {event.title}
-            </span>
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          {event.category && (
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
-              {event.category}
-            </span>
-          )}
+        {/* Brochure-style numbered header bar */}
+        <div className="flex items-center justify-between gap-2 border-b-2 border-[#14091E] bg-[#5B1E84] px-5 py-3 text-white">
+          <span className="datara-mono-label text-xs font-extrabold uppercase tracking-[0.16em] text-[#F5E11B]">
+            {event.number ? `${event.number} / ` : ''}
+            {event.date || 'TBD'}
+          </span>
           <StatusBadge status={event.status || 'Upcoming'} />
         </div>
 
-        <h3 className="datara-heading text-xl font-bold text-[#171717] group-hover:text-[#48116D] transition-colors">
-          {event.title}
-        </h3>
-
-        <p className="mt-2 text-sm leading-relaxed text-[#171717]/75">
-          {event.summary}
-        </p>
-
-        <dl className="mt-4 space-y-1.5 text-xs text-[#171717]/70">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 text-[#48116D]" aria-hidden="true" />
-            <dt className="sr-only">Date</dt>
-            <dd>{event.date || 'TBD'}</dd>
+        {/* Visual poster or brochure-style typographic banner */}
+        {event.poster ? (
+          <div className="border-b-2 border-[#14091E] bg-[#14091E] aspect-[16/9] overflow-hidden">
+            <img
+              src={event.poster}
+              alt={`${event.title} poster`}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
           </div>
-          {event.time && (
+        ) : (
+          <div className="border-b-2 border-[#14091E] datara-bg-violet px-5 py-7 flex flex-col justify-end min-h-[140px]">
+            {event.category && (
+              <span className="datara-mono-label inline-block self-start bg-[#E61C7A] border border-[#14091E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white mb-2">
+                {event.category}
+              </span>
+            )}
+            <h3 className="datara-display text-2xl font-extrabold text-[#F5E11B] leading-tight">
+              {event.title}
+            </h3>
+            {event.subtitle && (
+              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-white/90">
+                {event.subtitle}
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="p-5 sm:p-6">
+          <p className="text-sm leading-relaxed text-[#14091E]/85">
+            {event.summary}
+          </p>
+
+          <dl className="mt-4 space-y-2 text-xs font-semibold text-[#574864]">
             <div className="flex items-center gap-2">
-              <Clock className="h-3.5 w-3.5 text-[#48116D]" aria-hidden="true" />
-              <dt className="sr-only">Time</dt>
-              <dd>{event.time}</dd>
+              <Calendar className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+              <dt className="sr-only">Date</dt>
+              <dd>{event.date || 'TBD'}</dd>
             </div>
-          )}
-          {event.venue && (
-            <div className="flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5 text-[#48116D]" aria-hidden="true" />
-              <dt className="sr-only">Venue</dt>
-              <dd>{event.venue}</dd>
-            </div>
-          )}
-        </dl>
+            {event.time && (
+              <div className="flex items-center gap-2">
+                <Clock className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                <dt className="sr-only">Time</dt>
+                <dd>{event.time}</dd>
+              </div>
+            )}
+            {event.venue && (
+              <div className="flex items-center gap-2">
+                <MapPin className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                <dt className="sr-only">Venue</dt>
+                <dd>{event.venue}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
       </div>
 
-      <div className="mt-6 pt-4 border-t border-[#171717]/10 flex items-center justify-between">
+      <div className="px-5 sm:px-6 pb-5 pt-3 border-t-2 border-[#14091E]/10 flex items-center justify-between">
         <Link
           to={event.route || `/datara/events/${event.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#48116D] hover:text-[#D81B81] transition-colors"
+          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A] transition-colors"
         >
           View Details
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
