@@ -45,8 +45,10 @@ export function getStatusForRange(start, end, now = new Date()) {
  * Convert an event's date/time columns into a { start, end } window.
  * - No start_date: null (event is TBD).
  * - start_time missing: starts at 00:00 IST.
- * - end_date missing: same day as start_date.
- * - end_time missing: runs to the end of the end day.
+ * - No end_date and no end_time: the end is unknown, so `end` is null
+ *   (open-ended, for example "starts 15 Dec onwards"). We never invent one.
+ * - end_date missing but end_time present: ends that time on the start day.
+ * - end_time missing but end_date present: runs to the end of the end day.
  * Any malformed value returns null rather than guessing.
  */
 export function getEventWindow(event) {
@@ -54,6 +56,10 @@ export function getEventWindow(event) {
 
   const start = parseISTDateTime(event.start_date, present(event.start_time) ? event.start_time : '00:00');
   if (!start) return null;
+
+  if (!present(event.end_date) && !present(event.end_time)) {
+    return { start, end: null };
+  }
 
   const endDay = present(event.end_date) ? event.end_date : event.start_date;
   // Compare calendar days first. Without times, an end day before the start
@@ -72,9 +78,17 @@ export function getEventWindow(event) {
   return { start, end };
 }
 
-/** 'upcoming' | 'live' | 'completed', or null when dates are unconfirmed. */
+/**
+ * 'upcoming' | 'live' | 'completed', or null when it cannot be known:
+ * unconfirmed dates, or an open-ended event (no end) that has already started.
+ */
 export function getEventStatus(event, now = new Date()) {
   const window = getEventWindow(event);
-  if (!window) return null;
-  return getStatusForRange(window.start, window.end, now);
+  const nowDate = toDate(now);
+  if (!window || !nowDate) return null;
+
+  if (window.end === null) {
+    return nowDate.getTime() < window.start.getTime() ? EVENT_STATUS.UPCOMING : null;
+  }
+  return getStatusForRange(window.start, window.end, nowDate);
 }

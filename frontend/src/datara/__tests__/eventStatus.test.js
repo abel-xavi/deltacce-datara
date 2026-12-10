@@ -110,6 +110,15 @@ describe('getEventStatus (confirmed DATARA windows)', () => {
     expect(getEventStatus(eventPeriod, at('2026-12-13T18:30:00Z'))).toBe('live');
   });
 
+  test('open-ended event ("starts 15 Dec onwards") is upcoming, then unknown', () => {
+    const preEvents = { start_date: '2026-12-15' };
+    expect(getEventWindow(preEvents).end).toBeNull();
+    expect(getEventStatus(preEvents, at('2026-12-14T00:00:00Z'))).toBe('upcoming');
+    // After the start we do not know whether it has finished, so no status.
+    expect(getEventStatus(preEvents, at('2026-12-16T00:00:00Z'))).toBeNull();
+    expect(getEventStatus(preEvents, at('2027-03-01T00:00:00Z'))).toBeNull();
+  });
+
   test('unconfirmed dates give null, never a guess', () => {
     expect(getEventStatus({ start_date: null, end_date: null }, at('2027-01-16T05:00:00Z'))).toBeNull();
   });
