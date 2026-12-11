@@ -33,10 +33,10 @@ export default function WomenInExcellence() {
                   <Award className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h2 className="datara-heading text-lg font-bold text-[#171717]">
-                  Category {num}: TBD
+                  Category {num}: To Be Announced
                 </h2>
                 <p className="mt-2 text-sm text-[#171717]/70">
-                  Awardee & category details: TBD
+                  Awardee & category details: To Be Announced
                 </p>
               </div>
             </div>

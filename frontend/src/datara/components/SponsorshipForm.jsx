@@ -16,6 +16,19 @@ export default function SponsorshipForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
+      <div
+        role="note"
+        className="rounded-xl border border-[#F26D1F]/40 bg-[#F5E11B]/25 px-4 py-3 text-xs sm:text-sm font-medium text-[#14091E]"
+      >
+        <span className="font-extrabold uppercase tracking-wider text-[#5B1E84]">
+          Backend Integration Pending:
+        </span>{' '}
+        Online sponsorship submission is not yet connected. Please email{' '}
+        <a href="mailto:delta@cce.edu.in" className="font-bold underline">
+          delta@cce.edu.in
+        </a>{' '}
+        or contact the coordinators directly.
+      </div>
       {/* Hidden honeypot field for spam protection */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="sponsor-website">Website</label>
@@ -141,9 +154,13 @@ export default function SponsorshipForm({
         )}
       </div>
 
-      {status === 'success' && (
-        <div role="status" className="rounded-xl bg-[#C7F23B]/30 border border-[#48116D]/20 px-4 py-3 text-sm font-medium text-[#171717]">
-          Thank you! Your sponsorship enquiry has been recorded.
+      {status === 'pending_backend' && (
+        <div role="status" className="rounded-xl bg-[#F5E11B]/30 border border-[#14091E]/25 px-4 py-3 text-sm font-medium text-[#14091E]">
+          Backend integration is pending — this form is not yet connected to a server. Please send your sponsorship enquiry to{' '}
+          <a href="mailto:delta@cce.edu.in" className="font-bold underline">
+            delta@cce.edu.in
+          </a>
+          .
         </div>
       )}
 

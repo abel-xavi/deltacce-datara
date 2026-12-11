@@ -76,7 +76,7 @@ export default function DataraRegistration() {
                     <span className="datara-mono-label text-xs font-extrabold uppercase tracking-wider text-[#E61C7A]">
                       {event.category}
                     </span>
-                    <StatusBadge status={event.registrationUrl ? 'Live' : 'TBD'} />
+                    <StatusBadge status={event.registrationUrl ? 'Live' : 'To Be Announced'} />
                   </div>
                   <h3 className="datara-display text-xl font-extrabold text-[#5B1E84]">
                     {event.title}
@@ -102,7 +102,7 @@ export default function DataraRegistration() {
                   ) : (
                     <span className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#574864]">
                       <AlertCircle className="h-4 w-4 text-[#F26D1F]" />
-                      Registration link TBD
+                      Registration link To Be Announced
                     </span>
                   )}
                   <SecondaryButton to={event.route}>Event Details</SecondaryButton>

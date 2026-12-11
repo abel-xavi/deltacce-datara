@@ -34,12 +34,12 @@ export default function DepartmentDay() {
           </div>
           <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
             <div className="text-xs font-bold uppercase tracking-wider text-[#48116D]">Venue</div>
-            <div className="mt-1 font-semibold text-[#171717]">TBD</div>
+            <div className="mt-1 font-semibold text-[#171717]">Christ College of Engineering</div>
           </div>
         </div>
 
         <EmptyState
-          title="Programme, Speakers & Guests: TBD"
+          title="Programme, Speakers & Guests: To Be Announced"
           description="The detailed Department Day agenda and guest list will be published here once confirmed by the organisers."
         />
       </section>

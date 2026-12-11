@@ -5,6 +5,7 @@ const STATUS_STYLES = {
   Live: 'bg-[#9AC21E] text-[#14091E] border-[#14091E]',
   Completed: 'bg-white/80 text-[#574864] border-[#14091E]',
   TBD: 'bg-[#F26D1F] text-white border-[#14091E]',
+  'To Be Announced': 'bg-[#F26D1F] text-white border-[#14091E]',
   Pinned: 'bg-[#E61C7A] text-white border-[#14091E]',
   'Main Day': 'bg-[#E61C7A] text-white border-[#14091E]',
   Flagship: 'bg-[#5B1E84] text-[#F5E11B] border-[#14091E]',

@@ -31,7 +31,7 @@ export default function DataraContact() {
     if (!contactValues.message.trim()) errs.message = 'Message is required.';
     setContactErrors(errs);
     if (Object.keys(errs).length === 0) {
-      setContactStatus('success');
+      setContactStatus('pending_backend');
     }
   };
 
@@ -49,7 +49,7 @@ export default function DataraContact() {
     if (!sponsorValues.message.trim()) errs.message = 'Partnership details are required.';
     setSponsorErrors(errs);
     if (Object.keys(errs).length === 0) {
-      setSponsorStatus('success');
+      setSponsorStatus('pending_backend');
     }
   };
 
