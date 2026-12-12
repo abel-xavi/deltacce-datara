@@ -50,6 +50,11 @@ export default function Footer() {
           <h4 className="font-heading text-sm text-paper tracking-wider uppercase mb-6">Quick Links</h4>
           <ul className="space-y-3 font-body text-sm">
             <li>
+              <Link to="/datara" className="hover:text-signal transition-colors duration-300 text-paper/80 font-semibold">
+                DATARA ’27
+              </Link>
+            </li>
+            <li>
               <Link to="/about" className="hover:text-signal transition-colors duration-300 text-paper/80">
                 About DELTA
               </Link>
