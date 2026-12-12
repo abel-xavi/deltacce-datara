@@ -501,6 +501,12 @@
       "verify_jwt": false,
       "import_map": "./functions/submit-datara-enquiry/deno.json",
       "entrypoint": "./functions/submit-datara-enquiry/index.ts"
+    },
+    "manage-datara-media": {
+      "enabled": true,
+      "verify_jwt": true,
+      "import_map": "./functions/manage-datara-media/deno.json",
+      "entrypoint": "./functions/manage-datara-media/index.ts"
     }
   }
 }
