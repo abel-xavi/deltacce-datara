@@ -3,8 +3,14 @@
 Everything the pages show now comes through one path:
 
 ```
-services (mock now, API later) -> selectors (visibility and ordering) -> hooks -> integration containers -> Person 1's components
+Supabase views and Edge Function (frontend/src/services/dataraApi.js, Person 2)
+  -> services/api/apiService.js (adapter)  -> selectors (visibility, ordering, status)
+  -> hooks -> integration containers -> Person 1's components
 ```
+
+With no Supabase env values in development or tests, `services/index.js` uses
+`services/mock/mockService.js` instead. A production build never falls back to mock
+data: without the env values the pages show their error state.
 
 Person 1's components never fetch and never filter by status. The pages import
 containers from `../integration`.
@@ -51,18 +57,35 @@ same content now lives in `services/mock/mockData.js`.
 - **Links and images:** only http(s) URLs are rendered. Gallery alt text is
   never empty.
 
-## Swapping the mock for the real backend
+## The real backend adapter
 
-Create one file that exports the same six functions as
-`services/mock/mockService.js` (`getEvents`, `getSchedules`, `getAnnouncements`,
-`getPartners`, `getGallery`, `submitEnquiry`) and change the one line in
-`services/index.js`. Each getter returns raw rows. `submitEnquiry(kind, values)`
-returns `{ ok: true }`, `{ ok: false, reason: 'not_configured' }`, or
-`{ ok: false, reason: <anything else> }` for a real failure.
+`services/api/apiService.js` exports the same six functions as the mock
+(`getEvents`, `getSchedules`, `getAnnouncements`, `getPartners`, `getGallery`,
+`submitEnquiry`) on top of Person 2's `dataraApi.js`. What it does:
 
-Field names in the mock rows follow the agreed `events` and `schedules` shapes.
-The announcements, partners and gallery shapes are proposals until Person 2
-confirms them.
+- **Visibility:** the `datara_public_*` views already hide drafts, archived,
+  unpublished, future-scheduled and expired rows, so every row that reaches the
+  adapter is public and is marked `published` for the selectors.
+- **Events:** `startAt` and `endAt` are split into IST date and time. A missing end
+  stays missing, so an open-ended event reads TBD. Their `status` label is ignored
+  and Upcoming, Live and Completed are computed by `utils/eventStatus.js`.
+- **Unknown text:** "TBD", "TBA" and "To Be Announced" venues become empty.
+- **Schedule:** their date groups are flattened to rows and regrouped by the
+  selector. A session with no start time goes to "Date to be announced".
+- **Gallery:** images only. Video rows are left out because the lightbox cannot play them.
+- **Errors:** thrown, so each section shows its error state with a retry button.
+- **Enquiries:** sent through the `submit-datara-enquiry` Edge Function with the
+  source page `/datara/contact`. Results are `{ ok: true }` or `{ ok: false, reason }`
+  where the reason is `rate_limited`, `validation` (with `fieldErrors`),
+  `not_configured`, or the server error code. The form shows a clear message for each.
+
+Event slugs in the database must match Person 1's cards: `department-day`,
+`women-in-excellence`, `proshow`, `pre-events`, `hacknsky`. Otherwise the cards
+fall back to their built-in status.
+
+`__tests__/endToEnd.test.js` runs Person 2's real API functions on database-style
+rows through the adapter, the selectors and the real pages, with only the Supabase
+client faked. It has not been run against a live Supabase stack.
 
 ## Running the checks
 
