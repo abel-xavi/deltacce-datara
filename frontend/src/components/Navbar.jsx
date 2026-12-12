@@ -126,14 +126,14 @@ function DesktopNavItem({ item, active }) {
     <NavLink
       to={item.path}
       end={item.path === '/'}
-      className="group relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
+      className="group relative inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-1.5 py-2.5 text-xs font-medium tracking-wide transition-colors duration-200 hover:bg-white/55 lg:px-2.5 xl:px-4 xl:text-sm"
       style={{
         color: active ? COLORS.active : COLORS.inactive,
         borderColor: active ? 'rgba(255,85,0,0.22)' : 'transparent',
         background: active ? 'rgba(255,255,255,0.75)' : 'transparent',
       }}
     >
-      <Icon strokeWidth={2.1} className="h-[0.95rem] w-[0.95rem] shrink-0" />
+      <Icon strokeWidth={2.1} className="hidden h-[0.95rem] w-[0.95rem] shrink-0 min-[820px]:block" />
       <span>{item.name}</span>
       <span
         aria-hidden
@@ -152,7 +152,7 @@ function MoreButton({ open, active, onToggle }) {
       aria-expanded={open}
       aria-haspopup="menu"
       onClick={onToggle}
-      className="group relative inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium tracking-wide transition-colors duration-200 hover:bg-white/55"
+      className="group relative inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-1.5 py-2.5 text-xs font-medium tracking-wide transition-colors duration-200 hover:bg-white/55 lg:px-2.5 xl:px-4 xl:text-sm"
       style={{
         color: active ? COLORS.active : COLORS.inactive,
         borderColor: active ? 'rgba(255,85,0,0.22)' : 'transparent',
@@ -373,7 +373,7 @@ export default function Navbar() {
 
         <div className="hidden md:flex md:ml-auto">
           <div
-            className="relative flex items-center gap-1 rounded-full border px-2 py-1.5"
+            className="relative flex items-center gap-0 rounded-full border px-2 py-1.5 lg:gap-1"
             style={{
               borderColor: COLORS.border,
               background: 'rgba(255,255,255,0.85)',
