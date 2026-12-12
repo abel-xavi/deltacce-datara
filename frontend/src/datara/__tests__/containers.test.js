@@ -297,6 +297,15 @@ describe('form containers', () => {
     type(/Message/, 'This is a long enough message.');
   };
 
+  test('a fresh form shows no "backend pending" notice, because it only appears after a real attempt with no backend', () => {
+    render(<ContactFormContainer />);
+    expect(screen.queryByText(/Backend Integration Pending/i)).toBeNull();
+    expect(screen.queryByText(/not yet connected/i)).toBeNull();
+    render(<SponsorshipFormContainer />);
+    expect(screen.queryByText(/Backend Integration Pending/i)).toBeNull();
+    expect(screen.queryByText(/not yet connected/i)).toBeNull();
+  });
+
   test('contact: invalid input shows field errors and sends nothing', async () => {
     render(<ContactFormContainer />);
     await press('Send Enquiry');
