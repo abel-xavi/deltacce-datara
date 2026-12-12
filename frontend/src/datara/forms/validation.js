@@ -1,19 +1,23 @@
 // Validation for the DATARA contact and sponsorship enquiry forms.
 //
-// Field names here are PROPOSALS until Person 2 confirms the enquiry table or
-// endpoint columns. Each validator returns cleaned values, so the form should
-// submit `result.values`, never the raw input.
+// Field names match Person 1's form components (ContactForm, SponsorshipForm).
+// Person 2's enquiry columns are still unconfirmed, so the names may change.
+// Each validator returns cleaned values: submit `result.values`, never raw input.
 
 export const LIMITS = Object.freeze({
   name: { min: 2, max: 100 },
-  organization: { min: 2, max: 150 },
+  organisation: { min: 2, max: 150 },
+  subject: { min: 3, max: 150 },
   email: { max: 254 },
   phone: { minDigits: 7, maxDigits: 15, max: 25 },
   message: { min: 10, max: 2000 },
 });
 
-/** Name of the hidden anti-bot field. Real users never see or fill it. */
-export const HONEYPOT_FIELD = 'company_website';
+/**
+ * Name of the hidden anti-bot field. Real users never see or fill it.
+ * Matches the hidden input named "website" in Person 1's forms.
+ */
+export const HONEYPOT_FIELD = 'website';
 
 // Single-line fields: drop every control character, including newlines.
 // Messages keep \n and \t but lose all other control characters.
@@ -74,34 +78,36 @@ function finish(errors, values) {
   return { valid: Object.keys(errors).length === 0, errors, values };
 }
 
-/** Contact form: name, email, message. */
+/** Contact form: name, email, subject, message. */
 export function validateContact(input) {
   const src = input && typeof input === 'object' ? input : {};
   const values = {
     name: cleanLine(src.name),
     email: cleanLine(src.email),
+    subject: cleanLine(src.subject),
     message: cleanMessage(src.message),
   };
   const errors = {};
   checkLength(errors, 'name', 'Name', values.name, LIMITS.name);
   checkEmail(errors, values.email);
+  checkLength(errors, 'subject', 'Subject', values.subject, LIMITS.subject);
   checkLength(errors, 'message', 'Message', values.message, LIMITS.message);
   return finish(errors, values);
 }
 
-/** Sponsorship enquiry: organization, contactName, email, phone (optional), message. */
+/** Sponsorship enquiry: name, organisation, email, phone (optional), message. */
 export function validateSponsorship(input) {
   const src = input && typeof input === 'object' ? input : {};
   const values = {
-    organization: cleanLine(src.organization),
-    contactName: cleanLine(src.contactName),
+    name: cleanLine(src.name),
+    organisation: cleanLine(src.organisation),
     email: cleanLine(src.email),
     phone: cleanLine(src.phone),
     message: cleanMessage(src.message),
   };
   const errors = {};
-  checkLength(errors, 'organization', 'Organisation', values.organization, LIMITS.organization);
-  checkLength(errors, 'contactName', 'Contact name', values.contactName, LIMITS.name);
+  checkLength(errors, 'name', 'Contact name', values.name, LIMITS.name);
+  checkLength(errors, 'organisation', 'Organisation', values.organisation, LIMITS.organisation);
   checkEmail(errors, values.email);
   if (values.phone && !isValidPhone(values.phone)) {
     errors.phone = 'Enter a valid phone number, or leave it blank.';

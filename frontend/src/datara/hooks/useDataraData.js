@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import * as service from '../services';
 import { selectAnnouncements } from '../selectors/announcements';
 import { selectEvents } from '../selectors/events';
+import { selectGallery } from '../selectors/gallery';
 import { selectPartners } from '../selectors/partners';
 import { selectSchedule } from '../selectors/schedule';
 import { useAsyncResource } from './useAsyncResource';
@@ -15,6 +16,7 @@ const loadEvents = () => service.getEvents();
 const loadSchedules = () => service.getSchedules();
 const loadAnnouncements = () => service.getAnnouncements();
 const loadPartners = () => service.getPartners();
+const loadGallery = () => service.getGallery();
 
 /** { events, status, error, reload }. Published only, sorted, with timing. */
 export function useEvents() {
@@ -45,4 +47,11 @@ export function usePartners() {
   const { data, status, error, reload } = useAsyncResource(loadPartners);
   const partners = useMemo(() => selectPartners(data), [data]);
   return { partners, status, error, reload };
+}
+
+/** { images, status, error, reload }. Published only, with guaranteed alt text. */
+export function useGallery() {
+  const { data, status, error, reload } = useAsyncResource(loadGallery);
+  const images = useMemo(() => selectGallery(data), [data]);
+  return { images, status, error, reload };
 }

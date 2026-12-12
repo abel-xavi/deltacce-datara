@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { useAnnouncements, useEvents, usePartners, useSchedule } from '../hooks/useDataraData';
+import { useAnnouncements, useEvents, useGallery, usePartners, useSchedule } from '../hooks/useDataraData';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { useNow } from '../hooks/useNow';
 
@@ -9,6 +9,7 @@ jest.mock('../services', () => ({
   getSchedules: jest.fn(),
   getAnnouncements: jest.fn(),
   getPartners: jest.fn(),
+  getGallery: jest.fn(),
 }));
 const service = require('../services');
 
@@ -152,6 +153,16 @@ describe('data hooks apply visibility rules', () => {
     const { result } = renderHook(() => usePartners());
     await waitFor(() => expect(result.current.status).toBe('ready'));
     expect(result.current.partners.map((p) => p.name)).toEqual(['A', 'B']);
+  });
+
+  test('useGallery: published only, with alt text', async () => {
+    service.getGallery.mockResolvedValue([
+      { id: 'a', image_url: 'https://example.com/a.jpg', alt_text: 'Alt A', status: 'published', display_order: 1 },
+      { id: 'b', image_url: 'https://example.com/b.jpg', alt_text: 'Alt B', status: 'draft', display_order: 0 },
+    ]);
+    const { result } = renderHook(() => useGallery());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.images.map((i) => i.alt)).toEqual(['Alt A']);
   });
 
   test('hooks return empty lists when the backend returns nothing usable', async () => {

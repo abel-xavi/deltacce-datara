@@ -53,7 +53,12 @@ describe('isValidPhone', () => {
 });
 
 describe('validateContact', () => {
-  const good = { name: 'Test User', email: 'test@example.com', message: 'This is a long enough message.' };
+  const good = {
+    name: 'Test User',
+    email: 'test@example.com',
+    subject: 'General enquiry',
+    message: 'This is a long enough message.',
+  };
 
   test('valid input passes and returns cleaned values', () => {
     const r = validateContact({ ...good, name: '  Test   User ' });
@@ -63,9 +68,10 @@ describe('validateContact', () => {
   });
 
   test('reports every problem at once', () => {
-    const r = validateContact({ name: '', email: 'nope', message: 'short' });
+    const r = validateContact({ name: '', email: 'nope', subject: '', message: 'short' });
     expect(r.valid).toBe(false);
-    expect(Object.keys(r.errors).sort()).toEqual(['email', 'message', 'name']);
+    expect(Object.keys(r.errors).sort()).toEqual(['email', 'message', 'name', 'subject']);
+    expect(r.errors.subject).toBe('Subject is required.');
     expect(r.errors.name).toBe('Name is required.');
     expect(r.errors.email).toBe('Enter a valid email address.');
     expect(r.errors.message).toMatch(/at least 10/);
@@ -73,6 +79,7 @@ describe('validateContact', () => {
 
   test('enforces maximum lengths', () => {
     expect(validateContact({ ...good, name: 'x'.repeat(101) }).errors.name).toMatch(/100 characters or fewer/);
+    expect(validateContact({ ...good, subject: 'x'.repeat(151) }).errors.subject).toMatch(/150 characters or fewer/);
     expect(validateContact({ ...good, message: 'x'.repeat(2001) }).errors.message).toMatch(/2000 characters or fewer/);
   });
 
@@ -95,8 +102,8 @@ describe('validateContact', () => {
 
 describe('validateSponsorship', () => {
   const good = {
-    organization: 'Test Org',
-    contactName: 'Test Person',
+    name: 'Test Person',
+    organisation: 'Test Org',
     email: 'test@example.com',
     phone: '',
     message: 'We would like to know about sponsorship.',
@@ -113,12 +120,16 @@ describe('validateSponsorship', () => {
 
   test('requires organisation, contact name, email and message', () => {
     const r = validateSponsorship({});
-    expect(Object.keys(r.errors).sort()).toEqual(['contactName', 'email', 'message', 'organization']);
+    expect(Object.keys(r.errors).sort()).toEqual(['email', 'message', 'name', 'organisation']);
   });
 });
 
 describe('spam guard', () => {
   const NOW = 1_000_000;
+
+  test('honeypot field name matches the hidden input in Person 1 forms', () => {
+    expect(HONEYPOT_FIELD).toBe('website');
+  });
 
   test('honeypot', () => {
     expect(isHoneypotTripped({ [HONEYPOT_FIELD]: '' })).toBe(false);

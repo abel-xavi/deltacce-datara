@@ -16,7 +16,7 @@ export const MOCK_EVENTS = [
   {
     id: 'mock-event-technical-pre-events',
     title: 'Technical Pre-events',
-    slug: 'technical-pre-events',
+    slug: 'pre-events',
     description: 'Technical pre-events start on 15 December 2026. Details to be announced.',
     category: 'Technical',
     poster_url: null,
@@ -66,7 +66,7 @@ export const MOCK_EVENTS = [
   {
     id: 'mock-event-pro-show',
     title: 'Pro Show',
-    slug: 'pro-show',
+    slug: 'proshow',
     description: 'Artist to be announced.',
     category: 'Main Day',
     poster_url: null,
@@ -131,3 +131,8 @@ export const MOCK_ANNOUNCEMENTS = [];
 // Proposed shape: id, name, logo_url, website_url, status, display_order.
 // Intentionally empty: no sponsors are confirmed.
 export const MOCK_PARTNERS = [];
+
+// Proposed shape: id, image_url, alt_text, caption, status, display_order.
+// Intentionally empty: no approved photographs exist yet, and unlicensed or
+// placeholder images must not be shown as official DATARA photos.
+export const MOCK_GALLERY = [];

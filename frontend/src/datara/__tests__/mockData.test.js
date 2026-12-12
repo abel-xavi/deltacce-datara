@@ -38,13 +38,13 @@ describe('mock data contains only confirmed facts', () => {
   });
 
   test('Pro Show: 16 Jan 2027, 14:00 to 15:00, artist not named', () => {
-    const e = bySlug('pro-show');
+    const e = bySlug('proshow');
     expect(e).toMatchObject({ start_date: '2027-01-16', start_time: '14:00', end_time: '15:00' });
     expect(e.description).toBe('Artist to be announced.');
   });
 
   test('Technical Pre-events start 15 Dec 2026 and have no end', () => {
-    expect(bySlug('technical-pre-events')).toMatchObject({ start_date: '2026-12-15', end_date: null });
+    expect(bySlug('pre-events')).toMatchObject({ start_date: '2026-12-15', end_date: null });
   });
 
   test('HACKnSKY: 22 to 23 Jan 2027 with no registration link on DATARA', () => {
@@ -93,7 +93,7 @@ describe('mock data through the selectors (as the site will use it)', () => {
   test('before Main Day: calendar links only for events with confirmed times', async () => {
     const events = selectEvents(await getEvents(), { now: new Date('2027-01-01T00:00:00Z') });
     const withCal = events.filter((e) => e.calendarUrl).map((e) => e.slug).sort();
-    expect(withCal).toEqual(['department-day', 'pro-show']);
+    expect(withCal).toEqual(['department-day', 'proshow']);
   });
 
   test('before Main Day, in start order', async () => {
@@ -101,7 +101,7 @@ describe('mock data through the selectors (as the site will use it)', () => {
     // Women in Excellence has a date but no confirmed time, so on 16 Jan it
     // is listed after the events that have confirmed times.
     expect(events.map((e) => e.slug)).toEqual([
-      'technical-pre-events', 'department-day', 'pro-show', 'women-in-excellence', 'hacknsky',
+      'pre-events', 'department-day', 'proshow', 'women-in-excellence', 'hacknsky',
     ]);
     // Technical Pre-events have started but have no confirmed end, so their
     // status cannot be known and is shown as TBD (never guessed).
@@ -112,7 +112,7 @@ describe('mock data through the selectors (as the site will use it)', () => {
     const events = selectEvents(await getEvents(), { now: new Date('2027-01-16T05:30:00Z') });
     const label = Object.fromEntries(events.map((e) => [e.slug, e.timingLabel]));
     expect(label['department-day']).toBe('Live');
-    expect(label['pro-show']).toBe('Upcoming');
+    expect(label['proshow']).toBe('Upcoming');
   });
 
   test('schedule shows both Main Day sessions in order under one date', async () => {
