@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import DataraHome from '../pages/DataraHome';
 import DataraAbout from '../pages/DataraAbout';
@@ -15,8 +15,31 @@ import DataraPartners from '../pages/DataraPartners';
 import DataraGallery from '../pages/DataraGallery';
 import DataraContact from '../pages/DataraContact';
 import DataraNotFound from '../pages/DataraNotFound';
-import DataraAdminLogin from '../admin/pages/DataraAdminLogin';
-import DataraAdminWorkspace from '../admin/DataraAdminWorkspace';
+
+const DataraAdminLogin = lazy(() =>
+  import(/* webpackChunkName: "datara-admin-login" */ '../admin/pages/DataraAdminLogin')
+);
+const DataraAdminWorkspace = lazy(() =>
+  import(/* webpackChunkName: "datara-admin-workspace" */ '../admin/DataraAdminWorkspace')
+);
+
+function AdminRouteFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-screen flex-col items-center justify-center bg-[#FAF7FD] px-6 py-12 text-center text-[#14091E]"
+    >
+      <div
+        className="h-9 w-9 animate-spin rounded-full border-4 border-[#EAE5F0] border-t-[#5B1E84]"
+        aria-hidden="true"
+      />
+      <p className="mt-4 text-sm font-semibold text-[#574864]">
+        Loading DATARA Admin...
+      </p>
+    </div>
+  );
+}
 
 export default function DataraRoutes() {
   return (
@@ -35,8 +58,22 @@ export default function DataraRoutes() {
       <Route path="partners" element={<DataraPartners />} />
       <Route path="gallery" element={<DataraGallery />} />
       <Route path="contact" element={<DataraContact />} />
-      <Route path="admin/login" element={<DataraAdminLogin />} />
-      <Route path="admin/*" element={<DataraAdminWorkspace />} />
+      <Route
+        path="admin/login"
+        element={
+          <Suspense fallback={<AdminRouteFallback />}>
+            <DataraAdminLogin />
+          </Suspense>
+        }
+      />
+      <Route
+        path="admin/*"
+        element={
+          <Suspense fallback={<AdminRouteFallback />}>
+            <DataraAdminWorkspace />
+          </Suspense>
+        }
+      />
       <Route path="*" element={<DataraNotFound />} />
     </Routes>
   );

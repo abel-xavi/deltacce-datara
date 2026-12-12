@@ -93,6 +93,7 @@ export default function DataraAdminLogin() {
 
   return (
     <div
+      data-testid="datara-admin-shell"
       data-datara-admin-theme={theme}
       className="datara-root datara-admin-shell min-h-screen flex flex-col justify-between px-4 py-8"
     >

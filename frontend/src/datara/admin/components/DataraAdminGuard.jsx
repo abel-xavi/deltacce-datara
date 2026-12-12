@@ -67,6 +67,7 @@ export default function DataraAdminGuard({ children }) {
   if (state.loading) {
     return (
       <div
+        data-testid="datara-admin-shell"
         data-datara-admin-theme={theme}
         className="datara-root datara-admin-shell min-h-screen flex items-center justify-center px-4"
       >
@@ -80,6 +81,7 @@ export default function DataraAdminGuard({ children }) {
   if (state.error?.category === 'network' || state.error?.category === 'configuration') {
     return (
       <div
+        data-testid="datara-admin-shell"
         data-datara-admin-theme={theme}
         className="datara-root datara-admin-shell min-h-screen flex items-center justify-center px-4"
       >

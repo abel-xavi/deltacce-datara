@@ -78,8 +78,15 @@ export function AdminSearchInput({
       >
         {label}
       </label>
-      <div className="datara-admin-search-box">
-        <Search className="datara-admin-search-icon" aria-hidden="true" />
+      <div
+        data-testid="datara-admin-search-box"
+        className="datara-admin-search-box"
+      >
+        <Search
+          data-testid="datara-admin-search-icon"
+          className="datara-admin-search-icon"
+          aria-hidden="true"
+        />
         <input
           id={id}
           type="search"

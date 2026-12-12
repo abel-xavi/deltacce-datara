@@ -24,8 +24,8 @@ DATARA '27 shares the existing DELTA Supabase project and Supabase Auth user poo
   - `dataraAuth.js` — Admin login, logout, session check, database-backed role verification, and UI permission helper.
   - `dataraAdminApi.js` — Role-scoped CRUD across all 9 content modules, enquiries workflow, read-only audit logs, and super-admin allowlist management.
   - `dataraMediaApi.js` — Upload, promotion, and deletion wrappers calling `manage-datara-media`.
-- **Admin UI (`frontend/src/datara/admin/`):**
-  - Mounted in `frontend/src/datara/routes/DataraRoutes.jsx` at `/datara/admin/login` and `/datara/admin/*` without altering public navigation (`DataraNavbar.jsx`, `DataraFooter.jsx`) or existing DELTA routes (`/admin`).
+- **Admin UI & Route Splitting (`frontend/src/datara/admin/`, `frontend/src/datara/routes/DataraRoutes.jsx`):**
+  - Mounted in `frontend/src/datara/routes/DataraRoutes.jsx` at `/datara/admin/login` and `/datara/admin/*` using `React.lazy` and `Suspense` so public DATARA visitors do not download admin bundle chunks, while preserving public navigation (`DataraNavbar.jsx`, `DataraFooter.jsx`) and existing DELTA routes (`/admin`).
 
 All event/schedule timestamps normalize cleanly to `Asia/Kolkata` (IST, `+05:30`).
 
@@ -96,7 +96,7 @@ Every read/submission function returns `{ data, error }`.
 
 | Function | Signature / Options | Normalized Return Shape (`data`) |
 |---|---|---|
-| `getPublicEvents` | `({ category, featuredOnly } = {})` | Array of `{ id, number, slug, route, title, subtitle, category, categoryKey, shortDescription, summary, description, poster, posterAlt, startAt, endAt, date, time, timezone, venue, eligibility, registrationUrl, isFeatured, displayOrder, status, publishStatus, publishedAt }` |
+| `getPublicEvents` | `({ category, featuredOnly } = {})` | Array of `{ id, number, slug, route, title, subtitle, category, categoryKey, shortDescription, summary, description, poster, posterAlt, startAt, endAt, date, time, timezone, venue, eligibility, registrationUrl, isFeatured, displayOrder, publishStatus, publishedAt }` (no computed `status` label; UI/adapter derives timing status cleanly when `endAt` is `null`) |
 | `getPublicEventBySlug` | `(slug)` | Single normalized event object or `null` when not found |
 | `getPublicSchedules` | `({ eventId } = {})` | `{ groups: [{ dateKey, dateLabel, items: [{ id, eventId, title, description, startAt, endAt, startTime, endTime, timeLabel, timezone, venue, speakerOrLead, displayOrder }] }], isEmpty }` (grouped in `Asia/Kolkata`) |
 | `getPublicAnnouncements` | `({ category, limit = 50 } = {})` | Array of `{ id, eventId, title, slug, summary, body, category, categoryKey, mediaUrl, mediaAlt, attachmentUrl, externalLink, pinned, publishedAt, expiresAt }` |
@@ -198,90 +198,170 @@ Never commit `.env*` files or expose secret values in frontend code.
 - **Frontend (`frontend/.env.local` for local dev):**
   - `REACT_APP_SUPABASE_URL`
   - `REACT_APP_SUPABASE_ANON_KEY`
-- **Supabase Edge Functions (`supabase/functions/.env` locally / Supabase secrets on deploy):**
-  - `SUPABASE_URL`
-  - `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_SECRET_KEY` / `SUPABASE_SECRET_KEYS` / `SUPABASE_INTERNAL_SECRET_KEY`)
-  - `DATARA_ENQUIRY_HMAC_SECRET` (minimum 32 characters; server-side HMAC key for IP/email hashes)
-  - `DATARA_ALLOWED_ORIGINS` (comma-separated allowed HTTP/HTTPS origins for CORS)
-  - `DATARA_PUBLIC_SUPABASE_URL` (public base URL used by `manage-datara-media` when constructing `publicUrl`)
-  - `DATARA_TRUST_CF_HEADER` (optional `"true"` only behind an authenticated Cloudflare proxy)
+- **Supabase Edge Functions (`supabase/functions/.env` locally / Supabase Edge Function secrets on deploy):**
+  - `SUPABASE_URL` *(auto-injected on hosted Supabase)*
+  - `SUPABASE_SERVICE_ROLE_KEY` *(or `SUPABASE_SECRET_KEY` / `SUPABASE_SECRET_KEYS` / `SUPABASE_INTERNAL_SECRET_KEY`; auto-injected on hosted Supabase)*
+  - `DATARA_ENQUIRY_HMAC_SECRET` (minimum 32 characters; server-side HMAC-SHA256 secret required by `submit-datara-enquiry` for IP/email rate-limit hashes)
+  - `DATARA_ALLOWED_ORIGINS` (strict comma-separated CORS origin allowlist enforced by `submit-datara-enquiry` and `manage-datara-media`; initial development value: `http://localhost:3000`; production origin update `[PENDING]` until website host/URL is decided)
+  - `DATARA_PUBLIC_SUPABASE_URL` (optional override used by `manage-datara-media` when constructing `publicUrl`; only needed if overriding the default API URL)
+  - `DATARA_TRUST_CF_HEADER` (optional `"true"` in `submit-datara-enquiry` only behind an authenticated Cloudflare proxy)
 
 ---
 
-## 10. Local Supabase Setup & Admin Bootstrap
+## 10. Local Supabase Setup, Seed Fixtures & Verification
 
-1. Start local Supabase containers from repo root:
+See [supabase/README.md](../supabase/README.md) for the full, copy-paste PowerShell (+ Bash equivalent) local bootstrap guide using `supabase/config.jsonc` (Supabase CLI `3.6.0`). Summary:
+
+1. Start local Supabase containers from repo root (`supabase/config.jsonc` is validated natively via `npx.cmd supabase config validate`):
    ```powershell
    npx.cmd supabase start
    ```
 2. Verify status and confirm migrations `20261211155930` and `20261212063245` are applied:
    ```powershell
-   npx.cmd supabase status
-   npx.cmd supabase migration list --local
+   npx.cmd supabase migration up
+   npx.cmd supabase migration list
    ```
-3. Configure local Edge Function env variables in `supabase/functions/.env` (untracked) and frontend URL/anon key in `frontend/.env.local` (untracked).
-4. **First Super-Admin Bootstrap (one-time via trusted DB connection):**
-   - Create the target user in Supabase Auth (Studio or Admin API) and note their UUID.
+3. Configure local Edge Function env variables in untracked `supabase/functions/.env` (variable names only in docs; never commit secret values) and serve both functions (`submit-datara-enquiry` & `manage-datara-media`):
+   ```powershell
+   npx.cmd supabase functions serve --env-file supabase/functions/.env
+   ```
+4. **Seed & Cleanup Fixtures (Idempotent, Collision-Guarded):**
+   - Load deterministic DATARA seed data (`supabase/seed_datara.sql`, UTF-8 safe redirection on Windows PowerShell 5.1):
+     ```powershell
+     cmd /c "docker exec -i supabase_db_deltacce-pre-events psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase\seed_datara.sql"
+     ```
+   - Upload the `64x64` PNG gallery fixture (`supabase/seed-assets/datara-seed-fixture.png`) to local `datara-public-media`:
+     ```powershell
+     npx.cmd supabase storage --experimental cp supabase/seed-assets/datara-seed-fixture.png ss:///datara-public-media/seed/datara-seed-fixture.png --content-type image/png
+     ```
+   - Clean up ONLY deterministic seed records, trigger logs, and the uploaded fixture without touching real content or baseline audit logs:
+     ```powershell
+     npx.cmd supabase storage --experimental rm ss:///datara-public-media/seed/datara-seed-fixture.png --yes
+     cmd /c "docker exec -i supabase_db_deltacce-pre-events psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase\seed_datara_cleanup.sql"
+     ```
+5. **Query Public Views & Test Enquiries Locally (Using Only `ANON_KEY` for Public Flows):**
+   - Extract `ANON_KEY` via `(npx.cmd supabase status -o json | ConvertFrom-Json).ANON_KEY` (never expose `SERVICE_ROLE_KEY` or HMAC secrets).
+   - Query any `datara_public_*` view (for example `GET http://127.0.0.1:54321/rest/v1/datara_public_events?select=slug,title,status,start_at,end_at&order=display_order.asc` with `apikey` and `Authorization: Bearer <ANON_KEY>` headers).
+   - Submit test `contact` (`enquiry_type`, `name`, `email`, `subject`, `message`, `source_page`) or `sponsorship` (`enquiry_type`, `name`, `organisation`, `email`, `phone`, `sponsorship_interest`, `message`, `source_page`) JSON payloads to `POST http://127.0.0.1:54321/functions/v1/submit-datara-enquiry`.
+   - Confirm `anon` is denied (`HTTP 401`, Postgres `42501`) on `GET /rest/v1/datara_enquiries`, whereas signing in as a local `super_admin` or `admin` returns `HTTP 200` with the submitted rows.
+6. **First Super-Admin Bootstrap (one-time via trusted DB connection):**
+   - Create the target user in local Supabase Auth (`/auth/v1/signup` or Studio — interactive password prompt recommended; never store credentials in Git) and note their UUID.
    - Insert directly via trusted `postgres` connection (`psql` / Studio SQL Editor):
      ```sql
      INSERT INTO public.datara_admins (user_id, email, full_name, role, is_active)
      VALUES ('<EXISTING_AUTH_USER_UUID>', '<EMAIL>', '<FULL_NAME>', 'super_admin', TRUE);
      ```
-5. Start frontend dev server (`cd frontend; npm.cmd start`) and visit `/datara/admin/login`.
+7. Print `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY` cleanly for untracked `frontend/.env.local`, start `cd frontend; npm.cmd start`, and visit `/datara/admin/login`.
+
+---
+
+## 10B. Hosted Supabase Deployment Sequence `[PENDING — Not Executed]`
+
+Target: the existing hosted Supabase project used by DELTA (`<HOSTED_PROJECT_REF>` placeholder). The React website hosting provider and final production website URL are not yet decided. See [supabase/README.md](../supabase/README.md#hosted-supabase-deployment-sequence-pending--not-executed) for full context. Do **not** push local seed data to production.
+
+1. **Authenticate (`[PENDING]`):**
+   ```powershell
+   npx.cmd supabase login
+   ```
+2. **Link existing hosted DELTA project (`[PENDING]`):**
+   ```powershell
+   npx.cmd supabase link --project-ref <HOSTED_PROJECT_REF>
+   ```
+3. **Review migration state and pending migrations (`[PENDING]`):**
+   ```powershell
+   npx.cmd supabase migration list --remote
+   npx.cmd supabase db push --dry-run --remote
+   ```
+4. **Apply migrations (`[PENDING]`):**
+   ```powershell
+   npx.cmd supabase db push --remote
+   npx.cmd supabase migration list --remote
+   ```
+5. **Generate HMAC secret & set hosted secrets (`[PENDING]` — never store values in Git):**
+   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are auto-provided by the hosted Supabase runtime.
+   - Generate `DATARA_ENQUIRY_HMAC_SECRET` (>= 32 chars) in the operator terminal and set initial `DATARA_ALLOWED_ORIGINS` to `http://localhost:3000`:
+     ```powershell
+     $hmacBytes = New-Object byte[] 32
+     [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($hmacBytes)
+     $DATARA_HMAC_SECRET = ($hmacBytes | ForEach-Object { $_.ToString('x2') }) -join ''
+
+     npx.cmd supabase secrets set `
+       "DATARA_ENQUIRY_HMAC_SECRET=$DATARA_HMAC_SECRET" `
+       "DATARA_ALLOWED_ORIGINS=http://localhost:3000"
+
+     $DATARA_HMAC_SECRET = $null
+     ```
+   - **Eventual production origin update (`[PENDING]` until website host/URL is decided):**
+     ```powershell
+     npx.cmd supabase secrets set "DATARA_ALLOWED_ORIGINS=http://localhost:3000,https://<PRODUCTION_FRONTEND_DOMAIN>"
+     ```
+6. **Deploy both Edge Functions (`[PENDING]`):**
+   ```powershell
+   npx.cmd supabase functions deploy submit-datara-enquiry --no-verify-jwt
+   npx.cmd supabase functions deploy manage-datara-media
+   ```
+7. **Verify deployed functions & secret configuration (`[PENDING]`):**
+   ```powershell
+   npx.cmd supabase functions list
+   npx.cmd supabase secrets list
+   ```
+8. **Run hosted enquiry tests & bootstrap first hosted `super_admin` (`[PENDING]`):**
+   - Create the hosted admin (`auth.users` + `public.datara_admins`) via trusted hosted SQL Editor.
+   - Test `POST https://<HOSTED_PROJECT_REF>.supabase.co/functions/v1/submit-datara-enquiry` with both `contact` and `sponsorship` payloads and `-H "Origin: http://localhost:3000"` (or `https://<PRODUCTION_FRONTEND_DOMAIN>` once selected).
+   - Confirm `anon` is denied on `/rest/v1/datara_enquiries` (`HTTP 401`) and authorised admin JWT reads return `HTTP 200`, then remove test enquiry rows.
 
 ---
 
 ## 11. Testing Instructions
 
-- **Dashboard UI Jest/RTL Tests:**
+- **DATARA Unit & Admin Dashboard Jest/RTL Suites (13 passing tests across 2 suites):**
+  - `src/datara/admin/__tests__/DataraAdminDashboard.test.jsx` — **11 tests** covering role guards, login validation, editor/admin/super_admin permissions, enquiries PII redaction, media flow UI checks, theme persistence, and padded search inputs. *(Preserves the temporary `react-router/dom` virtual mock cleanly inside the file until PR merge.)*
+  - `src/services/__tests__/dataraApi.test.js` — **2 tests** verifying `getPublicEvents` and `getPublicEventBySlug` preserve raw `startAt`, `endAt` (`null` on `pre-events`), `publishStatus`, and `Asia/Kolkata` formatting without computing a false `Upcoming` status label.
   ```powershell
   cd frontend
   $env:CI='true'
-  npx.cmd react-scripts test src/datara/admin/__tests__/DataraAdminDashboard.test.jsx --runInBand --watchAll=false --verbose
+  npx.cmd react-scripts test src/datara/admin/__tests__/DataraAdminDashboard.test.jsx src/services/__tests__/dataraApi.test.js --runInBand --watchAll=false --verbose
+  ```
+- **Frontend ESLint (Zero Warnings/Errors Policy):**
+  ```powershell
+  cd frontend
+  npx.cmd eslint src --ext .js,.jsx --max-warnings 0
   ```
 - **Database Schema Lint:**
   ```powershell
   npx.cmd supabase db lint --local
   ```
-- **Production Frontend Build:**
+- **Production Frontend Build (Code-Split Admin Chunks):**
   ```powershell
   cd frontend
   npm.cmd run build
   ```
-- **Windows PowerShell HTTP Probing Note:** On Windows PowerShell 5.1, avoid calling `Invoke-WebRequest` against local Edge Functions without `-UseBasicParsing` (or prefer Node `fetch(..., { signal: AbortSignal.timeout(3000) })`), as `Invoke-WebRequest` without `-UseBasicParsing` can hang waiting for MSHTML parsing.
+- **Windows PowerShell HTTP Probing Note:** On Windows PowerShell 5.1, use `curl.exe` explicitly (since `curl` aliases `Invoke-WebRequest`) or `Invoke-WebRequest -UseBasicParsing` / Node `fetch(..., { signal: AbortSignal.timeout(3000) })`.
 
 ---
 
 ## 12. Known Limitations
 
-1. **CRA 5 / Jest 27 + React Router v7 Subpath Exports:** Stock `react-scripts test` fails on modules importing `react-router-dom@^7.18.1` (such as pre-existing `frontend/src/App.test.js`) with `Cannot find module 'react-router/dom'` unless mapped inside a test setup (handled in `DataraAdminDashboard.test.jsx` via virtual mock without altering `package.json`).
-2. **Public Pages Still Wired to Static Placeholders:** As of `3c66698`, public DATARA pages and forms still read from `frontend/src/datara/data/*` and display the pending-backend notice banner. Live wiring to `dataraApi.js` belongs to the frontend integration step (Section 13).
-3. **Scheduled Media Auto-Promotion Worker Not Yet Implemented:** `datara_public_events` and `datara_public_announcements` already publish due scheduled rows (`status = 'scheduled'` AND `published_at <= now()`) whose media is already public, and DB lease RPCs (`datara_claim_due_scheduled_events`, `datara_claim_due_scheduled_announcements`) are installed; however, no automated scheduled Edge Function cron job has been created yet to promote private-staging assets automatically at `published_at`.
-4. **Local Verification Scope:** All database, Edge Function, auth/role, and UI tests were run against the local Docker Supabase stack and JSDOM/Node harnesses; cloud Supabase project secrets, production CORS origins, and remote Edge Function deployments have not yet been executed.
+1. **CRA 5 / Jest 27 + React Router v7 Subpath Exports:** Stock `react-scripts test` fails on modules importing `react-router-dom@^7.18.1` (such as pre-existing `frontend/src/App.test.js`) with `Cannot find module 'react-router/dom'` unless mapped inside a test setup (preserved cleanly in `DataraAdminDashboard.test.jsx` until `Integration-(Aibel-Bejoy)` merges).
+2. **Cold-Start Local Setup & Bash Commands Remain Unverified From Scratch:** While individual migrations, seed/cleanup scripts, `supabase functions serve`, public view REST checks, and `submit-datara-enquiry` submissions passed against an already-running Windows local stack, a cold clean-machine `npx.cmd supabase start` from zero containers/volumes and native macOS/Linux Bash runs have not yet been executed.
+3. **Authenticated `manage-datara-media` Upload/Promotion Verification:** Live authenticated multipart file upload and promotion through `manage-datara-media` remain unverified in the latest Batch 1/2 verification runs (runtime binding and unauthenticated `401` JWT rejection were verified, alongside Jest service mock coverage in `DataraAdminDashboard.test.jsx`).
+4. **Scheduled Media Publication Limitation:** Scheduled media publication is not supported at launch; admins must publish media manually when it is ready to go live. *(Due `scheduled` events and announcements with `published_at <= now()` whose media slots are empty or already promoted to `datara-public-media` are published cleanly by `datara_public_events` and `datara_public_announcements`; only automated cron-based promotion of unpublished media from `datara-private-staging` via `datara_claim_due_scheduled_events` / `datara_claim_due_scheduled_announcements` is not active at launch.)*
+5. **Hosted Deployment & End-to-End Tests Pending:** Cloud/hosted Supabase project linking, `db push --remote`, Edge Function deployments, `DATARA_ALLOWED_ORIGINS` production URL update, hosted secrets setup, and hosted enquiry tests remain **`[PENDING]`** until deployment is approved and the final React website URL exists.
 
 ---
 
-## 13. Abel Bejoy's Integration Checklist (`Integration-(Aibel-Bejoy)`)
+## 13. Frontend Integration Architecture (`Integration-(Aibel-Bejoy)`)
 
-Replace static imports (`../data/events`, `../data/schedule`, `../data/announcements`, `../data/partners`, `../data/gallery`, `../data/team`, `../data/forms`) and connect UI states using `frontend/src/services/dataraApi.js`:
+Frontend integration on `Integration-(Aibel-Bejoy)` happens through **Bejoy's adapter layer built on top of `frontend/src/services/dataraApi.js`**, preserving all database views, RLS boundaries, and admin route separation:
 
-1. **Configure Frontend Env:** Populate `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY` in local/build environment.
-2. **Home, About & Layout Footer:**
-   - [DataraHome.jsx](../frontend/src/datara/pages/DataraHome.jsx) — Load featured events via `getPublicEvents({ featuredOnly: true })` and config (`hacknsky_url`, `event_dates`, `registration_status`) via `getPublicSiteSettings()`.
-   - [DataraAbout.jsx](../frontend/src/datara/pages/DataraAbout.jsx) — Replace static `../data/events` metadata with live `getPublicSiteSettings()` (`event_dates`, `venue_info`, `hacknsky_url`, `delta_url`).
-   - [DataraFooter.jsx](../frontend/src/datara/components/DataraFooter.jsx) — Pull contact/social links/HACKnSKY URL cleanly via `getPublicSiteSettings()` with safe fallbacks.
-3. **Events & Detail Pages:**
-   - [DataraEvents.jsx](../frontend/src/datara/pages/DataraEvents.jsx), [DepartmentDay.jsx](../frontend/src/datara/pages/DepartmentDay.jsx), [TechnicalPreEvents.jsx](../frontend/src/datara/pages/TechnicalPreEvents.jsx), [DataraRegistration.jsx](../frontend/src/datara/pages/DataraRegistration.jsx) — Connect to `getPublicEvents()` / `getPublicEventBySlug(slug)` and `registration_status` settings.
-   - [WomenInExcellence.jsx](../frontend/src/datara/pages/WomenInExcellence.jsx) — Replace static placeholders with `getPublicAwards()`.
-   - [ProShow.jsx](../frontend/src/datara/pages/ProShow.jsx) — Replace static placeholders with `getPublicArtists()`.
-4. **Schedule, Announcements, Partners & Gallery:**
-   - [DataraSchedule.jsx](../frontend/src/datara/pages/DataraSchedule.jsx) — Connect to `getPublicSchedules()` (`data.groups` & `data.isEmpty`).
-   - [DataraAnnouncements.jsx](../frontend/src/datara/pages/DataraAnnouncements.jsx) — Connect to `getPublicAnnouncements()`.
-   - [DataraPartners.jsx](../frontend/src/datara/pages/DataraPartners.jsx) — Connect to `getPublicPartners()`.
-   - [DataraGallery.jsx](../frontend/src/datara/pages/DataraGallery.jsx) — Connect to `getPublicGallery()`.
-5. **Enquiry Forms & Contact Page:**
-   - [DataraContact.jsx](../frontend/src/datara/pages/DataraContact.jsx), [ContactForm.jsx](../frontend/src/datara/components/ContactForm.jsx), [SponsorshipForm.jsx](../frontend/src/datara/components/SponsorshipForm.jsx) — Wire form submission handlers to `submitContactEnquiry(...)` and `submitSponsorshipEnquiry(...)`, load coordinator contact settings if applicable, display `error.fieldErrors` / `429` rate-limit messages cleanly, preserve the hidden `website` honeypot input, and remove the `"Backend Integration Pending"` banners once wired.
-6. **UI & Media Discipline:**
-   - Use existing `LoadingState`, `EmptyState`, and `ErrorState` components for async data states.
-   - Render media strictly from the normalized URL fields returned by `dataraApi.js` (or `resolvePublicMediaUrl`), never constructing private staging links on public pages.
-   - Preserve existing public placeholders where organizers have not yet published final content.
+1. **Adapter Contract on Top of `dataraApi.js`:**
+   - Every public read/enquiry function in `dataraApi.js` returns `{ data, error }` and reads strictly from the nine `datara_public_*` PostgreSQL views (`datara_public_events`, `datara_public_schedules`, `datara_public_announcements`, `datara_public_partners`, `datara_public_gallery`, `datara_public_award_categories`, `datara_public_awardees`, `datara_public_artists`, `datara_public_site_settings`), never base tables or `datara-private-staging`.
+   - Event timing status (`Upcoming`, `Live`, `Completed`, or ongoing/`From ...` when `endAt` is `null`, as with `pre-events`) is calculated by **Bejoy's adapter** using the raw `startAt`, `endAt`, `date`, `time`, and `timezone` (`Asia/Kolkata`) returned by `getPublicEvents` / `getPublicEventBySlug`. Missing end timestamps remain `null` and are never guessed by `dataraApi.js`.
+2. **Enquiry Submissions & Anti-Spam Handling:**
+   - Wire contact and sponsorship submissions to `submitContactEnquiry(...)` and `submitSponsorshipEnquiry(...)` (which invoke `submit-datara-enquiry`), display server `error.fieldErrors` and `429` `RATE_LIMITED` feedback cleanly, and keep the hidden `website` honeypot field intact.
+3. **Public Media URLs & Assets:**
+   - Use normalized URL fields returned by `dataraApi.js` (`poster`, `logoUrl`, `url`, `thumbnailUrl`, `photoUrl`, `bannerUrl`, `badgeUrl`) or `resolvePublicMediaUrl(...)`; never expose `datara-private-staging` URLs on public pages.
+4. **Local Verification Workflow:**
+   - Use `supabase/seed_datara.sql` and `supabase/seed-assets/datara-seed-fixture.png` per [supabase/README.md](../supabase/README.md) to populate deterministic `published`, `scheduled`, `draft`, `unpublished`, `archived`, and `permission_confirmed` states locally when testing the adapter end-to-end.
+5. **UI States & Lazy Admin Separation:**
+   - Public pages continue using existing loading/empty/error states without downloading the `/datara/admin/*` code-split bundles loaded on demand by `DataraRoutes.jsx`.

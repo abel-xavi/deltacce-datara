@@ -192,6 +192,7 @@ export default function DataraAdminLayout({
 
   return (
     <div
+      data-testid="datara-admin-shell"
       data-datara-admin-theme={theme}
       className="datara-root datara-admin-shell min-h-screen flex"
     >

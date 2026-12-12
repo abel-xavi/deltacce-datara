@@ -1,4 +1,14 @@
+/* global globalThis */
 import React from 'react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import * as dataraAuth from '../../../services/dataraAuth';
+import * as dataraAdminApi from '../../../services/dataraAdminApi';
+import * as dataraMediaApi from '../../../services/dataraMediaApi';
+import { supabase } from '../../../lib/supabaseClient';
+import DataraRoutes from '../../routes/DataraRoutes';
+import DataraNavbar from '../../components/DataraNavbar';
 
 jest.mock(
   'react-router/dom',
@@ -10,16 +20,6 @@ jest.mock(
   },
   { virtual: true }
 );
-
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import '@testing-library/jest-dom';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import * as dataraAuth from '../../../services/dataraAuth';
-import * as dataraAdminApi from '../../../services/dataraAdminApi';
-import * as dataraMediaApi from '../../../services/dataraMediaApi';
-import { supabase } from '../../../lib/supabaseClient';
-import DataraRoutes from '../../routes/DataraRoutes';
-import DataraNavbar from '../../components/DataraNavbar';
 
 jest.mock('../../../lib/supabaseClient', () => ({
   supabase: {
@@ -130,15 +130,16 @@ describe('DATARA Admin Dashboard UI', () => {
   });
 
   test('public navbar never exposes admin routes', () => {
-    const { container } = render(
+    render(
       <MemoryRouter initialEntries={['/datara']}>
         <DataraNavbar />
       </MemoryRouter>
     );
-    const links = Array.from(container.querySelectorAll('a')).map((a) =>
-      a.getAttribute('href')
-    );
-    expect(links.some((href) => href && href.includes('/admin'))).toBe(false);
+    const links = screen.getAllByRole('link');
+    expect(links.length).toBeGreaterThan(0);
+    expect(
+      links.some((a) => (a.getAttribute('href') || '').includes('/admin'))
+    ).toBe(false);
   });
 
   test('unauthenticated user visiting /datara/admin is redirected to login', async () => {
@@ -482,13 +483,13 @@ describe('DATARA Admin Dashboard UI', () => {
       error: null,
     });
 
-    const firstRender = renderAtDataraRoute('/datara/admin');
+    const { unmount: unmountFirst } = renderAtDataraRoute('/datara/admin');
     const toggleBtn = await screen.findByRole('button', { name: /Switch to dark mode/i });
-    const shell = firstRender.container.querySelector('.datara-admin-shell');
+    const shell = screen.getByTestId('datara-admin-shell');
     expect(shell).toHaveAttribute('data-datara-admin-theme', 'light');
     expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
 
-    const header = firstRender.container.querySelector('header');
+    const header = screen.getByRole('banner');
     const signOutBtn = within(header).getByRole('button', { name: /Sign Out/i });
     const roleBadge = within(header).getByText(/super admin/i);
     expect(
@@ -505,22 +506,26 @@ describe('DATARA Admin Dashboard UI', () => {
       screen.getByRole('button', { name: /Switch to light mode/i })
     ).toHaveAttribute('aria-pressed', 'true');
     expect(document.documentElement.getAttribute('data-datara-admin-theme')).toBeNull();
-    firstRender.unmount();
+    unmountFirst();
 
     // Simulate reload / navigation persistence
-    const secondRender = renderAtDataraRoute('/datara/admin/content/events');
+    const { unmount: unmountSecond } = renderAtDataraRoute('/datara/admin/content/events');
     const secondToggle = await screen.findByRole('button', { name: /Switch to light mode/i });
-    const secondShell = secondRender.container.querySelector('.datara-admin-shell');
+    const secondShell = screen.getByTestId('datara-admin-shell');
     expect(secondShell).toHaveAttribute('data-datara-admin-theme', 'dark');
     expect(secondToggle).toHaveAttribute('aria-pressed', 'true');
+    unmountSecond();
 
     // Public navbar stays untouched even while dark mode preference is saved
-    const { container: publicContainer } = render(
+    render(
       <MemoryRouter initialEntries={['/datara']}>
         <DataraNavbar />
       </MemoryRouter>
     );
-    expect(publicContainer.querySelector('[data-datara-admin-theme]')).toBeNull();
+    expect(screen.queryByTestId('datara-admin-shell')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /Switch to (dark|light) mode/i })
+    ).not.toBeInTheDocument();
   });
 
   test('renders dedicated padded search input without icon interference on Events and Enquiries', async () => {
@@ -557,22 +562,21 @@ describe('DATARA Admin Dashboard UI', () => {
       error: null,
     });
 
-    const eventsRender = renderAtDataraRoute('/datara/admin/content/events');
+    const { unmount: unmountEvents } = renderAtDataraRoute('/datara/admin/content/events');
     await screen.findByText('Workshop Track');
-    const eventsSearch = screen.getByRole('searchbox');
+    const eventsSearchBox = screen.getByTestId('datara-admin-search-box');
+    const eventsSearch = within(eventsSearchBox).getByRole('searchbox');
+    const eventsSearchIcon = within(eventsSearchBox).getByTestId('datara-admin-search-icon');
+    expect(eventsSearchBox).toHaveClass('datara-admin-search-box');
+    expect(eventsSearchIcon).toHaveClass('datara-admin-search-icon');
+    expect(eventsSearchIcon).toHaveAttribute('aria-hidden', 'true');
     expect(eventsSearch).toHaveClass('datara-admin-input', 'datara-admin-search-input');
-    const eventsSearchBox = eventsSearch.closest('.datara-admin-search-box');
-    expect(eventsSearchBox).not.toBeNull();
-    expect(eventsSearchBox.querySelector('.datara-admin-search-icon')).toHaveAttribute(
-      'aria-hidden',
-      'true'
-    );
 
     fireEvent.change(eventsSearch, { target: { value: 'Workshop' } });
     expect(eventsSearch).toHaveValue('Workshop');
     expect(screen.getByText('Workshop Track')).toBeInTheDocument();
     expect(screen.queryByText('Main Day Flagship')).not.toBeInTheDocument();
-    eventsRender.unmount();
+    unmountEvents();
 
     dataraAdminApi.listEnquiries.mockResolvedValue({
       data: [
@@ -603,13 +607,13 @@ describe('DATARA Admin Dashboard UI', () => {
 
     renderAtDataraRoute('/datara/admin/enquiries');
     await screen.findByText('Rahul Nair');
-    const enquirySearch = screen.getByRole('searchbox');
+    const enquirySearchBox = screen.getByTestId('datara-admin-search-box');
+    const enquirySearch = within(enquirySearchBox).getByRole('searchbox');
+    const enquirySearchIcon = within(enquirySearchBox).getByTestId('datara-admin-search-icon');
+    expect(enquirySearchBox).toHaveClass('datara-admin-search-box');
+    expect(enquirySearchIcon).toHaveClass('datara-admin-search-icon');
+    expect(enquirySearchIcon).toHaveAttribute('aria-hidden', 'true');
     expect(enquirySearch).toHaveClass('datara-admin-input', 'datara-admin-search-input');
-    const enquirySearchBox = enquirySearch.closest('.datara-admin-search-box');
-    expect(enquirySearchBox.querySelector('.datara-admin-search-icon')).toHaveAttribute(
-      'aria-hidden',
-      'true'
-    );
 
     fireEvent.change(enquirySearch, { target: { value: 'Delta Partner' } });
     expect(enquirySearch).toHaveValue('Delta Partner');

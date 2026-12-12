@@ -151,19 +151,6 @@ function formatEventTimeRange(startAt, endAt) {
   return null;
 }
 
-function deriveEventStatusLabel(row) {
-  if (!row) return 'Upcoming';
-  const now = Date.now();
-  const startMs = row.start_at ? new Date(row.start_at).getTime() : NaN;
-  const endMs = row.end_at ? new Date(row.end_at).getTime() : NaN;
-
-  if (!Number.isNaN(startMs) && !Number.isNaN(endMs)) {
-    if (now >= startMs && now <= endMs) return 'Live';
-    if (now > endMs) return 'Completed';
-  }
-  return 'Upcoming';
-}
-
 function normalizeEvent(row, index) {
   const slug = row.slug;
   const categoryKey = row.category || 'general';
@@ -201,7 +188,6 @@ function normalizeEvent(row, index) {
     registrationUrl: sanitizeSafeUrl(row.registration_url),
     isFeatured: Boolean(row.is_featured),
     displayOrder: row.display_order ?? index,
-    status: deriveEventStatusLabel(row),
     publishStatus: row.status || 'published',
     publishedAt: row.published_at || null,
   };
