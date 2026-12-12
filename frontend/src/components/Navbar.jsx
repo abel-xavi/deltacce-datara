@@ -133,7 +133,7 @@ function DesktopNavItem({ item, active }) {
         background: active ? 'rgba(255,255,255,0.75)' : 'transparent',
       }}
     >
-      <Icon strokeWidth={2.1} className="hidden h-[0.95rem] w-[0.95rem] shrink-0 min-[820px]:block" />
+      <Icon strokeWidth={2.1} className="h-[0.95rem] w-[0.95rem] shrink-0" />
       <span>{item.name}</span>
       <span
         aria-hidden
@@ -373,7 +373,7 @@ export default function Navbar() {
 
         <div className="hidden md:flex md:ml-auto">
           <div
-            className="relative flex items-center gap-0 rounded-full border px-2 py-1.5 lg:gap-1"
+            className="relative flex items-center gap-1 rounded-full border px-2 py-1.5"
             style={{
               borderColor: COLORS.border,
               background: 'rgba(255,255,255,0.85)',
