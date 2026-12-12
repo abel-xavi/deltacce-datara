@@ -244,6 +244,70 @@ describe('EventStatusBadge', () => {
   });
 });
 
+describe('EventCardsContainer', () => {
+  // Stand-ins for Person 1's built-in cards. Their static status must never be shown as a fallback.
+  const CARDS = [
+    { id: 'c1', slug: 'department-day', number: '01', title: 'Built-in Department Day', summary: 'Built-in summary one.', date: '16 January 2027', status: 'Upcoming', route: '/datara/events/department-day' },
+    { id: 'c2', slug: 'pre-events', number: '02', title: 'Built-in Pre Events', summary: 'Built-in summary two.', date: '15 December 2026 onwards', status: 'Upcoming', route: '/datara/events/pre-events' },
+  ];
+  const EventCardsContainer = require('../integration/EventCardsContainer').default;
+  const eventRows = [
+    { id: '1', slug: 'department-day', title: 'DB Department Day', status: 'published', start_date: '2099-01-16', end_date: '2099-01-16', start_time: '10:00', end_time: '13:00' },
+    { id: '2', slug: 'pre-events', title: 'DB Pre Events', status: 'published', start_date: '2020-01-01' },
+  ];
+
+  test('while loading it shows a loading state and none of the built-in cards or badges', () => {
+    service.getEvents.mockReturnValue(new Promise(() => {})); // never settles
+    render(<EventCardsContainer cards={CARDS} />);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading events');
+    expect(screen.queryByText('Built-in Department Day')).toBeNull();
+    expect(screen.queryByText('Upcoming')).toBeNull();
+  });
+
+  test('when loaded it keeps the built-in design and takes only the status from live data', async () => {
+    service.getEvents.mockResolvedValue(eventRows);
+    render(<EventCardsContainer cards={CARDS} />);
+    expect(await screen.findByText('Built-in Department Day')).toBeInTheDocument();
+    expect(screen.getByText('Built-in summary one.')).toBeInTheDocument();
+    expect(screen.getByText('Built-in Pre Events')).toBeInTheDocument();
+    // Department Day is in 2099 (Upcoming). Pre Events started with no end date (TBD).
+    expect(screen.getByText('Upcoming')).toBeInTheDocument();
+    expect(screen.getByText('TBD')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  test('when loading fails it shows an error with a retry, and never the built-in cards or fixed badges', async () => {
+    service.getEvents.mockRejectedValue(new Error('Supabase client is not configured.'));
+    render(<EventCardsContainer cards={CARDS} />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to load events');
+    expect(screen.getByRole('button', { name: 'Try Again' })).toBeInTheDocument();
+    expect(screen.queryByText('Built-in Department Day')).toBeNull();
+    expect(screen.queryByText('Built-in Pre Events')).toBeNull();
+    expect(screen.queryByText('Built-in summary one.')).toBeNull();
+    expect(screen.queryByText('Upcoming')).toBeNull();
+    expect(screen.queryByRole('link', { name: /View Details/i })).toBeNull();
+  });
+
+  test('Try Again reloads and then shows the cards', async () => {
+    service.getEvents.mockRejectedValueOnce(new Error('down'));
+    render(<EventCardsContainer cards={CARDS} />);
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+
+    service.getEvents.mockResolvedValueOnce(eventRows);
+    fireEvent.click(screen.getByRole('button', { name: 'Try Again' }));
+    expect(await screen.findByText('Built-in Department Day')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  test('the loading and error states span the whole card grid', async () => {
+    service.getEvents.mockRejectedValue(new Error('down'));
+    render(<EventCardsContainer cards={CARDS} />);
+    const alert = await screen.findByRole('alert');
+    // eslint-disable-next-line testing-library/no-node-access -- checking the wrapper class that spans the grid has no role-based query
+    expect(alert.parentElement).toHaveClass('col-span-full');
+  });
+});
+
 describe('AddToCalendar', () => {
   const base = { id: 'e1', slug: 'test-event', title: 'Test Event', status: 'published', start_date: '2099-01-01', end_date: '2099-01-01' };
   const selected = (over, now = '2098-01-01T00:00:00Z') => selectEvents([{ ...base, ...over }], { now: new Date(now) })[0];

@@ -163,6 +163,40 @@ describe('integrated content on the real pages', () => {
   });
 });
 
+describe('Home and Events when the events cannot be loaded', () => {
+  // The real pages run on the mock service in tests. Its getEvents is made to fail for these cases only.
+  const failEvents = () => {
+    const mock = require('../services/mock/mockService');
+    jest.spyOn(mock, 'getEvents').mockRejectedValue(new Error('Supabase client is not configured.'));
+  };
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test.each(['/datara', '/datara/events'])('%s shows an error with a retry and no built-in cards or fixed badges', async (path) => {
+    failEvents();
+    await visit(path);
+    expect(screen.getByRole('alert')).toHaveTextContent('Unable to load events');
+    expect(screen.getByRole('button', { name: 'Try Again' })).toBeInTheDocument();
+    expect(screen.queryAllByRole('link', { name: /View Details/i })).toHaveLength(0);
+    expect(screen.queryByText('Upcoming')).toBeNull();
+  });
+
+  test('the rest of the Home page still works when the events fail (the countdown does not depend on them)', async () => {
+    failEvents();
+    await visit('/datara');
+    expect(screen.getByLabelText('Countdown to Main Day')).toBeInTheDocument();
+  });
+
+  test('when the events load, both pages show the built-in design with computed statuses', async () => {
+    await visit('/datara/events');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getAllByRole('link', { name: /View Details/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Upcoming').length).toBeGreaterThan(0);
+  });
+});
+
 describe('time moves the pages forward', () => {
   test('on Main Day the countdown says live, and after it says concluded', async () => {
     jest.setSystemTime(new Date('2027-01-16T05:00:00Z')); // 10:30 IST
