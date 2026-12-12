@@ -1,4 +1,3 @@
-/* global globalThis */
 import React from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
@@ -10,16 +9,6 @@ import { supabase } from '../../../lib/supabaseClient';
 import DataraRoutes from '../../routes/DataraRoutes';
 import DataraNavbar from '../../components/DataraNavbar';
 
-jest.mock(
-  'react-router/dom',
-  () => {
-    const util = require('util');
-    if (!globalThis.TextEncoder) globalThis.TextEncoder = util.TextEncoder;
-    if (!globalThis.TextDecoder) globalThis.TextDecoder = util.TextDecoder;
-    return require('react-router/dist/development/dom-export.js');
-  },
-  { virtual: true }
-);
 
 jest.mock('../../../lib/supabaseClient', () => ({
   supabase: {
