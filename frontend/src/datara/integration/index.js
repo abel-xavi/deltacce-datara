@@ -7,5 +7,7 @@ export { default as GalleryContainer } from './GalleryContainer';
 export { default as CountdownContainer } from './CountdownContainer';
 export { default as EventStatusBadge } from './EventStatusBadge';
 export { default as AddToCalendar } from './AddToCalendar';
+export { default as EventCalendarLinks } from './EventCalendarLinks';
+export { default as EventCardsContainer } from './EventCardsContainer';
 export { default as Lightbox } from './Lightbox';
 export { ContactFormContainer, SponsorshipFormContainer } from './EnquiryForms';

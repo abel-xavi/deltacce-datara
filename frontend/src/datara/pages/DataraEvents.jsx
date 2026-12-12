@@ -1,7 +1,7 @@
 import React from 'react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
-import EventCard from '../components/EventCard';
+import { EventCardsContainer } from '../integration';
 import { FEATURED_EVENTS } from '../data/events';
 
 export default function DataraEvents() {
@@ -15,9 +15,7 @@ export default function DataraEvents() {
         />
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {FEATURED_EVENTS.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
+          <EventCardsContainer cards={FEATURED_EVENTS} />
         </div>
       </section>
     </DataraLayout>

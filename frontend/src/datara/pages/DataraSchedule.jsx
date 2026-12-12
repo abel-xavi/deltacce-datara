@@ -1,8 +1,7 @@
 import React from 'react';
 import DataraLayout from '../components/DataraLayout';
 import SectionHeading from '../components/SectionHeading';
-import ScheduleList from '../components/ScheduleList';
-import { INITIAL_SCHEDULE } from '../data/schedule';
+import { ScheduleContainer } from '../integration';
 
 export default function DataraSchedule() {
   return (
@@ -13,7 +12,7 @@ export default function DataraSchedule() {
           title="Event Schedule"
           subtitle="Chronological schedule of confirmed DATARA '27 sessions."
         />
-        <ScheduleList groups={INITIAL_SCHEDULE.groups} isEmpty={INITIAL_SCHEDULE.isEmpty} />
+        <ScheduleContainer />
       </section>
     </DataraLayout>
   );
