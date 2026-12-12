@@ -1060,3 +1060,278 @@ export async function getPublicSiteSettings() {
     error: null,
   };
 }
+
+const ENQUIRY_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function createEnquiryError(message, { code = 'ENQUIRY_ERROR', status = null, fieldErrors = null, cause = null } = {}) {
+  const err = createClientError(message, cause);
+  err.code = code;
+  if (status !== null) err.status = status;
+  if (fieldErrors) err.fieldErrors = fieldErrors;
+  return err;
+}
+
+function normalizeOptionalFormText(value) {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+async function parseFunctionsError(error) {
+  const status = typeof error?.context?.status === 'number' ? error.context.status : null;
+  let parsedBody = null;
+
+  if (error?.context && typeof error.context.json === 'function') {
+    try {
+      parsedBody = await error.context.json();
+    } catch {
+      parsedBody = null;
+    }
+  }
+
+  const serverCode = parsedBody?.code;
+  const serverFieldErrors = isPlainObject(parsedBody?.fieldErrors) ? parsedBody.fieldErrors : null;
+
+  if (status === 429 || serverCode === 'RATE_LIMITED') {
+    return createEnquiryError(
+      parsedBody?.error || 'Too many submissions received recently. Please wait and try again later.',
+      { code: 'RATE_LIMITED', status: 429, cause: error }
+    );
+  }
+
+  if (status === 400 || serverCode === 'VALIDATION_ERROR') {
+    return createEnquiryError(
+      parsedBody?.error || 'Please check your enquiry details and try again.',
+      {
+        code: serverCode || 'VALIDATION_ERROR',
+        status: status || 400,
+        fieldErrors: serverFieldErrors,
+        cause: error,
+      }
+    );
+  }
+
+  if (status !== null && status >= 500) {
+    return createEnquiryError(
+      parsedBody?.error || 'Enquiry service is temporarily unavailable. Please try again later.',
+      { code: serverCode || 'SERVER_ERROR', status, cause: error }
+    );
+  }
+
+  if (error?.name === 'FunctionsFetchError') {
+    return createEnquiryError(
+      'Unable to reach the enquiry service. Please check your connection and try again.',
+      { code: 'NETWORK_ERROR', cause: error }
+    );
+  }
+
+  return createEnquiryError(
+    parsedBody?.error || error?.message || 'Unable to submit enquiry right now.',
+    { code: serverCode || 'ENQUIRY_ERROR', status, fieldErrors: serverFieldErrors, cause: error }
+  );
+}
+
+async function invokeEnquirySubmission(body) {
+  const { client, error: clientError } = getConfiguredClient();
+  if (clientError) return { data: null, error: clientError };
+
+  try {
+    const { data, error } = await client.functions.invoke(
+      'submit-datara-enquiry',
+      { body }
+    );
+
+    if (error) {
+      return { data: null, error: await parseFunctionsError(error) };
+    }
+
+    if (!isPlainObject(data) || data.accepted !== true) {
+      return {
+        data: null,
+        error: createEnquiryError('Enquiry submission was not accepted.', {
+          code: 'UNACCEPTED_RESPONSE',
+        }),
+      };
+    }
+
+    return {
+      data: {
+        accepted: true,
+        message:
+          typeof data.message === 'string' && data.message.trim()
+            ? data.message
+            : 'Thank you. Your enquiry has been received.',
+      },
+      error: null,
+    };
+  } catch (err) {
+    return {
+      data: null,
+      error: createEnquiryError(
+        'Unable to reach the enquiry service. Please try again.',
+        { code: 'NETWORK_ERROR', cause: err }
+      ),
+    };
+  }
+}
+
+/**
+ * Submits a general contact enquiry through the `submit-datara-enquiry` Edge Function.
+ *
+ * @param {Object} payload
+ * @param {string} payload.name - Sender name (2–120 characters).
+ * @param {string} payload.email - Valid email address (max 255 characters).
+ * @param {string} [payload.subject] - Subject line (max 200 characters).
+ * @param {string} payload.message - Message body (10–4000 characters).
+ * @param {string} [payload.website] - Honeypot field passed through for server detection.
+ * @param {string} [payload.sourcePage='/datara/contact']
+ * @returns {Promise<{ data: { accepted: boolean, message: string }|null, error: Error|null }>}
+ */
+export async function submitContactEnquiry(payload) {
+  if (!isPlainObject(payload)) {
+    return {
+      data: null,
+      error: createEnquiryError('Contact enquiry payload must be an object.', {
+        code: 'VALIDATION_ERROR',
+      }),
+    };
+  }
+
+  const fieldErrors = {};
+  const name = typeof payload.name === 'string' ? payload.name.trim() : '';
+  const email =
+    typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+  const subject = normalizeOptionalFormText(payload.subject);
+  const message =
+    typeof payload.message === 'string' ? payload.message.trim() : '';
+  const website = typeof payload.website === 'string' ? payload.website : '';
+  const sourcePage =
+    normalizeOptionalFormText(payload.sourcePage ?? payload.source_page) ||
+    '/datara/contact';
+
+  if (name.length < 2 || name.length > 120) {
+    fieldErrors.name = 'Name must be between 2 and 120 characters.';
+  }
+  if (!email || email.length > 255 || !ENQUIRY_EMAIL_REGEX.test(email)) {
+    fieldErrors.email = 'Please provide a valid email address.';
+  }
+  if (subject && subject.length > 200) {
+    fieldErrors.subject = 'Subject must not exceed 200 characters.';
+  }
+  if (message.length < 10 || message.length > 4000) {
+    fieldErrors.message = 'Message must be between 10 and 4000 characters.';
+  }
+
+  if (Object.keys(fieldErrors).length > 0 && !website.trim()) {
+    return {
+      data: null,
+      error: createEnquiryError('Please review your contact enquiry fields.', {
+        code: 'VALIDATION_ERROR',
+        status: 400,
+        fieldErrors,
+      }),
+    };
+  }
+
+  return invokeEnquirySubmission({
+    enquiry_type: 'contact',
+    name,
+    email,
+    subject,
+    message,
+    website,
+    source_page: sourcePage,
+  });
+}
+
+/**
+ * Submits a sponsorship/partnership enquiry through the `submit-datara-enquiry`
+ * Edge Function, mapping `organisation` to `organization_name`.
+ *
+ * @param {Object} payload
+ * @param {string} payload.name - Contact name (2–120 characters).
+ * @param {string} payload.organisation - Organisation/company name (2–200 characters).
+ * @param {string} payload.email - Valid email address (max 255 characters).
+ * @param {string} [payload.phone] - Optional phone number (7–30 characters).
+ * @param {string} [payload.sponsorshipInterest] - Optional sponsorship tier/interest (max 150 chars).
+ * @param {string} payload.message - Partnership details (10–4000 characters).
+ * @param {string} [payload.website] - Honeypot field passed through for server detection.
+ * @param {string} [payload.sourcePage='/datara/contact']
+ * @returns {Promise<{ data: { accepted: boolean, message: string }|null, error: Error|null }>}
+ */
+export async function submitSponsorshipEnquiry(payload) {
+  if (!isPlainObject(payload)) {
+    return {
+      data: null,
+      error: createEnquiryError('Sponsorship enquiry payload must be an object.', {
+        code: 'VALIDATION_ERROR',
+      }),
+    };
+  }
+
+  const fieldErrors = {};
+  const name = typeof payload.name === 'string' ? payload.name.trim() : '';
+  const organisation = normalizeOptionalFormText(
+    payload.organisation ?? payload.organization_name ?? payload.organization
+  );
+  const email =
+    typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+  const phone = normalizeOptionalFormText(payload.phone);
+  const sponsorshipInterest = normalizeOptionalFormText(
+    payload.sponsorshipInterest ?? payload.sponsorship_interest
+  );
+  const message =
+    typeof payload.message === 'string' ? payload.message.trim() : '';
+  const website = typeof payload.website === 'string' ? payload.website : '';
+  const sourcePage =
+    normalizeOptionalFormText(payload.sourcePage ?? payload.source_page) ||
+    '/datara/contact';
+
+  if (name.length < 2 || name.length > 120) {
+    fieldErrors.name = 'Contact name must be between 2 and 120 characters.';
+  }
+  if (!organisation || organisation.length < 2 || organisation.length > 200) {
+    fieldErrors.organisation =
+      'Organisation name must be between 2 and 200 characters.';
+  }
+  if (!email || email.length > 255 || !ENQUIRY_EMAIL_REGEX.test(email)) {
+    fieldErrors.email = 'Please provide a valid email address.';
+  }
+  if (phone && (phone.length < 7 || phone.length > 30)) {
+    fieldErrors.phone = 'Phone number must be between 7 and 30 characters.';
+  }
+  if (sponsorshipInterest && sponsorshipInterest.length > 150) {
+    fieldErrors.sponsorship_interest =
+      'Sponsorship interest must not exceed 150 characters.';
+  }
+  if (message.length < 10 || message.length > 4000) {
+    fieldErrors.message = 'Message must be between 10 and 4000 characters.';
+  }
+
+  if (Object.keys(fieldErrors).length > 0 && !website.trim()) {
+    return {
+      data: null,
+      error: createEnquiryError(
+        'Please review your sponsorship enquiry fields.',
+        {
+          code: 'VALIDATION_ERROR',
+          status: 400,
+          fieldErrors,
+        }
+      ),
+    };
+  }
+
+  return invokeEnquirySubmission({
+    enquiry_type: 'sponsorship',
+    name,
+    email,
+    phone,
+    organization_name: organisation,
+    sponsorship_interest: sponsorshipInterest,
+    message,
+    website,
+    source_page: sourcePage,
+  });
+}
