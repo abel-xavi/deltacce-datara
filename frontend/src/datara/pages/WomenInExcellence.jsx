@@ -17,7 +17,7 @@ export default function WomenInExcellence() {
           </span>
         </div>
 
-        <SectionHeading
+        <SectionHeading as="h1"
           title="Women in Excellence"
           subtitle="Award ceremony during Department Day honouring inspiring women across five award categories."
         />

@@ -18,7 +18,7 @@ export default function DepartmentDay() {
           </span>
         </div>
 
-        <SectionHeading
+        <SectionHeading as="h1"
           title="Department Day"
           subtitle={event?.summary}
         />

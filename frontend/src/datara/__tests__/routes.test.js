@@ -74,6 +74,18 @@ describe('every DATARA route renders without crashing', () => {
   });
 });
 
+describe('accessibility: exactly one h1 per page', () => {
+  test.each(ROUTES.map(([path]) => [path]))('%s has one h1', async (path) => {
+    await visit(path);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
+  test('the not-found page has one h1', async () => {
+    await visit('/datara/this-page-does-not-exist');
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+});
+
 describe('integrated content on the real pages', () => {
   test('Home: the live countdown is shown, with the days remaining', async () => {
     await visit('/datara');

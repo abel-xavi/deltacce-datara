@@ -7,7 +7,7 @@ export default function DataraAnnouncements() {
   return (
     <DataraLayout>
       <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-10">
-        <SectionHeading
+        <SectionHeading as="h1"
           eyebrow="Notices"
           title="Announcements"
           subtitle="Official updates and notices from the DATARA '27 organising team."

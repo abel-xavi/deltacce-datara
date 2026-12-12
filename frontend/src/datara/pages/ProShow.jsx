@@ -16,7 +16,7 @@ export default function ProShow() {
           </span>
         </div>
 
-        <SectionHeading
+        <SectionHeading as="h1"
           title="Pro Show"
           subtitle="Live musical performance celebrating creativity, entertainment and the vibrant spirit of DATARA '27."
         />

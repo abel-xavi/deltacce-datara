@@ -8,7 +8,7 @@ export default function DataraEvents() {
   return (
     <DataraLayout>
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
-        <SectionHeading
+        <SectionHeading as="h1"
           eyebrow="Programme"
           title="DATARA '27 Events"
           subtitle="Explore all flagship events and technical pre-events."
