@@ -15,6 +15,8 @@ import DataraPartners from '../pages/DataraPartners';
 import DataraGallery from '../pages/DataraGallery';
 import DataraContact from '../pages/DataraContact';
 import DataraNotFound from '../pages/DataraNotFound';
+import DataraAdminLogin from '../admin/pages/DataraAdminLogin';
+import DataraAdminWorkspace from '../admin/DataraAdminWorkspace';
 
 export default function DataraRoutes() {
   return (
@@ -33,6 +35,8 @@ export default function DataraRoutes() {
       <Route path="partners" element={<DataraPartners />} />
       <Route path="gallery" element={<DataraGallery />} />
       <Route path="contact" element={<DataraContact />} />
+      <Route path="admin/login" element={<DataraAdminLogin />} />
+      <Route path="admin/*" element={<DataraAdminWorkspace />} />
       <Route path="*" element={<DataraNotFound />} />
     </Routes>
   );
