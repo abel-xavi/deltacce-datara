@@ -288,7 +288,7 @@ export default function AdminContentForm({
               return (
                 <div
                   key={field.name}
-                  className="sm:col-span-2 flex items-start gap-3 rounded-md border border-[#14091E]/25 bg-[#FAF7FD] px-3.5 py-2.5"
+                  className="da-inset sm:col-span-2 flex items-start gap-3 rounded-md border px-3.5 py-2.5"
                 >
                   <input
                     id={inputId}
@@ -298,7 +298,7 @@ export default function AdminContentForm({
                     onChange={(e) => setFieldValue(field.name, e.target.checked)}
                     className="mt-0.5 h-5 w-5 accent-[#5B1E84]"
                   />
-                  <label htmlFor={inputId} className="text-sm font-bold text-[#14091E] cursor-pointer">
+                  <label htmlFor={inputId} className="da-text text-sm font-bold cursor-pointer">
                     {field.label}
                   </label>
                 </div>
@@ -308,9 +308,9 @@ export default function AdminContentForm({
             return (
               <div key={field.name} className={isFullWidth ? 'sm:col-span-2' : ''}>
                 <div className="mb-1 flex items-center justify-between gap-2">
-                  <label htmlFor={inputId} className="text-xs font-bold uppercase tracking-wide text-[#14091E]">
+                  <label htmlFor={inputId} className="da-text text-xs font-bold uppercase tracking-wide">
                     {field.label}
-                    {field.required && <span className="ml-1 text-[#C41264]">*</span>}
+                    {field.required && <span className="ml-1 text-[#E61C7A]">*</span>}
                   </label>
                   {field.type === 'slug' && field.slugSource && !formReadOnly && (
                     <button
@@ -318,7 +318,7 @@ export default function AdminContentForm({
                       onClick={() =>
                         setFieldValue(field.name, slugifyText(values[field.slugSource] || ''))
                       }
-                      className="inline-flex items-center gap-1 rounded border border-[#14091E] bg-[#F5E11B] px-2 py-0.5 text-[11px] font-bold text-[#14091E]"
+                      className="inline-flex items-center gap-1 rounded border border-[var(--da-border)] bg-[#F5E11B] px-2 py-0.5 text-[11px] font-bold text-[#14091E]"
                     >
                       <Sparkles className="h-3 w-3" aria-hidden="true" />
                       Generate
@@ -430,18 +430,18 @@ export default function AdminContentForm({
                   />
                 )}
 
-                {field.help && <p className="mt-1 text-[11px] text-[#574864]">{field.help}</p>}
+                {field.help && <p className="da-muted mt-1 text-[11px]">{field.help}</p>}
               </div>
             );
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-3 border-t-2 border-[#EAE5F0] pt-4">
+        <div className="da-divider flex flex-wrap items-center justify-end gap-3 border-t-2 pt-4">
           <button
             type="button"
             disabled={submitting}
             onClick={onCancel}
-            className="inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-white px-5 py-2 text-sm font-bold text-[#14091E] hover:bg-[#EAE5F0]"
+            className="da-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-bold"
           >
             {formReadOnly ? 'Close' : 'Cancel'}
           </button>
@@ -449,7 +449,7 @@ export default function AdminContentForm({
             <button
               type="submit"
               disabled={submitting}
-              className="datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-[#F5E11B] px-5 py-2 text-sm font-extrabold uppercase tracking-wider text-[#14091E] shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] hover:text-white disabled:opacity-50"
+              className="da-btn-primary datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-extrabold uppercase tracking-wider disabled:opacity-50"
             >
               {submitting ? 'Saving...' : isCreate ? `Create ${entityConfig.singular}` : 'Save Changes'}
             </button>
@@ -458,8 +458,8 @@ export default function AdminContentForm({
       </form>
 
       {(entityConfig.mediaSlots || []).length > 0 && (
-        <div className="space-y-3 border-t-2 border-[#14091E] pt-5">
-          <h3 className="datara-heading text-sm font-extrabold uppercase tracking-wider text-[#5B1E84]">
+        <div className="da-divider space-y-3 border-t-2 pt-5">
+          <h3 className="datara-heading da-accent text-sm font-extrabold uppercase tracking-wider">
             Managed Media Assets
           </h3>
           {entityConfig.mediaSlots.map((slotCfg) => (

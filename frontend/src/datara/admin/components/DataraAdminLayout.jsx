@@ -21,7 +21,8 @@ import {
   X,
 } from 'lucide-react';
 import { DATARA_PERMISSIONS, hasDataraPermission, signOutDataraAdmin } from '../../../services/dataraAuth';
-import { AdminStatusBadge } from './AdminUiPrimitives';
+import { useDataraAdminTheme } from '../utils/adminTheme';
+import { AdminStatusBadge, AdminThemeToggle } from './AdminUiPrimitives';
 import '../../styles/datara.css';
 import '../dataraAdmin.css';
 
@@ -63,7 +64,7 @@ function buildNavGroups(role) {
 
 function SidebarNavContent({ groups, adminProfile, role, onNavigate, onSignOut, signingOut }) {
   return (
-    <div className="flex h-full flex-col bg-[#14091E] text-white">
+    <div className="flex h-full flex-col bg-[var(--da-sidebar-bg)] text-white">
       <div className="border-b border-white/15 px-5 py-4">
         <div className="flex items-center justify-between gap-2">
           <div>
@@ -150,6 +151,7 @@ export default function DataraAdminLayout({
   const drawerRef = useRef(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const { theme, toggleTheme } = useDataraAdminTheme();
 
   const navGroups = buildNavGroups(role);
 
@@ -189,8 +191,11 @@ export default function DataraAdminLayout({
   };
 
   return (
-    <div className="datara-root datara-admin-shell min-h-screen flex">
-      <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:sticky lg:top-0 lg:h-screen border-r-2 border-[#14091E]">
+    <div
+      data-datara-admin-theme={theme}
+      className="datara-root datara-admin-shell min-h-screen flex"
+    >
+      <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:sticky lg:top-0 lg:h-screen border-r-2 border-[var(--da-border)]">
         <SidebarNavContent
           groups={navGroups}
           adminProfile={adminProfile}
@@ -234,39 +239,40 @@ export default function DataraAdminLayout({
       </dialog>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#14091E] bg-white px-4 py-3 sm:px-6">
+        <header className="da-header sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded border-2 border-[#14091E] bg-[#F5E11B] text-[#14091E] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded border-2 border-[var(--da-border)] bg-[#F5E11B] text-[#14091E] lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
             <div className="min-w-0">
-              <p className="datara-mono-label text-[10px] font-bold uppercase tracking-widest text-[#5B1E84]">
+              <p className="datara-mono-label da-accent text-[10px] font-bold uppercase tracking-widest">
                 DATARA &apos;27 Operations
               </p>
-              <h2 className="datara-heading truncate text-lg sm:text-xl font-extrabold text-[#14091E]">
+              <h2 className="datara-heading da-text truncate text-lg sm:text-xl font-extrabold">
                 {pageTitle}
               </h2>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="hidden sm:block text-right">
-              <p className="text-xs font-bold text-[#14091E]">
+              <p className="da-text text-xs font-bold">
                 {adminProfile?.fullName || 'DATARA Admin'}
               </p>
-              <p className="text-[11px] text-[#574864]">{adminProfile?.email}</p>
+              <p className="da-muted text-[11px]">{adminProfile?.email}</p>
             </div>
             <AdminStatusBadge value={role} />
+            <AdminThemeToggle theme={theme} onToggle={toggleTheme} />
             <button
               type="button"
               disabled={signingOut}
               onClick={handleSignOut}
-              className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded border-2 border-[#14091E] bg-white px-3 py-1.5 text-xs font-bold text-[#14091E] hover:bg-[#EAE5F0] disabled:opacity-50"
+              className="da-btn-secondary hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded px-3 py-1.5 text-xs font-bold disabled:opacity-50"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Sign Out

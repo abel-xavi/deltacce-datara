@@ -6,7 +6,8 @@ import {
   verifyCurrentDataraAdmin,
 } from '../../../services/dataraAuth';
 import LoadingState from '../../components/LoadingState';
-import { AdminAlert } from '../components/AdminUiPrimitives';
+import { AdminAlert, AdminThemeToggle } from '../components/AdminUiPrimitives';
+import { useDataraAdminTheme } from '../utils/adminTheme';
 import '../../styles/datara.css';
 import '../dataraAdmin.css';
 
@@ -20,6 +21,7 @@ function getSafeRedirectTarget(from) {
 export default function DataraAdminLogin() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { theme, toggleTheme } = useDataraAdminTheme();
 
   const [checkingSession, setCheckingSession] = useState(true);
   const [email, setEmail] = useState('');
@@ -90,28 +92,32 @@ export default function DataraAdminLogin() {
   };
 
   return (
-    <div className="datara-root datara-admin-shell min-h-screen flex flex-col justify-between px-4 py-8">
+    <div
+      data-datara-admin-theme={theme}
+      className="datara-root datara-admin-shell min-h-screen flex flex-col justify-between px-4 py-8"
+    >
       <div className="mx-auto w-full max-w-md flex-1 flex flex-col justify-center">
-        <div className="mb-5">
+        <div className="mb-5 flex items-center justify-between gap-3">
           <Link
             to="/datara"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#5B1E84] hover:text-[#E61C7A]"
+            className="da-accent inline-flex items-center gap-2 text-sm font-bold hover:text-[#E61C7A]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to DATARA &apos;27
           </Link>
+          <AdminThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
 
-        <div className="rounded-lg border-2 border-[#14091E] bg-white p-6 sm:p-8 shadow-[6px_6px_0_#14091E]">
+        <div className="da-card rounded-lg p-6 sm:p-8 shadow-[6px_6px_0_var(--da-shadow)]">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-md border-2 border-[#14091E] bg-[#F5E11B] text-[#14091E]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md border-2 border-[var(--da-border)] bg-[#F5E11B] text-[#14091E]">
               <Lock className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="datara-mono-label text-[11px] font-bold uppercase tracking-widest text-[#5B1E84]">
+              <p className="datara-mono-label da-accent text-[11px] font-bold uppercase tracking-widest">
                 DATARA &apos;27 Operations
               </p>
-              <h1 className="datara-heading text-2xl font-extrabold text-[#14091E]">
+              <h1 className="datara-heading da-text text-2xl font-extrabold">
                 Administrator Sign In
               </h1>
             </div>
@@ -133,7 +139,7 @@ export default function DataraAdminLogin() {
               <div>
                 <label
                   htmlFor="datara-admin-email"
-                  className="mb-1.5 block text-sm font-bold text-[#14091E]"
+                  className="da-text mb-1.5 block text-sm font-bold"
                 >
                   Administrator Email
                 </label>
@@ -158,7 +164,7 @@ export default function DataraAdminLogin() {
                   className="datara-admin-input"
                 />
                 {emailInvalid && (
-                  <p className="mt-1 text-xs font-semibold text-[#C41264]">
+                  <p className="mt-1 text-xs font-semibold text-[#E61C7A]">
                     Enter a valid email address.
                   </p>
                 )}
@@ -167,7 +173,7 @@ export default function DataraAdminLogin() {
               <div>
                 <label
                   htmlFor="datara-admin-password"
-                  className="mb-1.5 block text-sm font-bold text-[#14091E]"
+                  className="da-text mb-1.5 block text-sm font-bold"
                 >
                   Password
                 </label>
@@ -188,7 +194,7 @@ export default function DataraAdminLogin() {
                   className="datara-admin-input"
                 />
                 {passwordInvalid && (
-                  <p className="mt-1 text-xs font-semibold text-[#C41264]">
+                  <p className="mt-1 text-xs font-semibold text-[#E61C7A]">
                     Enter your password.
                   </p>
                 )}
@@ -197,7 +203,7 @@ export default function DataraAdminLogin() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="datara-mono-label mt-2 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded border-2 border-[#14091E] bg-[#F5E11B] px-5 py-3 text-sm font-extrabold uppercase tracking-wider text-[#14091E] shadow-[4px_4px_0_#14091E] hover:bg-[#E61C7A] hover:text-white disabled:opacity-50"
+                className="da-btn-primary datara-mono-label mt-2 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded px-5 py-3 text-sm font-extrabold uppercase tracking-wider shadow-[4px_4px_0_var(--da-shadow)] disabled:opacity-50"
               >
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 {submitting ? 'Verifying Credentials...' : 'Sign In to Dashboard'}
@@ -205,13 +211,13 @@ export default function DataraAdminLogin() {
             </form>
           )}
 
-          <p className="mt-6 border-t border-[#EAE5F0] pt-4 text-xs leading-relaxed text-[#574864]">
+          <p className="da-divider da-muted mt-6 border-t pt-4 text-xs leading-relaxed">
             Access is restricted to active DATARA administrators verified by database role policies.
           </p>
         </div>
       </div>
 
-      <footer className="mt-8 text-center text-xs text-[#574864]">
+      <footer className="da-muted mt-8 text-center text-xs">
         DATARA &apos;27 &middot; Department of Data Science, CCE Irinjalakuda
       </footer>
     </div>

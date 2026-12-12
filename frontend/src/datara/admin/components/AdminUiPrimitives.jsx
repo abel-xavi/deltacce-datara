@@ -5,6 +5,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Info,
+  Moon,
+  Search,
+  Sun,
   X,
 } from 'lucide-react';
 
@@ -26,7 +29,8 @@ const STATUS_BADGE_MAP = {
 
 export function AdminStatusBadge({ value, label, className = '' }) {
   const key = typeof value === 'string' ? value.toLowerCase() : '';
-  const style = STATUS_BADGE_MAP[key] || 'bg-white text-[#14091E] border-[#14091E]';
+  const style =
+    STATUS_BADGE_MAP[key] || 'da-inset da-text border-[var(--da-border)]';
   const text = label || (typeof value === 'string' ? value.replace(/_/g, ' ') : '—');
   return (
     <span
@@ -37,14 +41,66 @@ export function AdminStatusBadge({ value, label, className = '' }) {
   );
 }
 
+export function AdminThemeToggle({ theme = 'light', onToggle, className = '' }) {
+  const isDark = theme === 'dark';
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={isDark}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className={`da-btn-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded px-2.5 sm:px-3 py-1.5 text-xs font-bold ${className}`}
+    >
+      {isDark ? (
+        <Sun className="h-4 w-4 text-[#F5E11B]" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4 text-[#5B1E84]" aria-hidden="true" />
+      )}
+      <span className="hidden md:inline">{isDark ? 'Light' : 'Dark'}</span>
+    </button>
+  );
+}
+
+export function AdminSearchInput({
+  id,
+  label = 'Search Loaded Page',
+  value,
+  onChange,
+  placeholder = 'Search...',
+  className = '',
+}) {
+  return (
+    <div className={`min-w-[200px] flex-1 ${className}`}>
+      <label
+        htmlFor={id}
+        className="da-muted mb-1 block text-[11px] font-bold uppercase tracking-wider"
+      >
+        {label}
+      </label>
+      <div className="datara-admin-search-box">
+        <Search className="datara-admin-search-icon" aria-hidden="true" />
+        <input
+          id={id}
+          type="search"
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          className="datara-admin-input datara-admin-search-input"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function AdminAlert({ variant = 'info', title, message, onDismiss, className = '' }) {
   if (!message && !title) return null;
 
   const styles = {
-    error: 'border-[#C41264] bg-[#FFF5F9] text-[#7A093C]',
-    success: 'border-[#3F6212] bg-[#F7FEE7] text-[#365314]',
-    warning: 'border-[#B45309] bg-[#FFFBEB] text-[#78350F]',
-    info: 'border-[#5B1E84] bg-[#F5EFFB] text-[#3D105E]',
+    error: 'da-alert-error',
+    success: 'da-alert-success',
+    warning: 'da-alert-warning',
+    info: 'da-alert-info',
   };
 
   const Icon = variant === 'error' ? AlertCircle : variant === 'success' ? CheckCircle2 : Info;
@@ -135,18 +191,18 @@ export function AdminDialog({
       className={`datara-admin-dialog rounded-lg ${maxWidthClass}`}
     >
       <div className="flex flex-col max-h-[calc(100dvh-2rem)]">
-        <header className="flex items-start justify-between gap-4 border-b-2 border-[#14091E] bg-[#FAF7FD] px-5 py-4">
+        <header className="datara-admin-dialog-header flex items-start justify-between gap-4 px-5 py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="datara-heading text-lg font-extrabold text-[#14091E]">
+            <h2 id={titleId} className="datara-heading da-text text-lg font-extrabold">
               {title}
             </h2>
-            {subtitle && <p className="mt-0.5 text-xs text-[#574864]">{subtitle}</p>}
+            {subtitle && <p className="da-muted mt-0.5 text-xs">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border-2 border-[#14091E] bg-white text-[#14091E] hover:bg-[#F5E11B]"
+            className="da-btn-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -175,7 +231,7 @@ export function ConfirmDialog({
   return (
     <AdminDialog open={open} onClose={busy ? undefined : onCancel} title={title} maxWidthClass="w-full max-w-md">
       <div className="space-y-4">
-        <p className="text-sm leading-relaxed text-[#14091E]/85">{message}</p>
+        <p className="da-text text-sm leading-relaxed opacity-90">{message}</p>
         {errorMessage && <AdminAlert variant="error" message={errorMessage} />}
         <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
           <button
@@ -183,7 +239,7 @@ export function ConfirmDialog({
             autoFocus
             disabled={busy}
             onClick={onCancel}
-            className="inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-white px-4 py-2 text-sm font-bold text-[#14091E] hover:bg-[#EAE5F0] disabled:opacity-50"
+            className="da-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded px-4 py-2 text-sm font-bold disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -191,10 +247,10 @@ export function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className={`inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] px-4 py-2 text-sm font-bold shadow-[3px_3px_0_#14091E] disabled:opacity-50 ${
+            className={`inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[var(--da-border)] px-4 py-2 text-sm font-bold shadow-[3px_3px_0_var(--da-shadow)] disabled:opacity-50 ${
               destructive
                 ? 'bg-[#C41264] text-white hover:bg-[#9E0B4E]'
-                : 'bg-[#F5E11B] text-[#14091E] hover:bg-[#E61C7A] hover:text-white'
+                : 'da-btn-primary'
             }`}
           >
             {busy ? 'Processing...' : confirmLabel}
@@ -210,17 +266,17 @@ export function PaginationBar({ page, pageSize, itemCount, hasMore, onPageChange
   const to = page * pageSize + itemCount;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 text-xs text-[#574864]">
+    <div className="da-muted flex flex-wrap items-center justify-between gap-3 pt-3 text-xs">
       <p>
-        Showing <span className="font-bold text-[#14091E]">{from}</span>–
-        <span className="font-bold text-[#14091E]">{to}</span> (Page {page + 1})
+        Showing <span className="da-text font-bold">{from}</span>–
+        <span className="da-text font-bold">{to}</span> (Page {page + 1})
       </p>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => onPageChange(Math.max(0, page - 1))}
           disabled={page === 0}
-          className="inline-flex min-h-[40px] items-center gap-1 rounded border-2 border-[#14091E] bg-white px-3 py-1.5 font-bold text-[#14091E] hover:bg-[#F5E11B] disabled:opacity-40 disabled:pointer-events-none"
+          className="da-btn-secondary inline-flex min-h-[40px] items-center gap-1 rounded px-3 py-1.5 font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E] disabled:opacity-40 disabled:pointer-events-none"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           Previous
@@ -229,7 +285,7 @@ export function PaginationBar({ page, pageSize, itemCount, hasMore, onPageChange
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={!hasMore}
-          className="inline-flex min-h-[40px] items-center gap-1 rounded border-2 border-[#14091E] bg-white px-3 py-1.5 font-bold text-[#14091E] hover:bg-[#F5E11B] disabled:opacity-40 disabled:pointer-events-none"
+          className="da-btn-secondary inline-flex min-h-[40px] items-center gap-1 rounded px-3 py-1.5 font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E] disabled:opacity-40 disabled:pointer-events-none"
         >
           Next
           <ChevronRight className="h-4 w-4" aria-hidden="true" />

@@ -110,6 +110,8 @@ function renderAtDataraRoute(initialEntry) {
 describe('DATARA Admin Dashboard UI', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    window.localStorage.removeItem('datara_admin_theme');
+    document.documentElement.removeAttribute('data-datara-admin-theme');
     dataraAuth.signOutDataraAdmin.mockResolvedValue({ error: null });
     for (const [key, fn] of Object.entries(dataraAdminApi)) {
       if (typeof fn === 'function' && key.startsWith('list')) {
@@ -464,5 +466,154 @@ describe('DATARA Admin Dashboard UI', () => {
         'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1'
       );
     });
+  });
+
+  test('defaults to light mode, places theme toggle before Sign Out, persists dark mode in localStorage, and does not affect public routes', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'super_admin',
+      adminProfile: {
+        userId: '33333333-3333-4333-8333-333333333333',
+        email: 'super@datara.test',
+        fullName: 'Super Preview Admin',
+        role: 'super_admin',
+        isActive: true,
+      },
+      error: null,
+    });
+
+    const firstRender = renderAtDataraRoute('/datara/admin');
+    const toggleBtn = await screen.findByRole('button', { name: /Switch to dark mode/i });
+    const shell = firstRender.container.querySelector('.datara-admin-shell');
+    expect(shell).toHaveAttribute('data-datara-admin-theme', 'light');
+    expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
+
+    const header = firstRender.container.querySelector('header');
+    const signOutBtn = within(header).getByRole('button', { name: /Sign Out/i });
+    const roleBadge = within(header).getByText(/super admin/i);
+    expect(
+      roleBadge.compareDocumentPosition(toggleBtn) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      toggleBtn.compareDocumentPosition(signOutBtn) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+
+    fireEvent.click(toggleBtn);
+    expect(shell).toHaveAttribute('data-datara-admin-theme', 'dark');
+    expect(window.localStorage.getItem('datara_admin_theme')).toBe('dark');
+    expect(
+      screen.getByRole('button', { name: /Switch to light mode/i })
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(document.documentElement.getAttribute('data-datara-admin-theme')).toBeNull();
+    firstRender.unmount();
+
+    // Simulate reload / navigation persistence
+    const secondRender = renderAtDataraRoute('/datara/admin/content/events');
+    const secondToggle = await screen.findByRole('button', { name: /Switch to light mode/i });
+    const secondShell = secondRender.container.querySelector('.datara-admin-shell');
+    expect(secondShell).toHaveAttribute('data-datara-admin-theme', 'dark');
+    expect(secondToggle).toHaveAttribute('aria-pressed', 'true');
+
+    // Public navbar stays untouched even while dark mode preference is saved
+    const { container: publicContainer } = render(
+      <MemoryRouter initialEntries={['/datara']}>
+        <DataraNavbar />
+      </MemoryRouter>
+    );
+    expect(publicContainer.querySelector('[data-datara-admin-theme]')).toBeNull();
+  });
+
+  test('renders dedicated padded search input without icon interference on Events and Enquiries', async () => {
+    dataraAuth.verifyCurrentDataraAdmin.mockResolvedValue({
+      isAuthorized: true,
+      role: 'admin',
+      adminProfile: {
+        userId: '22222222-2222-4222-8222-222222222222',
+        email: 'admin@datara.test',
+        fullName: 'Test Admin',
+        role: 'admin',
+        isActive: true,
+      },
+      error: null,
+    });
+
+    dataraAdminApi.listAdminEvents.mockResolvedValue({
+      data: [
+        {
+          id: 'ev-1',
+          title: 'Main Day Flagship',
+          slug: 'main-day-flagship',
+          category: 'main_event',
+          status: 'published',
+        },
+        {
+          id: 'ev-2',
+          title: 'Workshop Track',
+          slug: 'workshop-track',
+          category: 'pre_event',
+          status: 'draft',
+        },
+      ],
+      error: null,
+    });
+
+    const eventsRender = renderAtDataraRoute('/datara/admin/content/events');
+    await screen.findByText('Workshop Track');
+    const eventsSearch = screen.getByRole('searchbox');
+    expect(eventsSearch).toHaveClass('datara-admin-input', 'datara-admin-search-input');
+    const eventsSearchBox = eventsSearch.closest('.datara-admin-search-box');
+    expect(eventsSearchBox).not.toBeNull();
+    expect(eventsSearchBox.querySelector('.datara-admin-search-icon')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
+
+    fireEvent.change(eventsSearch, { target: { value: 'Workshop' } });
+    expect(eventsSearch).toHaveValue('Workshop');
+    expect(screen.getByText('Workshop Track')).toBeInTheDocument();
+    expect(screen.queryByText('Main Day Flagship')).not.toBeInTheDocument();
+    eventsRender.unmount();
+
+    dataraAdminApi.listEnquiries.mockResolvedValue({
+      data: [
+        {
+          id: 'enq-1',
+          enquiry_type: 'contact',
+          status: 'new',
+          name: 'Priya Menon',
+          email: 'priya@example.edu',
+          subject: 'Speaker Schedule',
+          message: 'Question about Main Day.',
+          created_at: '2026-12-12T10:00:00Z',
+        },
+        {
+          id: 'enq-2',
+          enquiry_type: 'sponsorship',
+          status: 'in_review',
+          name: 'Rahul Nair',
+          email: 'rahul@sponsor.test',
+          organization_name: 'Delta Partner Corp',
+          organisation: 'Delta Partner Corp',
+          message: 'Sponsorship tier details.',
+          created_at: '2026-12-12T11:00:00Z',
+        },
+      ],
+      error: null,
+    });
+
+    renderAtDataraRoute('/datara/admin/enquiries');
+    await screen.findByText('Rahul Nair');
+    const enquirySearch = screen.getByRole('searchbox');
+    expect(enquirySearch).toHaveClass('datara-admin-input', 'datara-admin-search-input');
+    const enquirySearchBox = enquirySearch.closest('.datara-admin-search-box');
+    expect(enquirySearchBox.querySelector('.datara-admin-search-icon')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
+
+    fireEvent.change(enquirySearch, { target: { value: 'Delta Partner' } });
+    expect(enquirySearch).toHaveValue('Delta Partner');
+    expect(screen.getByText('Rahul Nair')).toBeInTheDocument();
+    expect(screen.queryByText('Priya Menon')).not.toBeInTheDocument();
   });
 });

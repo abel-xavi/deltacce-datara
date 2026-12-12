@@ -207,12 +207,12 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
+      <div className="da-card flex flex-wrap items-center justify-between gap-4 rounded-lg p-5">
         <div>
-          <h3 className="datara-heading text-xl font-extrabold text-[#14091E]">
+          <h3 className="da-text datara-heading text-xl font-extrabold">
             Administrator Allowlist
           </h3>
-          <p className="mt-1 text-xs text-[#574864]">
+          <p className="da-muted mt-1 text-xs">
             Add existing Supabase Auth users, adjust DATARA roles, or deactivate accounts. Database triggers prevent modifying user UUIDs or removing the last active super_admin.
           </p>
         </div>
@@ -220,7 +220,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <button
             type="button"
             onClick={loadAdmins}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded border-2 border-[#14091E] bg-white px-3.5 py-2 text-xs font-bold text-[#14091E] hover:bg-[#EAE5F0]"
+            className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Refresh
@@ -231,7 +231,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
               setCreateError('');
               setCreateOpen(true);
             }}
-            className="datara-mono-label inline-flex min-h-[42px] items-center gap-2 rounded border-2 border-[#14091E] bg-[#F5E11B] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#14091E] shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] hover:text-white"
+            className="da-btn-primary datara-mono-label inline-flex min-h-[42px] items-center gap-2 rounded px-4 py-2 text-xs font-extrabold uppercase tracking-wider"
           >
             <UserPlus className="h-4 w-4" aria-hidden="true" />
             Add Admin
@@ -258,7 +258,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           tabIndex={0}
           role="region"
           aria-label="DATARA administrators"
-          className="datara-admin-table-region shadow-[4px_4px_0_#14091E]"
+          className="datara-admin-table-region"
         >
           <table className="datara-admin-table">
             <thead>
@@ -278,18 +278,18 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
                 const isCurrentUser = row.user_id === adminProfile?.userId;
                 return (
                   <tr key={row.user_id}>
-                    <th scope="row" className="font-bold text-[#14091E]">
+                    <th scope="row" className="da-text font-bold">
                       <div className="flex items-center gap-1.5">
                         <span>{row.full_name}</span>
                         {isCurrentUser && (
-                          <span className="rounded bg-[#EAE5F0] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#5B1E84]">
+                          <span className="da-badge-muted rounded px-1.5 py-0.5 text-[10px] font-bold uppercase">
                             You
                           </span>
                         )}
                       </div>
-                      <div className="text-xs font-normal text-[#574864]">{row.email}</div>
+                      <div className="da-muted text-xs font-normal">{row.email}</div>
                     </th>
-                    <td data-label="Auth User ID" className="font-mono text-xs text-[#574864]">
+                    <td data-label="Auth User ID" className="da-muted font-mono text-xs">
                       {row.user_id}
                     </td>
                     <td data-label="Role">
@@ -309,7 +309,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
                         <button
                           type="button"
                           onClick={() => openEditModal(row)}
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#14091E] bg-[#F5E11B] px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#E61C7A] hover:text-white"
+                          className="da-btn-primary inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-bold shadow-none"
                         >
                           <Edit2 className="h-3.5 w-3.5" aria-hidden="true" />
                           Edit
@@ -324,7 +324,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
                               error: '',
                             })
                           }
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#C41264] bg-white px-2.5 py-1 text-xs font-bold text-[#C41264] hover:bg-[#FFF5F9]"
+                          className="da-btn-danger inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-bold"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           Remove
@@ -358,7 +358,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <div>
             <label
               htmlFor="new-admin-uid"
-              className="mb-1 block text-xs font-bold uppercase text-[#14091E]"
+              className="da-text mb-1 block text-xs font-bold uppercase"
             >
               Existing Auth User UUID *
             </label>
@@ -381,7 +381,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <div>
             <label
               htmlFor="new-admin-email"
-              className="mb-1 block text-xs font-bold uppercase text-[#14091E]"
+              className="da-text mb-1 block text-xs font-bold uppercase"
             >
               Email Address *
             </label>
@@ -403,7 +403,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <div>
             <label
               htmlFor="new-admin-name"
-              className="mb-1 block text-xs font-bold uppercase text-[#14091E]"
+              className="da-text mb-1 block text-xs font-bold uppercase"
             >
               Full Name *
             </label>
@@ -423,7 +423,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <div>
             <label
               htmlFor="new-admin-role"
-              className="mb-1 block text-xs font-bold uppercase text-[#14091E]"
+              className="da-text mb-1 block text-xs font-bold uppercase"
             >
               Assigned Role *
             </label>
@@ -448,14 +448,14 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
               type="button"
               disabled={createBusy}
               onClick={() => setCreateOpen(false)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-white px-4 py-2 text-sm font-bold text-[#14091E]"
+              className="da-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded px-4 py-2 text-sm font-bold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createBusy}
-              className="datara-mono-label inline-flex min-h-[44px] items-center justify-center gap-2 rounded border-2 border-[#14091E] bg-[#F5E11B] px-5 py-2 text-sm font-extrabold uppercase text-[#14091E] shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] hover:text-white disabled:opacity-50"
+              className="da-btn-primary datara-mono-label inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-5 py-2 text-sm font-extrabold uppercase disabled:opacity-50"
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               {createBusy ? 'Adding...' : 'Grant Access'}
@@ -483,7 +483,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <div>
             <label
               htmlFor="edit-admin-email"
-              className="mb-1 block text-xs font-bold uppercase text-[#14091E]"
+              className="da-text mb-1 block text-xs font-bold uppercase"
             >
               Email Address *
             </label>
@@ -505,7 +505,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <div>
             <label
               htmlFor="edit-admin-name"
-              className="mb-1 block text-xs font-bold uppercase text-[#14091E]"
+              className="da-text mb-1 block text-xs font-bold uppercase"
             >
               Full Name *
             </label>
@@ -525,7 +525,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
           <div>
             <label
               htmlFor="edit-admin-role"
-              className="mb-1 block text-xs font-bold uppercase text-[#14091E]"
+              className="da-text mb-1 block text-xs font-bold uppercase"
             >
               Role *
             </label>
@@ -547,7 +547,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
 
           <label
             htmlFor="edit-admin-active"
-            className="flex min-h-[44px] items-center gap-3 rounded border border-[#14091E]/25 bg-[#FAF7FD] px-3.5 py-2 cursor-pointer"
+            className="da-inset flex min-h-[44px] cursor-pointer items-center gap-3 rounded px-3.5 py-2"
           >
             <input
               id="edit-admin-active"
@@ -558,7 +558,7 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
               }
               className="h-5 w-5 accent-[#5B1E84]"
             />
-            <span className="text-sm font-bold text-[#14091E]">
+            <span className="da-text text-sm font-bold">
               Account Active (Inactive accounts cannot enter dashboard)
             </span>
           </label>
@@ -568,14 +568,14 @@ export default function AdminUsersSection({ role, adminProfile, refreshAdmin }) 
               type="button"
               disabled={editModal.busy}
               onClick={() => setEditModal((prev) => ({ ...prev, open: false }))}
-              className="inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-white px-4 py-2 text-sm font-bold text-[#14091E]"
+              className="da-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded px-4 py-2 text-sm font-bold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={editModal.busy}
-              className="datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-[#F5E11B] px-5 py-2 text-sm font-extrabold uppercase text-[#14091E] shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] hover:text-white disabled:opacity-50"
+              className="da-btn-primary datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-extrabold uppercase disabled:opacity-50"
             >
               {editModal.busy ? 'Saving...' : 'Update Administrator'}
             </button>

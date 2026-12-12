@@ -3,6 +3,9 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { RefreshCw, ShieldAlert } from 'lucide-react';
 import { signOutDataraAdmin, verifyCurrentDataraAdmin } from '../../../services/dataraAuth';
 import LoadingState from '../../components/LoadingState';
+import { getSavedAdminTheme } from '../utils/adminTheme';
+import '../../styles/datara.css';
+import '../dataraAdmin.css';
 
 /**
  * Auth route guard for /datara/admin/*.
@@ -59,9 +62,14 @@ export default function DataraAdminGuard({ children }) {
     runVerification();
   }, [runVerification]);
 
+  const theme = getSavedAdminTheme();
+
   if (state.loading) {
     return (
-      <div className="datara-root min-h-screen flex items-center justify-center bg-[#F6F3FA] px-4">
+      <div
+        data-datara-admin-theme={theme}
+        className="datara-root datara-admin-shell min-h-screen flex items-center justify-center px-4"
+      >
         <div className="w-full max-w-md">
           <LoadingState message="Verifying DATARA administrator access..." />
         </div>
@@ -71,25 +79,28 @@ export default function DataraAdminGuard({ children }) {
 
   if (state.error?.category === 'network' || state.error?.category === 'configuration') {
     return (
-      <div className="datara-root min-h-screen flex items-center justify-center bg-[#F6F3FA] px-4">
+      <div
+        data-datara-admin-theme={theme}
+        className="datara-root datara-admin-shell min-h-screen flex items-center justify-center px-4"
+      >
         <div
           role="alert"
-          className="w-full max-w-md rounded-lg border-2 border-[#14091E] bg-white p-6 shadow-[6px_6px_0_#14091E]"
+          className="da-card w-full max-w-md rounded-lg p-6"
         >
-          <div className="mb-3 flex items-center gap-2 text-[#C41264]">
+          <div className="mb-3 flex items-center gap-2 text-[#E61C7A]">
             <ShieldAlert className="h-5 w-5" aria-hidden="true" />
-            <h1 className="datara-heading text-lg font-extrabold text-[#14091E]">
+            <h1 className="datara-heading da-text text-lg font-extrabold">
               Verification Unavailable
             </h1>
           </div>
-          <p className="text-sm text-[#574864]">
+          <p className="da-muted text-sm">
             {state.error?.message || 'Unable to verify administrator session right now.'}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={runVerification}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded border-2 border-[#14091E] bg-[#F5E11B] px-4 py-2 text-sm font-bold text-[#14091E] shadow-[3px_3px_0_#14091E]"
+              className="da-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded px-4 py-2 text-sm font-bold"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Retry Check

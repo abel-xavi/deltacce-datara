@@ -45,20 +45,20 @@ export default function AdminMediaSection({ role }) {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
+      <div className="da-card rounded-lg p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="datara-heading text-xl font-extrabold text-[#14091E]">
+            <h3 className="datara-heading da-text text-xl font-extrabold">
               Media Staging &amp; Promotion
             </h3>
-            <p className="mt-1 text-xs text-[#574864]">
-              Uploads enter <code>datara-private-staging</code> via validated Edge Functions. Admins promote inspected assets to <code>datara-public-media</code>.
+            <p className="da-muted mt-1 text-xs">
+              Uploads enter <code className="da-subtle-pill rounded px-1">datara-private-staging</code> via validated Edge Functions. Admins promote inspected assets to <code className="da-subtle-pill rounded px-1">datara-public-media</code>.
             </p>
           </div>
           <button
             type="button"
             onClick={loadModuleRecords}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded border-2 border-[#14091E] bg-white px-3.5 py-2 text-xs font-bold text-[#14091E] hover:bg-[#F5E11B]"
+            className="da-btn-secondary inline-flex min-h-[40px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Refresh
@@ -69,7 +69,7 @@ export default function AdminMediaSection({ role }) {
           <div>
             <label
               htmlFor="media-module-select"
-              className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#574864]"
+              className="da-muted mb-1 block text-xs font-bold uppercase tracking-wider"
             >
               Content Type
             </label>
@@ -93,7 +93,7 @@ export default function AdminMediaSection({ role }) {
           <div>
             <label
               htmlFor="media-record-select"
-              className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#574864]"
+              className="da-muted mb-1 block text-xs font-bold uppercase tracking-wider"
             >
               Target {moduleConfig.singular}
             </label>
@@ -132,13 +132,13 @@ export default function AdminMediaSection({ role }) {
           description={`Create a ${moduleConfig.singular.toLowerCase()} first before attaching media.`}
         />
       ) : (
-        <div className="space-y-4 rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE5F0] pb-3">
+        <div className="da-card space-y-4 rounded-lg p-5">
+          <div className="da-divider flex flex-wrap items-center justify-between gap-2 border-b pb-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#574864]">
+              <p className="da-muted text-xs font-bold uppercase tracking-wider">
                 Selected {moduleConfig.singular}
               </p>
-              <h4 className="datara-heading text-lg font-extrabold text-[#14091E]">
+              <h4 className="datara-heading da-text text-lg font-extrabold">
                 {activeRecord.title || activeRecord.name}
               </h4>
             </div>

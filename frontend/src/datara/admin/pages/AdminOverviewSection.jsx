@@ -118,13 +118,13 @@ export default function AdminOverviewSection({ role, adminProfile }) {
     {
       label: 'Draft Events',
       value: draftEvents,
-      accent: 'bg-[#EAE5F0] text-[#14091E]',
+      accent: 'da-inset',
       to: '/datara/admin/content/events',
     },
     {
       label: 'Announcements',
       value: totalAnnouncements,
-      accent: 'bg-white text-[#14091E]',
+      accent: 'da-surface',
       to: '/datara/admin/content/announcements',
     },
   ];
@@ -163,15 +163,15 @@ export default function AdminOverviewSection({ role, adminProfile }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
+      <div className="da-card flex flex-wrap items-center justify-between gap-4 rounded-lg p-5">
         <div>
-          <p className="text-sm text-[#574864]">
+          <p className="da-muted text-sm">
             Signed in as{' '}
-            <span className="font-bold text-[#14091E]">
+            <span className="da-text font-bold">
               {adminProfile?.fullName || adminProfile?.email}
             </span>
           </p>
-          <p className="mt-1 text-xs text-[#574864]">
+          <p className="da-muted mt-1 text-xs">
             {role === 'editor'
               ? 'Editor access: manage drafts, upload staging media, and review public site settings.'
               : role === 'admin'
@@ -182,7 +182,7 @@ export default function AdminOverviewSection({ role, adminProfile }) {
         <button
           type="button"
           onClick={loadDashboard}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded border-2 border-[#14091E] bg-white px-4 py-2 text-xs font-bold text-[#14091E] hover:bg-[#F5E11B]"
+          className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-4 py-2 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Refresh Stats
@@ -202,7 +202,7 @@ export default function AdminOverviewSection({ role, adminProfile }) {
           <Link
             key={card.label}
             to={card.to}
-            className={`rounded-lg border-2 border-[#14091E] p-4 shadow-[4px_4px_0_#14091E] transition-transform hover:-translate-y-0.5 ${card.accent}`}
+            className={`rounded-lg border-2 border-[var(--da-border)] p-4 shadow-[4px_4px_0_var(--da-shadow)] transition-transform hover:-translate-y-0.5 ${card.accent}`}
           >
             <p className="datara-mono-label text-[11px] font-bold uppercase tracking-wider opacity-85">
               {card.label}
@@ -213,11 +213,11 @@ export default function AdminOverviewSection({ role, adminProfile }) {
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
-          <h3 className="datara-heading text-base font-extrabold text-[#14091E]">
+        <section className="da-card rounded-lg p-5">
+          <h3 className="datara-heading da-text text-base font-extrabold">
             Quick Management Navigation
           </h3>
-          <p className="mt-1 text-xs text-[#574864]">
+          <p className="da-muted mt-1 text-xs">
             Jump directly to your authorized DATARA modules.
           </p>
           <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -227,10 +227,10 @@ export default function AdminOverviewSection({ role, adminProfile }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="flex min-h-[46px] items-center justify-between gap-2 rounded border-2 border-[#14091E] bg-[#FAF7FD] px-3.5 py-2 text-sm font-bold text-[#14091E] hover:bg-[#F5E11B]"
+                  className="da-inset flex min-h-[46px] items-center justify-between gap-2 rounded border-2 border-[var(--da-border)] px-3.5 py-2 text-sm font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
                 >
                   <span className="flex items-center gap-2">
-                    <Icon className="h-4 w-4 shrink-0 text-[#5B1E84]" aria-hidden="true" />
+                    <Icon className="da-accent h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{item.label}</span>
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -241,42 +241,42 @@ export default function AdminOverviewSection({ role, adminProfile }) {
         </section>
 
         {canReadEnquiries && (
-          <section className="rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
+          <section className="da-card rounded-lg p-5">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h3 className="datara-heading text-base font-extrabold text-[#14091E]">
+                <h3 className="datara-heading da-text text-base font-extrabold">
                   Recent Enquiries
                 </h3>
-                <p className="mt-1 text-xs text-[#574864]">
+                <p className="da-muted mt-1 text-xs">
                   Latest contact &amp; sponsorship submissions.
                 </p>
               </div>
               <Link
                 to="/datara/admin/enquiries"
-                className="text-xs font-bold text-[#5B1E84] hover:text-[#E61C7A]"
+                className="da-accent text-xs font-bold hover:text-[#E61C7A]"
               >
                 View All &rarr;
               </Link>
             </div>
 
             {recentEnquiries.length === 0 ? (
-              <p className="mt-4 rounded border border-dashed border-[#5B1E84]/30 bg-[#FAF7FD] px-4 py-6 text-center text-xs text-[#574864]">
+              <p className="da-inset da-muted mt-4 rounded border border-dashed px-4 py-6 text-center text-xs">
                 No enquiries recorded yet.
               </p>
             ) : (
-              <ul className="mt-4 divide-y divide-[#EAE5F0]">
+              <ul className="da-divider mt-4 divide-y">
                 {recentEnquiries.map((item) => (
-                  <li key={item.id} className="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                  <li key={item.id} className="da-divider flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-[#14091E]">
+                      <p className="da-text truncate text-sm font-bold">
                         {item.name}
                       </p>
-                      <p className="truncate text-xs text-[#574864]">
+                      <p className="da-muted truncate text-xs">
                         {item.enquiryType === 'sponsorship'
                           ? item.organisation || 'Sponsorship enquiry'
                           : item.subject || 'General contact'}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-[#574864]">
+                      <p className="da-muted mt-0.5 text-[11px]">
                         {formatKolkataDateTime(item.createdAt)}
                       </p>
                     </div>

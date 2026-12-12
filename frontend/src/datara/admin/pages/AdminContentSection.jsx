@@ -5,7 +5,6 @@ import {
   Eye,
   Plus,
   RefreshCw,
-  Search,
   Trash2,
 } from 'lucide-react';
 import {
@@ -21,6 +20,7 @@ import { formatKolkataDateTime, prettifyEnum } from '../utils/adminFormatters';
 import {
   AdminAlert,
   AdminDialog,
+  AdminSearchInput,
   AdminStatusBadge,
   ConfirmDialog,
   PaginationBar,
@@ -37,9 +37,9 @@ function formatCellValue(col, row) {
   }
   if (col.type === 'boolean') {
     return value ? (
-      <span className="font-bold text-[#365314]">Yes</span>
+      <span className="font-bold text-[#65A30D]">Yes</span>
     ) : (
-      <span className="text-[#574864]">No</span>
+      <span className="da-muted">No</span>
     );
   }
   if (col.type === 'datetime') {
@@ -49,7 +49,7 @@ function formatCellValue(col, row) {
     return <span>{prettifyEnum(value)}</span>;
   }
   if (value === null || value === undefined || value === '') {
-    return <span className="text-[#574864]/60">&mdash;</span>;
+    return <span className="da-muted opacity-60">&mdash;</span>;
   }
   return <span>{String(value)}</span>;
 }
@@ -209,14 +209,14 @@ export default function AdminContentSection({ role }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
+      <div className="da-card flex flex-wrap items-center justify-between gap-4 rounded-lg p-5">
         <div>
-          <h3 className="datara-heading text-xl font-extrabold text-[#14091E]">
+          <h3 className="datara-heading da-text text-xl font-extrabold">
             {entityConfig.title}
           </h3>
-          <p className="mt-1 text-xs text-[#574864]">{entityConfig.description}</p>
+          <p className="da-muted mt-1 text-xs">{entityConfig.description}</p>
           {role === 'editor' && (
-            <p className="mt-1.5 text-xs font-semibold text-[#5B1E84]">
+            <p className="da-accent mt-1.5 text-xs font-semibold">
               {entityConfig.requiresManageSettingsToWrite
                 ? 'Editor role: read-only access to public site settings.'
                 : 'Editor role: you can create drafts and edit draft or unpublished records.'}
@@ -227,7 +227,7 @@ export default function AdminContentSection({ role }) {
           <button
             type="button"
             onClick={loadRows}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded border-2 border-[#14091E] bg-white px-3.5 py-2 text-xs font-bold text-[#14091E] hover:bg-[#EAE5F0]"
+            className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Refresh
@@ -236,7 +236,7 @@ export default function AdminContentSection({ role }) {
             <button
               type="button"
               onClick={() => setFormModal({ open: true, record: null })}
-              className="datara-mono-label inline-flex min-h-[42px] items-center gap-2 rounded border-2 border-[#14091E] bg-[#F5E11B] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#14091E] shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] hover:text-white"
+              className="da-btn-primary datara-mono-label inline-flex min-h-[42px] items-center gap-2 rounded px-4 py-2 text-xs font-extrabold uppercase tracking-wider"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               New {entityConfig.singular}
@@ -255,30 +255,14 @@ export default function AdminContentSection({ role }) {
 
       <section
         aria-label="Filter and search controls"
-        className="flex flex-wrap items-end gap-3 rounded-lg border-2 border-[#14091E] bg-white p-4"
+        className="da-panel flex flex-wrap items-end gap-3 rounded-lg p-4"
       >
-        <div className="min-w-[200px] flex-1">
-          <label
-            htmlFor={`search-${entityKey}`}
-            className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#574864]"
-          >
-            Search Loaded Page
-          </label>
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#574864]"
-              aria-hidden="true"
-            />
-            <input
-              id={`search-${entityKey}`}
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search ${entityConfig.title.toLowerCase()}...`}
-              className="datara-admin-input pl-9"
-            />
-          </div>
-        </div>
+        <AdminSearchInput
+          id={`search-${entityKey}`}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={`Search ${entityConfig.title.toLowerCase()}...`}
+        />
 
         {(entityConfig.filterFields || []).map((f) => {
           const filterId = `filter-${entityKey}-${f.name}`;
@@ -287,7 +271,7 @@ export default function AdminContentSection({ role }) {
               <label
                 key={f.name}
                 htmlFor={filterId}
-                className="flex min-h-[44px] items-center gap-2 rounded border-2 border-[#14091E] bg-[#FAF7FD] px-3 py-2 text-xs font-bold text-[#14091E] cursor-pointer"
+                className="da-inset flex min-h-[44px] items-center gap-2 rounded border-2 border-[var(--da-border)] px-3 py-2 text-xs font-bold cursor-pointer"
               >
                 <input
                   id={filterId}
@@ -308,7 +292,7 @@ export default function AdminContentSection({ role }) {
             <div key={f.name} className="min-w-[165px]">
               <label
                 htmlFor={filterId}
-                className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#574864]"
+                className="da-muted mb-1 block text-[11px] font-bold uppercase tracking-wider"
               >
                 {f.label}
               </label>
@@ -415,7 +399,7 @@ export default function AdminContentSection({ role }) {
               <button
                 type="button"
                 onClick={() => setFormModal({ open: true, record: null })}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded border-2 border-[#14091E] bg-[#F5E11B] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#14091E]"
+                className="da-btn-primary inline-flex min-h-[42px] items-center gap-2 rounded px-4 py-2 text-xs font-extrabold uppercase tracking-wider"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Create {entityConfig.singular}
@@ -429,7 +413,7 @@ export default function AdminContentSection({ role }) {
             tabIndex={0}
             role="region"
             aria-label={`${entityConfig.title} list`}
-            className="datara-admin-table-region shadow-[4px_4px_0_#14091E]"
+            className="datara-admin-table-region"
           >
             <table className="datara-admin-table">
               <thead>
@@ -451,7 +435,7 @@ export default function AdminContentSection({ role }) {
                     <tr key={row.id}>
                       {entityConfig.columns.map((col) =>
                         col.primary ? (
-                          <th key={col.key} scope="row" className="font-bold text-[#14091E]">
+                          <th key={col.key} scope="row" className="da-text font-bold">
                             {formatCellValue(col, row)}
                           </th>
                         ) : (
@@ -465,7 +449,7 @@ export default function AdminContentSection({ role }) {
                           <button
                             type="button"
                             onClick={() => setDetailModal({ open: true, record: row })}
-                            className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#14091E] bg-white px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#EAE5F0]"
+                            className="da-btn-secondary inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-bold"
                           >
                             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                             View
@@ -474,7 +458,7 @@ export default function AdminContentSection({ role }) {
                             <button
                               type="button"
                               onClick={() => setFormModal({ open: true, record: row })}
-                              className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#14091E] bg-[#F5E11B] px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#E61C7A] hover:text-white"
+                              className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#F5E11B] px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#E61C7A] hover:text-white"
                             >
                               <Edit2 className="h-3.5 w-3.5" aria-hidden="true" />
                               Edit
@@ -491,7 +475,7 @@ export default function AdminContentSection({ role }) {
                                   error: '',
                                 })
                               }
-                              className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#C41264] bg-white px-2.5 py-1 text-xs font-bold text-[#C41264] hover:bg-[#FFF5F9]"
+                              className="da-btn-danger inline-flex min-h-[36px] items-center gap-1 rounded border px-2.5 py-1 text-xs font-bold"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               Delete
@@ -569,11 +553,11 @@ export default function AdminContentSection({ role }) {
           <div className="space-y-5">
             <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {Object.entries(detailModal.record).map(([key, val]) => (
-                <div key={key} className="rounded border border-[#EAE5F0] bg-[#FAF7FD] p-2.5">
-                  <dt className="text-[10px] font-bold uppercase tracking-wider text-[#574864]">
+                <div key={key} className="da-inset rounded border p-2.5">
+                  <dt className="da-muted text-[10px] font-bold uppercase tracking-wider">
                     {key}
                   </dt>
-                  <dd className="mt-1 break-words text-xs font-medium text-[#14091E]">
+                  <dd className="da-text mt-1 break-words text-xs font-medium">
                     {val === null || val === undefined || val === ''
                       ? '—'
                       : typeof val === 'object'
@@ -584,7 +568,7 @@ export default function AdminContentSection({ role }) {
               ))}
             </dl>
             {(entityConfig.mediaSlots || []).length > 0 && (
-              <div className="space-y-3 border-t border-[#EAE5F0] pt-4">
+              <div className="da-divider space-y-3 border-t pt-4">
                 {entityConfig.mediaSlots.map((slotCfg) => (
                   <MediaSlotManager
                     key={slotCfg.slot}

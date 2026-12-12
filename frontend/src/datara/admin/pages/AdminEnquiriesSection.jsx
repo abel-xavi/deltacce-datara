@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Eye, RefreshCw, Search, Trash2 } from 'lucide-react';
+import { Eye, RefreshCw, Trash2 } from 'lucide-react';
 import {
   deleteEnquiry,
   getEnquiryById,
@@ -19,6 +19,7 @@ import {
 import {
   AdminAlert,
   AdminDialog,
+  AdminSearchInput,
   AdminStatusBadge,
   ConfirmDialog,
   PaginationBar,
@@ -200,19 +201,19 @@ export default function AdminEnquiriesSection({ role }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-[#14091E] bg-white p-5 shadow-[4px_4px_0_#14091E]">
+      <div className="da-card flex flex-wrap items-center justify-between gap-4 rounded-lg p-5">
         <div>
-          <h3 className="datara-heading text-xl font-extrabold text-[#14091E]">
+          <h3 className="datara-heading da-text text-xl font-extrabold">
             Enquiries Inbox
           </h3>
-          <p className="mt-1 text-xs text-[#574864]">
+          <p className="da-muted mt-1 text-xs">
             Review contact and sponsorship requests, log internal notes, and update status. Rate-limit hashes are never exposed in this console.
           </p>
         </div>
         <button
           type="button"
           onClick={loadRows}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded border-2 border-[#14091E] bg-white px-3.5 py-2 text-xs font-bold text-[#14091E] hover:bg-[#F5E11B]"
+          className="da-btn-secondary inline-flex min-h-[42px] items-center gap-2 rounded px-3.5 py-2 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           Refresh
@@ -229,35 +230,19 @@ export default function AdminEnquiriesSection({ role }) {
 
       <section
         aria-label="Enquiry filters"
-        className="flex flex-wrap items-end gap-3 rounded-lg border-2 border-[#14091E] bg-white p-4"
+        className="da-panel flex flex-wrap items-end gap-3 rounded-lg p-4"
       >
-        <div className="min-w-[200px] flex-1">
-          <label
-            htmlFor="search-enquiries"
-            className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#574864]"
-          >
-            Search Loaded Page
-          </label>
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#574864]"
-              aria-hidden="true"
-            />
-            <input
-              id="search-enquiries"
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search name, email, organization, subject..."
-              className="datara-admin-input pl-9"
-            />
-          </div>
-        </div>
+        <AdminSearchInput
+          id="search-enquiries"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search name, email, organization, subject..."
+        />
 
         <div className="min-w-[165px]">
           <label
             htmlFor="filter-enquiry-type"
-            className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#574864]"
+            className="da-muted mb-1 block text-[11px] font-bold uppercase tracking-wider"
           >
             Type
           </label>
@@ -282,7 +267,7 @@ export default function AdminEnquiriesSection({ role }) {
         <div className="min-w-[165px]">
           <label
             htmlFor="filter-enquiry-status"
-            className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#574864]"
+            className="da-muted mb-1 block text-[11px] font-bold uppercase tracking-wider"
           >
             Status
           </label>
@@ -320,7 +305,7 @@ export default function AdminEnquiriesSection({ role }) {
             tabIndex={0}
             role="region"
             aria-label="Enquiries list"
-            className="datara-admin-table-region shadow-[4px_4px_0_#14091E]"
+            className="datara-admin-table-region"
           >
             <table className="datara-admin-table">
               <thead>
@@ -338,9 +323,9 @@ export default function AdminEnquiriesSection({ role }) {
               <tbody>
                 {visibleRows.map((row) => (
                   <tr key={row.id}>
-                    <th scope="row" className="font-bold text-[#14091E]">
+                    <th scope="row" className="da-text font-bold">
                       <div>{row.name}</div>
-                      <div className="text-xs font-normal text-[#574864]">{row.email}</div>
+                      <div className="da-muted text-xs font-normal">{row.email}</div>
                     </th>
                     <td data-label="Type">{prettifyEnum(row.enquiryType)}</td>
                     <td data-label="Topic / Organization">
@@ -359,7 +344,7 @@ export default function AdminEnquiriesSection({ role }) {
                         <button
                           type="button"
                           onClick={() => openDetailModal(row)}
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#14091E] bg-[#F5E11B] px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#E61C7A] hover:text-white"
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--da-border)] bg-[#F5E11B] px-2.5 py-1 text-xs font-bold text-[#14091E] hover:bg-[#E61C7A] hover:text-white"
                         >
                           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                           Inspect &amp; Update
@@ -375,7 +360,7 @@ export default function AdminEnquiriesSection({ role }) {
                                 error: '',
                               })
                             }
-                            className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#C41264] bg-white px-2.5 py-1 text-xs font-bold text-[#C41264] hover:bg-[#FFF5F9]"
+                            className="da-btn-danger inline-flex min-h-[36px] items-center gap-1 rounded border px-2.5 py-1 text-xs font-bold"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             Delete
@@ -429,42 +414,42 @@ export default function AdminEnquiriesSection({ role }) {
           <div className="space-y-5">
             {detailModal.loading && <LoadingState message="Refreshing latest enquiry details..." />}
 
-            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-md border border-[#EAE5F0] bg-[#FAF7FD] p-4 text-xs">
+            <dl className="da-inset grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-md border p-4 text-xs">
               <div>
-                <dt className="font-bold uppercase text-[#574864]">Name</dt>
-                <dd className="mt-0.5 text-sm font-bold text-[#14091E]">{detailModal.record.name}</dd>
+                <dt className="da-muted font-bold uppercase">Name</dt>
+                <dd className="da-text mt-0.5 text-sm font-bold">{detailModal.record.name}</dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-[#574864]">Email</dt>
-                <dd className="mt-0.5 font-medium text-[#14091E]">{detailModal.record.email}</dd>
+                <dt className="da-muted font-bold uppercase">Email</dt>
+                <dd className="da-text mt-0.5 font-medium">{detailModal.record.email}</dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-[#574864]">Phone</dt>
-                <dd className="mt-0.5 text-[#14091E]">{detailModal.record.phone || '—'}</dd>
+                <dt className="da-muted font-bold uppercase">Phone</dt>
+                <dd className="da-text mt-0.5">{detailModal.record.phone || '—'}</dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-[#574864]">Organization</dt>
-                <dd className="mt-0.5 text-[#14091E]">{detailModal.record.organisation || '—'}</dd>
+                <dt className="da-muted font-bold uppercase">Organization</dt>
+                <dd className="da-text mt-0.5">{detailModal.record.organisation || '—'}</dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-[#574864]">Subject / Interest</dt>
-                <dd className="mt-0.5 text-[#14091E]">
+                <dt className="da-muted font-bold uppercase">Subject / Interest</dt>
+                <dd className="da-text mt-0.5">
                   {detailModal.record.subject || detailModal.record.sponsorshipInterest || '—'}
                 </dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-[#574864]">Source Page</dt>
-                <dd className="mt-0.5 text-[#14091E]">{detailModal.record.sourcePage || '—'}</dd>
+                <dt className="da-muted font-bold uppercase">Source Page</dt>
+                <dd className="da-text mt-0.5">{detailModal.record.sourcePage || '—'}</dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="font-bold uppercase text-[#574864]">Message</dt>
-                <dd className="mt-1 whitespace-pre-wrap rounded border border-[#EAE5F0] bg-white p-3 text-sm text-[#14091E]">
+                <dt className="da-muted font-bold uppercase">Message</dt>
+                <dd className="da-surface mt-1 whitespace-pre-wrap rounded border p-3 text-sm">
                   {detailModal.record.message}
                 </dd>
               </div>
             </dl>
 
-            <form onSubmit={handleSaveEnquiry} className="space-y-4 border-t border-[#EAE5F0] pt-4">
+            <form onSubmit={handleSaveEnquiry} className="da-divider space-y-4 border-t pt-4">
               {detailModal.error && (
                 <AdminAlert
                   variant="error"
@@ -477,7 +462,7 @@ export default function AdminEnquiriesSection({ role }) {
                 <div>
                   <label
                     htmlFor="enquiry-status-select"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#14091E]"
+                    className="da-text mb-1 block text-xs font-bold uppercase tracking-wider"
                   >
                     Workflow Status
                   </label>
@@ -501,7 +486,7 @@ export default function AdminEnquiriesSection({ role }) {
                 <div>
                   <label
                     htmlFor="enquiry-handled-at"
-                    className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#14091E]"
+                    className="da-text mb-1 block text-xs font-bold uppercase tracking-wider"
                   >
                     Handled At (IST, Auto on Handled)
                   </label>
@@ -521,7 +506,7 @@ export default function AdminEnquiriesSection({ role }) {
               <div>
                 <label
                   htmlFor="enquiry-admin-notes"
-                  className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#14091E]"
+                  className="da-text mb-1 block text-xs font-bold uppercase tracking-wider"
                 >
                   Internal Admin Notes
                 </label>
@@ -544,7 +529,7 @@ export default function AdminEnquiriesSection({ role }) {
                   onClick={() =>
                     setDetailModal((prev) => ({ ...prev, open: false, record: null }))
                   }
-                  className="inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-white px-5 py-2 text-sm font-bold text-[#14091E]"
+                  className="da-btn-secondary inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-bold"
                 >
                   Cancel
                 </button>
@@ -552,7 +537,7 @@ export default function AdminEnquiriesSection({ role }) {
                   <button
                     type="submit"
                     disabled={detailModal.saving}
-                    className="datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded border-2 border-[#14091E] bg-[#F5E11B] px-5 py-2 text-sm font-extrabold uppercase tracking-wider text-[#14091E] shadow-[3px_3px_0_#14091E] hover:bg-[#E61C7A] hover:text-white disabled:opacity-50"
+                    className="da-btn-primary datara-mono-label inline-flex min-h-[44px] items-center justify-center rounded px-5 py-2 text-sm font-extrabold uppercase tracking-wider disabled:opacity-50"
                   >
                     {detailModal.saving ? 'Saving...' : 'Save Status & Notes'}
                   </button>

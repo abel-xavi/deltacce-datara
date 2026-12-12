@@ -202,8 +202,8 @@ export default function MediaSlotManager({
 
   if (!entityId) {
     return (
-      <div className="rounded-md border-2 border-dashed border-[#5B1E84]/35 bg-[#FAF7FD] p-3 text-xs text-[#574864]">
-        <p className="font-bold text-[#14091E]">{label || slot} Media Slot</p>
+      <div className="da-inset rounded-md border-2 border-dashed p-3 text-xs da-muted">
+        <p className="da-text font-bold">{label || slot} Media Slot</p>
         <p className="mt-1">Save this record first to upload assets into private staging.</p>
       </div>
     );
@@ -212,15 +212,15 @@ export default function MediaSlotManager({
   return (
     <section
       aria-label={`${label || slot} media manager`}
-      className="rounded-lg border-2 border-[#14091E] bg-[#FAF7FD] p-4 space-y-3"
+      className="da-inset rounded-lg border-2 border-[var(--da-border)] p-4 space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h4 className="datara-heading text-sm font-extrabold text-[#14091E]">
+          <h4 className="datara-heading da-text text-sm font-extrabold">
             {label || slot}
           </h4>
-          <p className="text-xs text-[#574864]">
-            Slot <code className="rounded bg-[#EAE5F0] px-1">{slot}</code> &middot; JPEG, PNG, WebP, MP4, WebM, PDF (max 50 MB)
+          <p className="da-muted text-xs">
+            Slot <code className="da-subtle-pill rounded px-1">{slot}</code> &middot; JPEG, PNG, WebP, MP4, WebM, PDF (max 50 MB)
           </p>
         </div>
         <div>
@@ -254,7 +254,7 @@ export default function MediaSlotManager({
       )}
 
       {isStaged && (
-        <div className="flex items-start gap-2 rounded border border-[#B45309]/40 bg-[#FFFBEB] px-3 py-2 text-xs text-[#78350F]">
+        <div className="da-alert-warning flex items-start gap-2 rounded border px-3 py-2 text-xs">
           <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
             Stored in <strong>datara-private-staging</strong>. Public pages cannot view or publish this record until promoted.
@@ -263,19 +263,19 @@ export default function MediaSlotManager({
       )}
 
       {(path || externalPreviewUrl) && (
-        <div className="rounded-md border border-[#14091E]/25 bg-white p-3 space-y-2">
+        <div className="da-surface rounded-md border p-3 space-y-2">
           {previewUrl && mediaKind === 'image' && (
             <img
               src={previewUrl}
               alt={record?.alt_text || record?.poster_alt || record?.logo_alt || record?.photo_alt || label || slot}
-              className="max-h-48 w-auto rounded border border-[#14091E]/20 object-contain bg-[#FAF7FD]"
+              className="da-inset max-h-48 w-auto rounded border object-contain"
             />
           )}
           {previewUrl && mediaKind === 'video' && (
             <video
               src={previewUrl}
               controls
-              className="max-h-56 w-full rounded border border-[#14091E]/20 bg-black"
+              className="max-h-56 w-full rounded border border-[var(--da-border)] bg-black"
             />
           )}
           {previewUrl && mediaKind === 'pdf' && (
@@ -283,7 +283,7 @@ export default function MediaSlotManager({
               href={previewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded border border-[#14091E] bg-[#F5E11B] px-3 py-1.5 text-xs font-bold text-[#14091E]"
+              className="inline-flex items-center gap-2 rounded border border-[var(--da-border)] bg-[#F5E11B] px-3 py-1.5 text-xs font-bold text-[#14091E]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               Open PDF Preview
@@ -291,7 +291,7 @@ export default function MediaSlotManager({
             </a>
           )}
           {!previewUrl && path && (
-            <div className="flex items-center gap-2 text-xs text-[#574864]">
+            <div className="da-muted flex items-center gap-2 text-xs">
               {mediaKind === 'video' ? (
                 <Film className="h-4 w-4 shrink-0" aria-hidden="true" />
               ) : (
@@ -300,7 +300,7 @@ export default function MediaSlotManager({
               <span>Private asset stored (preview unavailable without active storage session)</span>
             </div>
           )}
-          <div className="text-[11px] text-[#574864] break-all">
+          <div className="da-muted text-[11px] break-all">
             {bucket && path ? (
               <span>
                 <strong>{bucket}</strong> / <code>{path}</code>
@@ -327,7 +327,7 @@ export default function MediaSlotManager({
             />
             <label
               htmlFor={inputId}
-              className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded border-2 border-[#14091E] bg-white px-3.5 py-1.5 text-xs font-bold text-[#14091E] hover:bg-[#F5E11B] ${
+              className={`da-btn-secondary inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded px-3.5 py-1.5 text-xs font-bold hover:!bg-[#F5E11B] hover:!text-[#14091E] ${
                 busyAction ? 'pointer-events-none opacity-50' : ''
               }`}
             >
@@ -351,7 +351,7 @@ export default function MediaSlotManager({
                 ? 'Promote staged media to datara-public-media'
                 : 'Only Admin or Super Admin can promote media to public'
             }
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border-2 border-[#14091E] bg-[#9AC21E] px-3.5 py-1.5 text-xs font-bold text-[#14091E] hover:bg-[#F5E11B] disabled:opacity-45 disabled:cursor-not-allowed"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border-2 border-[var(--da-border)] bg-[#9AC21E] px-3.5 py-1.5 text-xs font-bold text-[#14091E] hover:bg-[#F5E11B] disabled:opacity-45 disabled:cursor-not-allowed"
           >
             {canPromote ? (
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -374,7 +374,7 @@ export default function MediaSlotManager({
               setDeleteError('');
               setConfirmDeleteOpen(true);
             }}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border-2 border-[#14091E] bg-white px-3 py-1.5 text-xs font-bold text-[#C41264] hover:bg-[#FFF5F9] disabled:opacity-50"
+            className="da-btn-danger inline-flex min-h-[40px] items-center gap-1.5 rounded border-2 px-3 py-1.5 text-xs font-bold disabled:opacity-50"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             Delete Media
