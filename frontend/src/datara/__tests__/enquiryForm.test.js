@@ -141,6 +141,38 @@ describe('useEnquiryForm', () => {
     expect(result.current.message).toBe('');
   });
 
+  test('rate limiting shows a clear message and keeps what the user typed', async () => {
+    service.submitEnquiry.mockResolvedValue({ ok: false, reason: 'rate_limited' });
+    const { result } = setup();
+    fillAll(result);
+    await submit(result);
+    expect(result.current.status).toBe('error');
+    expect(result.current.message).toMatch(/too many enquiries/i);
+    expect(result.current.values.name).toBe('Test User');
+  });
+
+  test('server validation errors appear on the matching fields only', async () => {
+    service.submitEnquiry.mockResolvedValue({
+      ok: false,
+      reason: 'validation',
+      fieldErrors: { email: 'Please provide a valid email address.', sponsorship_interest: 'not a field here' },
+    });
+    const { result } = setup();
+    fillAll(result);
+    await submit(result);
+    expect(result.current.errors).toEqual({ email: 'Please provide a valid email address.' });
+    expect(result.current.status).toBe('idle');
+  });
+
+  test('server validation with no usable field errors falls back to a general message', async () => {
+    service.submitEnquiry.mockResolvedValue({ ok: false, reason: 'validation', fieldErrors: null });
+    const { result } = setup();
+    fillAll(result);
+    await submit(result);
+    expect(result.current.status).toBe('error');
+    expect(result.current.message).toMatch(/check your details/i);
+  });
+
   test('a real server failure shows an error', async () => {
     service.submitEnquiry.mockResolvedValue({ ok: false, reason: 'server_error' });
     const { result } = setup();

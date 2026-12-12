@@ -25,7 +25,8 @@ export function toAnnouncementItem(announcement) {
   return {
     id: announcement.id,
     title: announcement.title,
-    summary: announcement.body || announcement.summary || '',
+    // The card shows a short summary. Use the long body only when there is no summary.
+    summary: announcement.summary || announcement.body || '',
     // The card prints this string, so give it an unambiguous IST calendar date.
     publishedAt: announcement.publishedAt ? getISTDateKey(announcement.publishedAt) || '' : '',
     category: announcement.category || '',

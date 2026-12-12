@@ -96,6 +96,23 @@ export function useEnquiryForm(kind, initialValues) {
           setStatus('success');
         } else if (response && response.reason === 'not_configured') {
           setStatus('pending_backend');
+        } else if (response && response.reason === 'rate_limited') {
+          setStatus('error');
+          setMessage('Too many enquiries have been sent recently. Please wait a while and try again.');
+        } else if (response && response.reason === 'validation') {
+          // The server rejected specific fields. Show its messages on the matching inputs.
+          const shown = {};
+          Object.keys(initialValues).forEach((field) => {
+            const text = response.fieldErrors && response.fieldErrors[field];
+            if (typeof text === 'string' && text) shown[field] = text;
+          });
+          if (Object.keys(shown).length > 0) {
+            setErrors(shown);
+            setStatus('idle');
+          } else {
+            setStatus('error');
+            setMessage('Please check your details and try again.');
+          }
         } else {
           setStatus('error');
           setMessage('We could not send your enquiry. Please try again.');
