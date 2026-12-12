@@ -103,6 +103,24 @@ describe('selectSchedule', () => {
     expect(r.groups[0].items[0].timing).toBeNull();
   });
 
+  test('a date-only start means the time is unknown: no invented time, no end, no timing', () => {
+    const r = selectSchedule([row({ id: 'd', start_datetime: '2026-12-14', end_datetime: '2026-12-15' })], { now: NOW });
+    const item = r.groups[0].items[0];
+    expect(item.timeUnknown).toBe(true);
+    expect(item.timeLabel).toBe('Time to be announced');
+    expect(item.endsAt).toBeNull();
+    expect(item.timing).toBeNull();
+    expect(r.groups[0].dateKey).toBe('2026-12-14');
+  });
+
+  test('on the same day, a date-only item sorts after timed items', () => {
+    const r = selectSchedule([
+      row({ id: 'dateonly', title: 'AAA', start_datetime: '2027-01-16', end_datetime: null }),
+      row({ id: 'timed', title: 'ZZZ', start_datetime: '2027-01-16T10:00:00+05:30' }),
+    ]);
+    expect(r.groups[0].items.map((i) => i.id)).toEqual(['timed', 'dateonly']);
+  });
+
   test('computes timing per item', () => {
     const live = selectSchedule([row()], { now: new Date('2027-01-16T05:00:00Z') });
     expect(live.groups[0].items[0].timing).toBe('live');

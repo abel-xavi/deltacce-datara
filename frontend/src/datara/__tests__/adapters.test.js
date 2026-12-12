@@ -33,6 +33,13 @@ describe('toScheduleListProps (-> ScheduleList { groups, isEmpty })', () => {
     expect(last.items[0]).toMatchObject({ startTime: 'TBD', endTime: 'TBD' });
   });
 
+  test('a date-only item prints TBD for both times', () => {
+    const props = toScheduleListProps(
+      selectSchedule([{ id: 'x', title: 'Day only', status: 'published', start_datetime: '2026-12-14', end_datetime: null }])
+    );
+    expect(props.groups[0].items[0]).toMatchObject({ startTime: 'TBD', endTime: 'TBD' });
+  });
+
   test('empty or missing input gives the empty state', () => {
     expect(toScheduleListProps(selectSchedule([]))).toEqual({ groups: [], isEmpty: true });
     expect(toScheduleListProps(null)).toEqual({ groups: [], isEmpty: true });

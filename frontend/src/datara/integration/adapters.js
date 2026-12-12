@@ -12,7 +12,7 @@ export function toScheduleListProps(schedule) {
       id: item.id,
       title: item.title,
       description: item.description || '',
-      startTime: item.startsAt ? formatISTTime(item.startsAt) : 'TBD',
+      startTime: item.startsAt && !item.timeUnknown ? formatISTTime(item.startsAt) : 'TBD',
       endTime: item.endsAt ? formatISTTime(item.endsAt) : 'TBD',
       venue: item.venue || '',
     })),

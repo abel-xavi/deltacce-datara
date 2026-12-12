@@ -32,13 +32,13 @@ describe('getCountdownState (Main Day, 16 Jan 2027 IST)', () => {
     expect(s.parts.seconds).toBe(1);
   });
 
-  test('during: from 10:00 AM IST up to but not including 3:00 PM IST', () => {
+  test('during: from 10:00 AM IST up to but not including 3:30 PM IST', () => {
     expect(getCountdownState(new Date('2027-01-16T04:30:00Z')).phase).toBe(COUNTDOWN_PHASE.DURING);
-    expect(getCountdownState(new Date('2027-01-16T09:29:59Z')).phase).toBe(COUNTDOWN_PHASE.DURING);
+    expect(getCountdownState(new Date('2027-01-16T09:59:59Z')).phase).toBe(COUNTDOWN_PHASE.DURING);
   });
 
-  test('after: from 3:00 PM IST onwards, with zeroed parts', () => {
-    const s = getCountdownState(new Date('2027-01-16T09:30:00Z'));
+  test('after: from 3:30 PM IST onwards, with zeroed parts', () => {
+    const s = getCountdownState(new Date('2027-01-16T10:00:00Z'));
     expect(s.phase).toBe(COUNTDOWN_PHASE.AFTER);
     expect(s.parts).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   });
@@ -72,7 +72,7 @@ describe('useCountdown', () => {
   });
 
   test('stops ticking after the event is over', () => {
-    jest.setSystemTime(new Date('2027-01-16T09:29:59Z'));
+    jest.setSystemTime(new Date('2027-01-16T09:59:59Z'));
     const { result } = renderHook(() => useCountdown(MAIN_DAY));
     expect(result.current.phase).toBe('during');
 
