@@ -1,32 +1,32 @@
-# DATARA '27 integration layer (Person 3)
+# DATARA '27 integration layer
 
-Everything here lives in `src/datara/` next to Person 1's UI. Nothing in
-`components/`, `pages/`, `data/`, `routes/` or `styles/` was edited.
-
-Data flows one way:
+Everything the pages show now comes through one path:
 
 ```
 services (mock now, API later) -> selectors (visibility and ordering) -> hooks -> integration containers -> Person 1's components
 ```
 
-Person 1's components never fetch and never filter by status. Import everything
-from `../integration`.
+Person 1's components never fetch and never filter by status. The pages import
+containers from `../integration`.
 
-## Swaps for Person 1's pages (not applied, because those files are theirs)
+## Where each page gets its data
 
-| Page | Today | Replace with |
+| Page | Container | Source |
 |---|---|---|
-| `DataraHome.jsx` | its own `computeCountdown` plus `<Countdown parts phase />` | `<CountdownContainer />` |
-| `DataraSchedule.jsx` | `<ScheduleList groups={INITIAL_SCHEDULE.groups} ... />` | `<ScheduleContainer />` (or `eventId="..."` for one event) |
-| `DataraAnnouncements.jsx` | sorts `INITIAL_ANNOUNCEMENTS` itself | `<AnnouncementsContainer />` |
-| `DataraPartners.jsx` | `INITIAL_PARTNERS` | `<PartnersContainer />` |
-| `DataraGallery.jsx` | `<GalleryGrid images=... onOpen={empty} />` | `<GalleryContainer />` (the lightbox is included) |
-| `DataraContact.jsx` | local state and validation, always ends in `pending_backend` | `<ContactFormContainer />` and `<SponsorshipFormContainer />` |
-| Event pages and cards | hardcoded `status: 'Upcoming'` strings | `<EventStatusBadge slug="department-day" />` |
-| Event pages | no calendar link | `<AddToCalendar event={event} />` where `event` comes from `useEvents()` |
+| `DataraHome` | `CountdownContainer`, `EventCardsContainer` | `useCountdown`, `useEvents` |
+| `DataraEvents` | `EventCardsContainer` | `useEvents` |
+| `DataraSchedule` | `ScheduleContainer` | `useSchedule` |
+| `DataraAnnouncements` | `AnnouncementsContainer` | `useAnnouncements` |
+| `DataraPartners` | `PartnersContainer` | `usePartners` |
+| `DataraGallery` | `GalleryContainer` (includes the lightbox) | `useGallery` |
+| `DataraContact` | `ContactFormContainer`, `SponsorshipFormContainer` | `useEnquiryForm` |
+| `DepartmentDay`, `ProShow`, `WomenInExcellence` | `EventStatusBadge`, `EventCalendarLinks` | `useEvents` |
 
-Slugs used in the mock data match your routes: `department-day`,
-`women-in-excellence`, `proshow`, `pre-events`, `hacknsky`.
+Event cards keep Person 1's design content (`data/events.js`) and take only the
+status from live data. `data/events.js`, `data/team.js` and `data/forms.js` are
+still used by the pages. `data/schedule.js`, `data/announcements.js`,
+`data/partners.js` and `data/gallery.js` are no longer imported by anything. The
+same content now lives in `services/mock/mockData.js`.
 
 ## What each piece guarantees
 
@@ -36,8 +36,12 @@ Slugs used in the mock data match your routes: `department-day`,
 - **Event status:** Upcoming, Live or Completed from start and end. If an event
   has started but has no confirmed end (for example "15 Dec onwards"), the
   badge says TBD. No end is ever invented.
+- **Schedule:** a row whose `start_datetime` is only a date (for example
+  `2026-12-14`) shows its time as TBD and sorts after timed items on that day.
+- **Countdown:** targets 10:00 IST on 16 Jan 2027 and switches to "live" until
+  15:30 IST, then "concluded". Both times are in `config.js`.
 - **Calendar:** links appear only when date, start time and end time are all
-  confirmed, and the event is not over.
+  set, and the event is not over.
 - **Forms:** validation, a hidden honeypot named `website`, a 3 second minimum
   fill time and a 60 second cooldown. With no endpoint, the form status is
   `pending_backend`. A success message appears only when the service returns
@@ -60,18 +64,15 @@ Field names in the mock rows follow the agreed `events` and `schedules` shapes.
 The announcements, partners and gallery shapes are proposals until Person 2
 confirms them.
 
-## Conflicts between `data/*.js` and the confirmed facts (for the organisers to decide)
+## Running the checks
 
-I did not change these files. They need a decision from a person who knows the
-real values.
+From `frontend/`:
 
-| Item | In `data/*.js` | Confirmed |
-|---|---|---|
-| Pro Show time | 2:00 to 3:30 PM (`events.js`, `schedule.js`) | 2:00 to 3:00 PM |
-| Main Day end | 15:30 (`DATARA_META.mainDayEndIso`) | `config.js` uses 15:00 (the Pro Show end). Change `MAIN_DAY.end` if different. |
-| HACKnSKY link | a hacknsky.in address is set | URL is TBD |
-| Official Launch 14 Dec, Internal Hackathon Qualifier 9 Jan, Curtain Raiser 14 Jan, "DISHA '27" | present | not in the confirmed list |
-| Coordinator names and phone numbers (`data/team.js`) | present | not in the confirmed list |
+- `npm test -- --watchAll=false` runs every test, including route tests for all
+  `/datara/*` pages and a smoke test of the whole app.
+- `npx eslint src --ext .js,.jsx --max-warnings 0` lints everything.
+- `npm run build` makes the production build.
 
-Person 1's file says these come from the official brochure. I cannot verify
-that from the repository.
+`package.json` maps `react-router/dom` for Jest, and `src/setupTests.js`
+provides `TextEncoder`, because Create React App's Jest 27 cannot load
+react-router v7 without them.
