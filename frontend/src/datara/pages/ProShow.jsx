@@ -190,19 +190,30 @@ function ProShowContent({ liveEvent }) {
 
   return (
     <DataraLayout>
-      <section className="border-b-[3px] border-[#1B0F2E] bg-[#F26D1F] text-[#1B0F2E]">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+      <section className="relative overflow-hidden border-b border-[#1B0F2E]/15 bg-[#F26D1F] text-[#1B0F2E]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 opacity-15"
+        >
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="h-full w-full block">
+            <polygon
+              fill="#1B0F2E"
+              points="0,120 0,88 180,44 360,82 540,28 740,76 960,22 1150,68 1310,36 1440,78 1440,120"
+            />
+          </svg>
+        </div>
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-8">
           <header className="space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <EventStatusBadge slug="proshow" />
               {headerMetaParts.length > 0 && (
-                <span className="ascent-mono rounded-full border-2 border-[#1B0F2E] bg-[#FFF7E6] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1B0F2E]">
+                <span className="ascent-mono rounded-full bg-[#1B0F2E] px-3.5 py-1 text-xs font-medium uppercase tracking-wider text-[#FFF7E6]">
                   {headerMetaParts.join(' · ')}
                 </span>
               )}
             </div>
 
-            <SectionHeading as="h1" title={title} subtitle={heroSubtitle} />
+            <SectionHeading as="h1" eyebrow="Entertainment · Main Day" eyebrowColor="#1B0F2E" title={title} subtitle={heroSubtitle} />
 
             <EventHeroBanner event={liveEvent} title={title} />
           </header>
@@ -211,24 +222,24 @@ function ProShowContent({ liveEvent }) {
 
       <section className="mx-auto max-w-5xl px-4 sm:px-6 py-14 sm:py-16 space-y-12">
         <div className="space-y-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div className="rounded-[24px] border-2 border-[#1B0F2E] bg-white p-6 shadow-[4px_4px_0_#1B0F2E]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
-                <Calendar className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="datara-card bg-white p-6">
+              <div className="ascent-mono flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#5E1A93]">
+                <Calendar className="h-3.5 w-3.5 text-[#C20F66]" aria-hidden="true" />
                 <span>Date</span>
               </div>
               <div className="ascent-display mt-2 text-lg font-extrabold text-[#1B0F2E]">{dateDisplay}</div>
             </div>
-            <div className="rounded-[24px] border-2 border-[#1B0F2E] bg-white p-6 shadow-[4px_4px_0_#1B0F2E]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
-                <Clock className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
+            <div className="datara-card bg-white p-6">
+              <div className="ascent-mono flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#5E1A93]">
+                <Clock className="h-3.5 w-3.5 text-[#C20F66]" aria-hidden="true" />
                 <span>Time</span>
               </div>
               <div className="ascent-display mt-2 text-lg font-extrabold text-[#1B0F2E]">{timeDisplay}</div>
             </div>
-            <div className="rounded-[24px] border-2 border-[#1B0F2E] bg-white p-6 shadow-[4px_4px_0_#1B0F2E]">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
-                <MapPin className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
+            <div className="datara-card bg-white p-6">
+              <div className="ascent-mono flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#5E1A93]">
+                <MapPin className="h-3.5 w-3.5 text-[#C20F66]" aria-hidden="true" />
                 <span>Venue</span>
               </div>
               <div className="ascent-display mt-2 text-lg font-extrabold text-[#1B0F2E]">{venueDisplay}</div>

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import dataraWordmark from '../assets/datara-wordmark.svg';
 
 const DATARA_NAV_LINKS = [
@@ -12,55 +12,159 @@ const DATARA_NAV_LINKS = [
   { label: 'Contact', to: '/datara/contact' },
 ];
 
+const MORE_DATARA_LINKS = [
+  { label: 'HACKnSKY', to: '/datara/hacknsky' },
+  { label: 'Department Day', to: '/datara/events/department-day' },
+  { label: "DISHA ’27 Awards", to: '/datara/events/women-in-excellence' },
+  { label: 'Pro Show', to: '/datara/events/proshow' },
+  { label: 'Technical Pre-Events', to: '/datara/events/pre-events' },
+  { label: 'Announcements', to: '/datara/announcements' },
+  { label: 'Partners', to: '/datara/partners' },
+  { label: 'Gallery', to: '/datara/gallery' },
+];
+
 /**
- * Independent DATARA '27 Navigation Bar.
- * Styled directly from the official DATARA '27 brochure palette.
+ * Independent DATARA '27 Navigation Bar ("The Ascent, v2").
+ * Sticky frosted warm-paper header with pill links, More dropdown for secondary
+ * subpages, magenta Partner CTA, and responsive mobile drawer.
  */
 export default function DataraNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const moreRef = useRef(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setMoreOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!moreOpen) return undefined;
+    const onDocClick = (event) => {
+      if (moreRef.current && !moreRef.current.contains(event.target)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMoreOpen(false);
+    };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [moreOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b-[3px] border-[#14091E] bg-[#5B1E84] text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-3">
-        {/* Brochure-inspired DATARA '27 Brand Mark */}
+    <header
+      className={`sticky top-0 z-50 border-b border-[#1B0F2E]/10 bg-[#FFF7E6]/92 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? 'shadow-[0_1px_0_rgba(27,15,46,0.2)]' : ''
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Brand Wordmark */}
         <Link
           to="/datara"
           aria-label="DATARA '27 home"
           onClick={() => setMobileOpen(false)}
-          className="group flex min-w-0 items-center rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E11B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#5B1E84]"
+          className="group flex min-w-0 shrink-0 items-center rounded-md focus-visible:outline-2"
         >
-          <span className="min-w-0 flex-1">
-            <img
-              src={dataraWordmark}
-              alt=""
-              width="1600"
-              height="222"
-              loading="eager"
-              decoding="async"
-              className="block h-8 sm:h-[42px] w-auto max-w-[220px] sm:max-w-[300px] lg:max-w-[320px] min-w-0 object-contain object-left"
-            />
-          </span>
+          <img
+            src={dataraWordmark}
+            alt=""
+            width="1600"
+            height="222"
+            loading="eager"
+            decoding="async"
+            className="block h-7 sm:h-8 w-auto max-w-[190px] sm:max-w-[235px] object-contain object-left"
+          />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav aria-label="DATARA navigation" className="hidden lg:flex shrink-0 items-center gap-1.5">
-          {DATARA_NAV_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `datara-mono-label px-3 py-1.5 text-sm font-bold uppercase tracking-wide transition-colors border-2 ${
-                  isActive
-                    ? 'border-[#14091E] bg-[#E61C7A] text-white shadow-[3px_3px_0_#14091E]'
-                    : 'border-transparent text-white/90 hover:border-[#F5E11B]/50 hover:text-[#F5E11B]'
-                }`
-              }
+        {/* Desktop Primary Pill Navigation + Secondary Tabs + Partner CTA */}
+        <div className="hidden lg:flex items-center gap-1.5">
+          <nav aria-label="DATARA navigation" className="flex items-center gap-1">
+            {DATARA_NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `block rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#FBEBC8] text-[#1B0F2E]'
+                      : 'text-[#1B0F2E]/85 hover:bg-[#FBEBC8] hover:text-[#1B0F2E]'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Secondary tabs popover */}
+          <div ref={moreRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((prev) => !prev)}
+              aria-expanded={moreOpen}
+              aria-haspopup="true"
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-[15px] font-semibold transition-colors ${
+                moreOpen
+                  ? 'bg-[#FBEBC8] text-[#1B0F2E]'
+                  : 'text-[#1B0F2E]/85 hover:bg-[#FBEBC8] hover:text-[#1B0F2E]'
+              }`}
             >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+              <span>More</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {moreOpen && (
+              <div
+                role="menu"
+                aria-label="Additional festival pages"
+                className="absolute right-0 mt-2 w-60 rounded-2xl border border-[#1B0F2E]/15 bg-[#FFF7E6] p-2 shadow-[0_20px_40px_-18px_rgba(27,15,46,0.38)]"
+              >
+                {MORE_DATARA_LINKS.map((sub) => (
+                  <NavLink
+                    key={sub.to}
+                    to={sub.to}
+                    role="menuitem"
+                    onClick={() => setMoreOpen(false)}
+                    className={({ isActive }) =>
+                      `block rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-[#FBEBC8] text-[#C20F66]'
+                          : 'text-[#1B0F2E] hover:bg-[#FBEBC8]'
+                      }`
+                    }
+                  >
+                    {sub.label}
+                  </NavLink>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Link
+            to="/datara/partners"
+            className="ml-2 inline-flex min-h-[40px] items-center rounded-full bg-[#C20F66] px-4 py-2 text-[14px] font-bold text-white transition-colors hover:bg-[#1B0F2E] hover:text-[#FFF7E6]"
+          >
+            Partner with us
+          </Link>
+        </div>
 
         {/* Mobile Menu Toggle */}
         <button
@@ -69,9 +173,10 @@ export default function DataraNavbar() {
           aria-expanded={mobileOpen}
           aria-controls="datara-mobile-menu"
           aria-label={mobileOpen ? 'Close DATARA menu' : 'Open DATARA menu'}
-          className="inline-flex lg:hidden shrink-0 items-center justify-center border-2 border-[#14091E] bg-[#F5E11B] p-2 text-[#14091E] shadow-[3px_3px_0_#14091E]"
+          className="inline-flex lg:hidden min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-[#1B0F2E] bg-transparent px-3.5 text-sm font-bold text-[#1B0F2E] transition-colors hover:bg-[#FBEBC8]"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+          <span>{mobileOpen ? 'Close' : 'Menu'}</span>
         </button>
       </div>
 
@@ -80,25 +185,61 @@ export default function DataraNavbar() {
         <nav
           id="datara-mobile-menu"
           aria-label="DATARA mobile navigation"
-          className="lg:hidden border-t-[3px] border-[#14091E] bg-[#3D105E] px-4 py-4 space-y-2"
+          className="lg:hidden border-b-2 border-[#1B0F2E] bg-[#FFF7E6] px-4 sm:px-6 pb-5 pt-2 shadow-[0_24px_40px_-24px_rgba(27,15,46,0.45)]"
         >
-          {DATARA_NAV_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
+          <div className="space-y-1">
+            {DATARA_NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `block rounded-full px-4 py-3 text-base font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#FBEBC8] text-[#1B0F2E]'
+                      : 'text-[#1B0F2E] hover:bg-[#FBEBC8]'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+
+          <div className="mt-3 border-t border-[#1B0F2E]/15 pt-3">
+            <p className="ascent-mono px-4 pb-1.5 text-[11px] uppercase tracking-[0.12em] text-[#54486A]">
+              Explore more
+            </p>
+            <div className="grid grid-cols-2 gap-1.5">
+              {MORE_DATARA_LINKS.map((sub) => (
+                <NavLink
+                  key={sub.to}
+                  to={sub.to}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `block rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-[#FBEBC8] text-[#C20F66]'
+                        : 'text-[#1B0F2E]/85 hover:bg-[#FBEBC8]'
+                    }`
+                  }
+                >
+                  {sub.label}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <Link
+              to="/datara/partners"
               onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `datara-mono-label block px-3.5 py-2.5 text-sm font-bold uppercase tracking-wide border-2 ${
-                  isActive
-                    ? 'border-[#14091E] bg-[#E61C7A] text-white shadow-[3px_3px_0_#14091E]'
-                    : 'border-white/15 bg-white/5 text-white hover:border-[#F5E11B] hover:text-[#F5E11B]'
-                }`
-              }
+              className="flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#C20F66] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1B0F2E]"
             >
-              {item.label}
-            </NavLink>
-          ))}
+              Partner with us
+            </Link>
+          </div>
         </nav>
       )}
     </header>

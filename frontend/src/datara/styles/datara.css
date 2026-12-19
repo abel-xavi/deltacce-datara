@@ -1,43 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 /* ==========================================================================
-   DATARA '27 — Scoped Design System (Derived from Official Brochure)
+   DATARA '27 — "The Ascent", v2 Scoped Design System
    Strictly scoped to .datara-root so zero styles leak to the Delta CCE site.
+   Uses Bricolage Grotesque + DM Mono loaded cleanly from public/index.html.
    ========================================================================== */
 
 html.datara-html {
   font-size: 16px !important;
+  scroll-behavior: smooth;
 }
 
 .datara-root {
-  --datara-violet: #5b1e84;
+  --ascent-paper: #fff7e6;
+  --ascent-paper-2: #fbebc8;
+  --ascent-ink: #1b0f2e;
+  --ascent-muted: #54486a;
+  --ascent-magenta: #e6177c;
+  --ascent-magenta-d: #c20f66;
+  --ascent-violet: #5e1a93;
+  --ascent-teal: #087a93;
+  --ascent-lime: #a4e22b;
+  --ascent-orange: #f26d1f;
+  --ascent-yellow: #ffe600;
+  --ascent-olive: #6f7a0c;
+  --ascent-brown: #6e3410;
+  --ascent-r: 24px;
+  --ascent-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Mapped legacy tokens for shared builder/admin components */
+  --datara-violet: var(--ascent-violet);
   --datara-violet-deep: #3d105e;
   --datara-violet-mid: #4a146d;
-  --datara-magenta: #e61c7a;
-  --datara-magenta-dark: #c41264;
-  --datara-yellow: #f5e11b;
+  --datara-magenta: var(--ascent-magenta-d);
+  --datara-magenta-dark: #9f0b53;
+  --datara-yellow: var(--ascent-yellow);
   --datara-yellow-warm: #f2cf1d;
-  --datara-lime: #9ac21e;
-  --datara-orange: #f26d1f;
-  --datara-ink: #14091e;
-  --datara-paper: #fffdf7;
+  --datara-lime: var(--ascent-lime);
+  --datara-orange: var(--ascent-orange);
+  --datara-ink: var(--ascent-ink);
+  --datara-paper: var(--ascent-paper);
   --datara-surface: #ffffff;
-  --datara-muted: #574864;
+  --datara-muted: var(--ascent-muted);
 
-  background-color: var(--datara-paper);
-  color: var(--datara-ink);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  background-color: var(--ascent-paper);
+  color: var(--ascent-ink);
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Restore native OS/browser cursor semantics inside DATARA without wildcard '*' overrides */
-.datara-root {
+  overflow-x: clip;
   cursor: auto;
 }
 
+/* Restore native OS/browser cursor semantics inside DATARA without wildcard '*' overrides */
 .datara-root a,
 .datara-root button:not(:disabled),
 .datara-root [role='button']:not([aria-disabled='true']),
@@ -95,123 +110,257 @@ html.datara-html {
   cursor: row-resize;
 }
 
-/* Override Delta CCE base heading rules inside .datara-root */
+/* Skip to content link */
+.datara-root .ascent-skip {
+  position: absolute;
+  left: 12px;
+  top: -70px;
+  background: var(--ascent-ink);
+  color: var(--ascent-paper);
+  padding: 10px 18px;
+  border-radius: 999px;
+  z-index: 100;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.datara-root .ascent-skip:focus {
+  top: 12px;
+}
+
+/* Typography hierarchy */
 .datara-root h1,
 .datara-root h2,
 .datara-root h3,
 .datara-root h4,
 .datara-root h5,
 .datara-root h6 {
-  font-family: 'Syne', 'Space Grotesk', sans-serif;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   color: inherit;
   letter-spacing: -0.025em;
   font-weight: 800;
 }
 
-.datara-display {
-  font-family: 'Syne', 'Space Grotesk', sans-serif;
+.datara-root .datara-display,
+.datara-root .ascent-display {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 85;
 }
 
-.datara-mono-label,
-.datara-heading {
-  font-family: 'Space Grotesk', sans-serif;
+.datara-root .ascent-display--condensed {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'wdth' 75;
 }
 
-/* Brochure-inspired backgrounds: Royal Violet + subtle halftone dots */
-.datara-bg-violet {
-  background-color: var(--datara-violet, #5b1e84);
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(230, 28, 122, 0.14) 0%, transparent 48%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
-  background-size: 100% 100%, 18px 18px;
+.datara-root .datara-mono-label,
+.datara-root .datara-heading,
+.datara-root .ascent-mono {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Brochure-inspired backgrounds: Acid Yellow + halftone dot matrix */
-.datara-bg-yellow {
-  background-color: var(--datara-yellow, #f5e11b);
-  background-image:
-    radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.35) 0%, transparent 50%),
-    radial-gradient(rgba(242, 169, 0, 0.34) 1.75px, transparent 1.75px);
-  background-size: 100% 100%, 16px 16px;
+.datara-root .ascent-eyebrow {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Pop-art brochure sticker title (inspired by cover "Datara '27") */
-.datara-sticker-badge {
-  display: inline-block;
-  background-color: var(--datara-magenta);
+.datara-root .ascent-eyebrow::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.datara-root .ascent-h2 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: clamp(2.1rem, 4.8vw, 3.75rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 85;
+  text-wrap: balance;
+}
+
+/* Ascent v2 surface & card primitives */
+.datara-root .ascent-paper-2 {
+  background-color: var(--ascent-paper-2);
+}
+
+.datara-root .datara-bg-violet {
+  background-color: var(--ascent-violet);
+  background-image: radial-gradient(circle at 20% 20%, rgba(230, 23, 124, 0.14) 0%, transparent 50%);
+}
+
+.datara-root .datara-bg-yellow {
+  background-color: var(--ascent-yellow);
+}
+
+.datara-root .datara-card {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(27, 15, 46, 0.14);
+  border-radius: var(--ascent-r);
+  box-shadow: 0 18px 36px -24px rgba(27, 15, 46, 0.35);
+  transition: transform 0.28s var(--ascent-ease), box-shadow 0.28s var(--ascent-ease), border-color 0.28s var(--ascent-ease);
+}
+
+.datara-root .datara-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(27, 15, 46, 0.28);
+  box-shadow: 0 24px 44px -22px rgba(27, 15, 46, 0.42);
+}
+
+.datara-root .datara-card-violet,
+.datara-root .datara-card.datara-bg-violet {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background-color: var(--ascent-violet);
   color: #ffffff;
-  border: 3px solid var(--datara-ink);
-  box-shadow: 6px 6px 0 var(--datara-yellow);
-  transform: rotate(-2.5deg);
+  border: 1.5px solid rgba(27, 15, 46, 0.2);
+  border-radius: var(--ascent-r);
+  box-shadow: 0 20px 40px -24px rgba(27, 15, 46, 0.45);
 }
 
-/* Pop-art brochure heading with thick ink shadow (inspired by "flagship events" / "about us") */
-.datara-pop-title {
-  color: var(--datara-magenta);
-  -webkit-text-stroke: 1.5px var(--datara-ink);
-  text-shadow: 4px 4px 0 var(--datara-ink);
-}
-
-.datara-pop-title-yellow {
-  color: var(--datara-magenta);
-  -webkit-text-stroke: 1.5px var(--datara-ink);
-  text-shadow: 4px 4px 0 var(--datara-yellow);
-}
-
-/* Neo-brutalist brochure card with crisp border & hard offset shadow */
-.datara-card {
+.datara-root .datara-card-magenta {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  background-color: var(--datara-surface, #ffffff);
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.datara-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--datara-ink, #14091e);
-}
-
-.datara-card.datara-bg-violet,
-.datara-card-violet {
-  box-sizing: border-box;
-  max-width: 100%;
-  min-width: 0;
-  background-color: var(--datara-violet, #5b1e84);
+  background-color: var(--ascent-magenta-d);
   color: #ffffff;
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  border: 1.5px solid rgba(27, 15, 46, 0.2);
+  border-radius: var(--ascent-r);
+  box-shadow: 0 20px 40px -24px rgba(27, 15, 46, 0.45);
 }
 
-.datara-card-magenta {
+.datara-root .datara-card-yellow,
+.datara-root .datara-card.datara-bg-yellow {
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  background-color: var(--datara-magenta, #e61c7a);
-  color: #ffffff;
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  background-color: var(--ascent-yellow);
+  color: var(--ascent-ink);
+  border: 2px solid var(--ascent-ink);
+  border-radius: var(--ascent-r);
 }
 
-.datara-card.datara-bg-yellow,
-.datara-card-yellow {
+/* Bento Event Tiles (DATARA-27-redesign.html .bento / .tile) */
+.datara-root .ascent-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.datara-root .ascent-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ascent-r);
+  padding: clamp(22px, 2.8vw, 36px);
+  min-height: clamp(320px, 31vw, 400px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  transition: transform 0.35s var(--ascent-ease), box-shadow 0.35s var(--ascent-ease);
+}
+
+.datara-root .ascent-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 50px -26px rgba(27, 15, 46, 0.5);
+}
+
+.datara-root .ascent-tile-ghost {
+  position: absolute;
+  z-index: -1;
+  right: -0.04em;
+  top: -0.14em;
+  font-weight: 800;
+  font-size: clamp(7rem, 12vw, 11rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variation-settings: 'wdth' 75;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 979px) {
+  .datara-root .ascent-bento > .ascent-tile-col,
+  .datara-root .datara-events-grid.ascent-bento > article {
+    grid-column: span 12 / span 12 !important;
+  }
+}
+
+.datara-root .datara-events-grid.ascent-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.datara-root .datara-events-grid.ascent-bento > article {
+  flex: none;
+  max-width: none;
+  width: 100%;
+}
+
+@media (min-width: 980px) {
+  .datara-root .datara-events-grid.ascent-bento > article:nth-child(4n + 1),
+  .datara-root .datara-events-grid.ascent-bento > article:nth-child(4n + 4) {
+    grid-column: span 7 / span 7;
+  }
+  .datara-root .datara-events-grid.ascent-bento > article:nth-child(4n + 2),
+  .datara-root .datara-events-grid.ascent-bento > article:nth-child(4n + 3) {
+    grid-column: span 5 / span 5;
+  }
+  .datara-root .datara-events-grid.ascent-bento > article:nth-of-type(odd):last-of-type {
+    grid-column: span 12 / span 12;
+  }
+}
+
+/* Legacy flexbox grid support where explicitly used */
+.datara-events-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.datara-events-grid > article {
   box-sizing: border-box;
+  flex: 0 0 100%;
   max-width: 100%;
-  min-width: 0;
-  background-color: var(--datara-yellow, #f5e11b);
-  color: var(--datara-ink, #14091e);
-  border: 2px solid var(--datara-ink, #14091e);
-  box-shadow: 5px 5px 0 var(--datara-ink, #14091e);
-  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-/* Mobile-safe containers & wrapping for Event Builder sections while preserving max-w-5xl centering */
+@media (min-width: 640px) {
+  .datara-events-grid > article {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+    max-width: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .datara-events-grid > article {
+    flex: 0 0 calc((100% - 4.5rem) / 4);
+    max-width: calc((100% - 4.5rem) / 4);
+  }
+}
+
+/* Mobile-safe containers & wrapping for Event Builder sections */
 .datara-root .datara-builder-page {
   box-sizing: border-box;
   width: 100%;
@@ -268,61 +417,11 @@ html.datara-html {
   word-break: break-word;
 }
 
-/* Reusable centered-row Flexbox card layout for Events & Home Featured Events */
-.datara-events-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: 1.5rem;
-}
-
-.datara-events-grid > article {
-  box-sizing: border-box;
-  flex: 0 0 100%;
-  max-width: 100%;
-}
-
-@media (min-width: 640px) {
-  .datara-events-grid > article {
-    flex: 0 0 calc((100% - 1.5rem) / 2);
-    max-width: calc((100% - 1.5rem) / 2);
-  }
-}
-
-@media (min-width: 1024px) {
-  .datara-events-grid > article {
-    flex: 0 0 calc((100% - 4.5rem) / 4);
-    max-width: calc((100% - 4.5rem) / 4);
-  }
-}
-
-/* Focus rings for keyboard accessibility */
-.datara-root a:focus-visible,
-.datara-root button:focus-visible,
-.datara-root input:focus-visible,
-.datara-root textarea:focus-visible,
-.datara-root select:focus-visible {
-  outline: 3px solid var(--datara-yellow);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .datara-root *,
-  .datara-root *::before,
-  .datara-root *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Home Hero Logo: crop transparent 2000x2000 canvas padding cleanly without modifying datara.png */
+/* Hero Logo crop (clean aspect-ratio frame for datara.png 2000x2000 plate) */
 .datara-root .datara-hero-logo-wrap {
   width: 100%;
-  max-width: 640px;
-  aspect-ratio: 1920 / 616;
+  max-width: 340px;
+  aspect-ratio: 1000 / 319;
   overflow: hidden;
   margin: 0;
 }
@@ -336,60 +435,13 @@ html.datara-html {
   object-fit: contain;
 }
 
-/* ==========================================================================
-   DATARA '27 — "The Ascent" Design Tokens & Illustrations (scoped to .datara-root)
-   ========================================================================== */
-.datara-root {
-  --ascent-paper: #fff7e6;
-  --ascent-paper-2: #fbebc8;
-  --ascent-ink: #1b0f2e;
-  --ascent-muted: #5e5270;
-  --ascent-magenta: #e6177c;
-  --ascent-violet: #5e1a93;
-  --ascent-teal: #087a93;
-  --ascent-lime: #a4e22b;
-  --ascent-orange: #f26d1f;
-  --ascent-yellow: #ffe600;
-  --ascent-olive: #8e9a12;
-  --ascent-brown: #6e3410;
-}
-
-.datara-root .ascent-display {
-  font-family: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
-  font-variation-settings: 'wdth' 75;
-}
-
-.datara-root .ascent-mono {
-  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.datara-root .ascent-eyebrow {
-  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.datara-root .ascent-eyebrow::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  background: currentColor;
-  border-radius: 2px;
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
-
+/* Sun halo behind hero countdown passport card */
 .datara-root .ascent-sun {
   position: absolute;
   z-index: 0;
-  right: -12%;
-  top: -22%;
-  width: 106%;
+  right: -14%;
+  top: -20%;
+  width: 108%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--ascent-yellow);
@@ -399,36 +451,52 @@ html.datara-html {
 .datara-root .ascent-sun::after {
   content: '';
   position: absolute;
-  inset: -14%;
+  inset: -15%;
   border-radius: 50%;
-  border: 2px solid var(--ascent-yellow);
-  opacity: 0.55;
+  border: 2px solid rgba(255, 230, 0, 0.58);
 }
 
 .datara-root .ascent-sun::before {
   content: '';
   position: absolute;
-  inset: -28%;
+  inset: -32%;
   border-radius: 50%;
-  border: 2px solid var(--ascent-yellow);
-  opacity: 0.28;
+  border: 2px solid rgba(255, 230, 0, 0.3);
 }
 
-.datara-root .ascent-passport {
+/* Tilted dark countdown card (.count-card from DATARA-27-redesign.html) */
+.datara-root .ascent-count-card {
   position: relative;
   z-index: 1;
-  background: #ffffff;
-  border: 3px solid var(--ascent-ink);
-  border-radius: 28px;
-  box-shadow: 0 28px 56px -26px rgba(27, 15, 46, 0.48), 6px 6px 0 var(--ascent-ink);
-  transform: rotate(2deg);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: var(--ascent-ink);
+  color: var(--ascent-paper);
+  border-radius: var(--ascent-r);
+  padding: clamp(18px, 2.2vw, 28px);
+  box-shadow: 0 36px 70px -30px rgba(27, 15, 46, 0.6);
+  transform: rotate(1.5deg);
+  transition: transform 0.5s var(--ascent-ease);
 }
 
-.datara-root .ascent-passport:hover {
-  transform: rotate(0deg);
+.datara-root .ascent-count-card:hover {
+  transform: none;
 }
 
+@media (max-width: 980px) {
+  .datara-root .ascent-count-card {
+    transform: none;
+  }
+  .datara-root .ascent-sun {
+    top: -12%;
+    right: -16%;
+    width: 82%;
+  }
+  .datara-root .ascent-sun::before,
+  .datara-root .ascent-sun::after {
+    display: none;
+  }
+}
+
+/* Sway animation for cable car */
 @keyframes ascentSway {
   0%,
   100% {
@@ -445,14 +513,16 @@ html.datara-html {
   animation: ascentSway 4.2s ease-in-out infinite;
 }
 
+/* Roadmap dashed vertical track */
 .datara-root .ascent-rail {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(27, 15, 46, 0.24) 0 8px,
+    rgba(27, 15, 46, 0.22) 0 8px,
     transparent 8px 14px
   );
 }
 
+/* Partner section concentric circles */
 .datara-root .ascent-partner-rings {
   position: absolute;
   z-index: 0;
@@ -481,11 +551,11 @@ html.datara-html {
   inset: 24%;
 }
 
+/* Scroll reveal & hero rise */
 .datara-root [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.65s var(--ascent-ease), transform 0.65s var(--ascent-ease);
   transition-delay: var(--d, 0s);
 }
 
@@ -494,13 +564,56 @@ html.datara-html {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .datara-root .ascent-sway {
-    animation: none !important;
+@keyframes ascentRise {
+  to {
+    opacity: 1;
+    transform: none;
   }
-  .datara-root [data-reveal] {
+}
+
+.datara-root .ascent-hero-item {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: ascentRise 0.75s var(--ascent-ease) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+/* Accessible focus outlines */
+.datara-root a:focus-visible,
+.datara-root button:focus-visible,
+.datara-root input:focus-visible,
+.datara-root textarea:focus-visible,
+.datara-root select:focus-visible {
+  outline: 3px solid var(--ascent-ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.datara-root .ascent-on-dark a:focus-visible,
+.datara-root .ascent-on-dark button:focus-visible,
+.datara-root footer a:focus-visible,
+.datara-root footer button:focus-visible {
+  outline-color: var(--ascent-yellow);
+}
+
+/* Popover / dropdown & mobile dock helpers */
+@media (prefers-reduced-motion: reduce) {
+  html.datara-html {
+    scroll-behavior: auto;
+  }
+  .datara-root *,
+  .datara-root *::before,
+  .datara-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .datara-root [data-reveal],
+  .datara-root .ascent-hero-item {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
     transition: none !important;
   }
 }

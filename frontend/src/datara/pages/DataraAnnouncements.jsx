@@ -7,7 +7,7 @@ export default function DataraAnnouncements() {
   return (
     <DataraLayout>
       <DataraPageHeader
-        variant="orange"
+        tone="orange"
         eyebrow="Notices"
         title="Announcements"
         subtitle="Official updates and notices from the DATARA '27 organising team."

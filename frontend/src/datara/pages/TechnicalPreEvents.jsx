@@ -2,11 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Calendar, Clock, Code2, MapPin } from 'lucide-react';
 import DataraLayout from '../components/DataraLayout';
+import DataraPageHeader from '../components/DataraPageHeader';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import EventHeroBanner from '../components/EventHeroBanner';
 import LoadingState from '../components/LoadingState';
-import SectionHeading from '../components/SectionHeading';
 import { useTechnicalPreEvents } from '../hooks/useDataraData';
 import { PublishedEventGate } from '../integration';
 
@@ -17,7 +17,7 @@ function CompetitionCard({ competition }) {
     <article className="datara-card group w-full sm:w-[calc((100%_-_1.5rem)/2)] lg:w-[calc((100%_-_3rem)/3)] flex flex-col justify-between overflow-hidden bg-white">
       <div>
         {competition.posterUrl ? (
-          <div className="border-b-2 border-[#14091E] bg-[#14091E] aspect-[16/9] overflow-hidden">
+          <div className="border-b border-[#1B0F2E]/15 bg-[#1B0F2E] aspect-[16/9] overflow-hidden">
             <img
               src={competition.posterUrl}
               alt={competition.posterAlt || `${competition.title} poster`}
@@ -25,57 +25,57 @@ function CompetitionCard({ competition }) {
             />
           </div>
         ) : (
-          <div className="border-b-2 border-[#14091E] datara-bg-violet px-5 py-7 flex flex-col justify-end min-h-[140px]">
+          <div className="bg-[#087A93] px-6 py-7 flex flex-col justify-end min-h-[148px]">
             {competition.competitionType && (
-              <span className="datara-mono-label inline-block self-start bg-[#E61C7A] border border-[#14091E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white mb-2">
+              <span className="ascent-mono inline-block self-start rounded-full bg-white/18 px-3 py-0.5 text-[11px] font-medium uppercase tracking-[0.1em] text-white mb-2.5">
                 {competition.competitionType}
               </span>
             )}
-            <h2 className="datara-display text-2xl font-extrabold text-[#F5E11B] leading-tight break-words">
+            <h2 className="ascent-display text-2xl font-extrabold text-white leading-tight break-words">
               {competition.title}
             </h2>
           </div>
         )}
 
-        <div className="p-5 sm:p-6 space-y-3">
+        <div className="p-6 space-y-3">
           {competition.posterUrl && (
             <div className="space-y-1.5">
               {competition.competitionType && (
-                <span className="datara-mono-label inline-block bg-[#E61C7A] border border-[#14091E] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
+                <span className="ascent-mono inline-block rounded-full bg-[#C20F66] px-3 py-0.5 text-[11px] font-medium uppercase tracking-[0.1em] text-white">
                   {competition.competitionType}
                 </span>
               )}
-              <h2 className="datara-display text-xl font-extrabold text-[#14091E] leading-tight break-words">
+              <h2 className="ascent-display text-xl font-extrabold text-[#1B0F2E] leading-tight break-words">
                 {competition.title}
               </h2>
             </div>
           )}
 
           {competition.shortDescription && (
-            <p className="text-sm leading-relaxed text-[#574864] break-words">
+            <p className="text-[15px] leading-relaxed text-[#54486A] break-words">
               {competition.shortDescription}
             </p>
           )}
 
           {(scheduleParts.length > 0 || competition.venue) && (
-            <dl className="pt-1 space-y-1.5 text-xs font-semibold text-[#574864]">
+            <dl className="pt-2 border-t border-[#1B0F2E]/10 space-y-1.5 ascent-mono text-xs text-[#54486A]">
               {competition.dateDisplay && (
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <Calendar className="h-3.5 w-3.5 text-[#C20F66] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Date</dt>
                   <dd className="break-words">{competition.dateDisplay}</dd>
                 </div>
               )}
               {competition.timeDisplay && (
                 <div className="flex items-center gap-2">
-                  <Clock className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <Clock className="h-3.5 w-3.5 text-[#C20F66] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Time</dt>
                   <dd className="break-words">{competition.timeDisplay}</dd>
                 </div>
               )}
               {competition.venue && (
                 <div className="flex items-center gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-[#E61C7A] shrink-0" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-[#C20F66] shrink-0" aria-hidden="true" />
                   <dt className="sr-only">Venue</dt>
                   <dd className="break-words">{competition.venue}</dd>
                 </div>
@@ -85,12 +85,12 @@ function CompetitionCard({ competition }) {
         </div>
       </div>
 
-      <div className="px-5 sm:px-6 pb-5 pt-3 border-t-2 border-[#14091E]/10 flex items-center justify-between">
+      <div className="px-6 pb-5 pt-3 border-t border-[#1B0F2E]/10 flex items-center justify-between">
         <Link
           to={competition.route}
-          className="datara-mono-label inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A] transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#C20F66] hover:text-[#1B0F2E] transition-colors"
         >
-          View Details
+          <span>View Details</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
@@ -105,27 +105,23 @@ function TechnicalPreEventsContent({ liveEvent }) {
 
   return (
     <DataraLayout>
-      <section className="border-b-[3px] border-[#1B0F2E] bg-[#087A93] text-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-8">
-          <SectionHeading
-            as="h1"
-            dark
-            eyebrow="15 December 2026 onwards"
-            title="Technical Pre-events"
-            subtitle={
-              liveEvent.description ||
-              "Technical competitions, collaborative challenges and innovation-driven pre-events leading up to DATARA '27 Main Day."
-            }
-          />
-
-          <EventHeroBanner
-            event={liveEvent}
-            title={liveEvent.title || 'Technical Pre-Events'}
-          />
-        </div>
-      </section>
+      <DataraPageHeader
+        tone="teal"
+        backTo="/datara/events"
+        backLabel="Back to Events"
+        eyebrow="15 December 2026 onwards"
+        title="Technical Pre-events"
+        subtitle={
+          liveEvent.description ||
+          "Technical competitions, collaborative challenges and innovation-driven pre-events leading up to DATARA '27 Main Day."
+        }
+      />
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16 space-y-10">
+        <EventHeroBanner
+          event={liveEvent}
+          title={liveEvent.title || 'Technical Pre-Events'}
+        />
 
         <div className="space-y-6">
           {status === 'loading' ? (

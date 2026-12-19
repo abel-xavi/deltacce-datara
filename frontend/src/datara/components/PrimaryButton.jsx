@@ -1,8 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+const VARIANT_CLASSES = {
+  accent:
+    'border-[#C20F66] bg-[#C20F66] text-white hover:border-[#1B0F2E] hover:bg-[#1B0F2E] hover:text-[#FFF7E6]',
+  dark:
+    'border-[#1B0F2E] bg-[#1B0F2E] text-[#FFF7E6] hover:border-[#C20F66] hover:bg-[#C20F66] hover:text-white',
+  light:
+    'border-[#FFF7E6] bg-[#FFF7E6] text-[#1B0F2E] hover:border-[#FFE600] hover:bg-[#FFE600] hover:text-[#1B0F2E]',
+};
+
 /**
- * Primary CTA button for DATARA '27 (Brochure-inspired Acid Yellow / Magenta pop-art block).
+ * Primary pill CTA button for DATARA '27 ("The Ascent, v2").
  */
 export default function PrimaryButton({
   children,
@@ -11,11 +20,12 @@ export default function PrimaryButton({
   type = 'button',
   onClick,
   disabled = false,
+  variant = 'accent',
   className = '',
   ...rest
 }) {
-  const baseClasses =
-    'datara-mono-label inline-flex items-center justify-center gap-2 border-2 border-[#14091E] bg-[#F5E11B] px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-[#14091E] shadow-[4px_4px_0_#14091E] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#E61C7A] hover:text-white active:translate-x-0 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none';
+  const palette = VARIANT_CLASSES[variant] || VARIANT_CLASSES.accent;
+  const baseClasses = `group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border-2 px-6 py-3 text-[15px] sm:text-base font-bold leading-none transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none ${palette}`;
 
   if (to) {
     return (

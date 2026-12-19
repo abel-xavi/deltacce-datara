@@ -165,13 +165,13 @@ export function MainDayGantt({ events }) {
   return (
     <div
       data-reveal
-      className="rounded-[28px] border-[3px] border-[#1B0F2E] bg-[#FFF7E6] p-6 sm:p-10 shadow-[6px_6px_0_#1B0F2E] space-y-6"
+      className="rounded-[24px] bg-[#FFF7E6] p-6 sm:p-10 shadow-[0_18px_40px_-28px_rgba(27,15,46,0.35)] space-y-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h3 className="ascent-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#1B0F2E]">
+        <h3 className="ascent-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#1B0F2E]">
           Main Day, hour by hour
         </h3>
-        <span className="ascent-mono text-xs font-medium uppercase tracking-[0.1em] text-[#5E5270]">
+        <span className="ascent-mono text-xs font-medium uppercase tracking-[0.1em] text-[#54486A]">
           16 Jan 2027 · IST
         </span>
       </div>
@@ -179,29 +179,41 @@ export function MainDayGantt({ events }) {
       <div
         role="img"
         aria-label="Main Day timeline: Department Day and DISHA '27 from 10 AM to 1 PM, Pro Show from 2 PM to 3:30 PM."
-        className="space-y-3"
+        className="relative pb-9"
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 bottom-7"
+          style={{
+            background:
+              'repeating-linear-gradient(to right, rgba(27,15,46,0.09) 0 2px, transparent 2px calc(100% / 5.5))',
+          }}
+        />
+
         {(showDeptDay || showProShow) && (
-          <div className="grid grid-cols-11 gap-2 items-center">
-            {showDeptDay ? (
-              <div className="col-span-6 flex items-center justify-between gap-2 rounded-2xl bg-[#5E1A93] px-4 py-3.5 text-white">
+          <div className="relative h-14 mb-2.5">
+            {showDeptDay && (
+              <div
+                style={{ left: 0, width: '54.55%' }}
+                className="absolute top-0 h-full flex items-center justify-between gap-2 rounded-[14px] bg-[#5E1A93] px-3 sm:px-4 text-white"
+              >
                 <span className="text-xs sm:text-sm font-bold truncate">
                   Department Day
                 </span>
-                <span className="hidden sm:inline ascent-mono text-[11px] text-white/85 shrink-0">
+                <span className="hidden sm:inline ascent-mono text-[12px] text-white/90 shrink-0">
                   10:00 – 13:00
                 </span>
               </div>
-            ) : (
-              <div className="col-span-6" aria-hidden="true" />
             )}
-            <div className="col-span-2 hidden sm:block" aria-hidden="true" />
             {showProShow && (
-              <div className="col-span-5 sm:col-span-3 flex items-center justify-between gap-2 rounded-2xl bg-[#F26D1F] px-4 py-3.5 text-[#1B0F2E]">
+              <div
+                style={{ left: '72.73%', width: '27.27%' }}
+                className="absolute top-0 h-full flex items-center justify-between gap-2 rounded-[14px] bg-[#F26D1F] px-2.5 sm:px-4 text-[#1B0F2E]"
+              >
                 <span className="text-xs sm:text-sm font-bold truncate">
                   Pro Show
                 </span>
-                <span className="hidden md:inline ascent-mono text-[11px] shrink-0">
+                <span className="hidden md:inline ascent-mono text-[12px] shrink-0">
                   14:00 – 15:30
                 </span>
               </div>
@@ -210,25 +222,28 @@ export function MainDayGantt({ events }) {
         )}
 
         {showDisha && (
-          <div className="grid grid-cols-11 gap-2 items-center">
-            <div className="col-span-6 flex items-center justify-between gap-2 rounded-2xl bg-[#E6177C] px-4 py-3 text-white">
+          <div className="relative h-12 mb-2.5">
+            <div
+              style={{ left: 0, width: '54.55%' }}
+              className="absolute top-0 h-full flex items-center justify-between gap-2 rounded-[14px] bg-[#C20F66] px-3 sm:px-4 text-white"
+            >
               <span className="text-xs sm:text-sm font-bold truncate">
                 DISHA ’27 · Women in Excellence
               </span>
-              <span className="hidden sm:inline ascent-mono text-[11px] text-white/90 shrink-0">
+              <span className="hidden sm:inline ascent-mono text-[12px] text-white/90 shrink-0">
                 during Dept. Day
               </span>
             </div>
           </div>
         )}
 
-        <div className="flex justify-between border-t-2 border-[#1B0F2E] pt-2 ascent-mono text-[11.5px] tracking-[0.06em] text-[#5E5270]">
-          <span>10 AM</span>
-          <span className="hidden sm:inline">11</span>
-          <span className="hidden sm:inline">12</span>
-          <span>1 PM</span>
-          <span className="hidden sm:inline">2</span>
-          <span>3:30 PM</span>
+        <div className="relative h-7 border-t-2 border-[#1B0F2E] ascent-mono text-[12px] text-[#54486A]">
+          <span className="absolute left-0 top-2 font-medium">10 AM</span>
+          <span className="hidden sm:inline absolute top-2 -translate-x-1/2" style={{ left: '18.18%' }}>11</span>
+          <span className="hidden sm:inline absolute top-2 -translate-x-1/2" style={{ left: '36.36%' }}>12</span>
+          <span className="absolute top-2 -translate-x-1/2 font-medium" style={{ left: '54.55%' }}>1 PM</span>
+          <span className="hidden sm:inline absolute top-2 -translate-x-1/2" style={{ left: '72.73%' }}>2</span>
+          <span className="absolute right-0 top-2 font-medium">3:30</span>
         </div>
       </div>
     </div>
@@ -262,12 +277,12 @@ export function HacknSkyJourney() {
       </svg>
 
       {/* Day 2 · Rise (Top) */}
-      <div className="relative z-10 lg:ml-10 rounded-[22px] border-2 border-[#1B0F2E] bg-[#FFF7E6] p-5 text-[#1B0F2E] shadow-[0_18px_36px_-22px_rgba(27,15,46,0.55),4px_4px_0_#1B0F2E]">
-        <p className="ascent-eyebrow text-[11px] text-[#5E1A93]">Day 2 · Rise</p>
-        <h3 className="mt-2 text-lg sm:text-xl font-extrabold leading-tight">
+      <div className="relative z-10 lg:ml-7 rounded-[20px] bg-[#FFF7E6] p-5 text-[#1B0F2E] shadow-[0_18px_36px_-22px_rgba(27,15,46,0.55)]">
+        <p className="ascent-eyebrow text-[12px] text-[#5E1A93]">Day 2 · Rise</p>
+        <h3 className="ascent-display mt-2 text-lg sm:text-xl font-extrabold leading-tight">
           Sky Storm, Chalakudy
         </h3>
-        <p className="mt-1.5 text-sm leading-snug text-[#5E5270]">
+        <p className="mt-1.5 text-[15px] leading-snug text-[#54486A]">
           Finalists ride the cable car, present to the jury, and close with the valedictory and prizes at 4 PM.
         </p>
       </div>
@@ -280,12 +295,12 @@ export function HacknSkyJourney() {
       </div>
 
       {/* Day 1 · Build (Bottom) */}
-      <div className="relative z-10 rounded-[22px] border-2 border-[#1B0F2E] bg-[#FFF7E6] p-5 text-[#1B0F2E] shadow-[0_18px_36px_-22px_rgba(27,15,46,0.55),4px_4px_0_#1B0F2E]">
-        <p className="ascent-eyebrow text-[11px] text-[#E6177C]">Day 1 · Build</p>
-        <h3 className="mt-2 text-lg sm:text-xl font-extrabold leading-tight">
+      <div className="relative z-10 rounded-[20px] bg-[#FFF7E6] p-5 text-[#1B0F2E] shadow-[0_18px_36px_-22px_rgba(27,15,46,0.55)]">
+        <p className="ascent-eyebrow text-[12px] text-[#C20F66]">Day 1 · Build</p>
+        <h3 className="ascent-display mt-2 text-lg sm:text-xl font-extrabold leading-tight">
           RiverEdge Resort, Athirapilly
         </h3>
-        <p className="mt-1.5 text-sm leading-snug text-[#5E5270]">
+        <p className="mt-1.5 text-[15px] leading-snug text-[#54486A]">
           Inauguration at 3 PM, hacking from 4 PM, then mentoring and checkpoint reviews through the night.
         </p>
       </div>

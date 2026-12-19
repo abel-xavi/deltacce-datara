@@ -7,7 +7,7 @@ export default function DataraGallery() {
   return (
     <DataraLayout>
       <DataraPageHeader
-        variant="teal"
+        tone="teal"
         eyebrow="Media"
         title="Gallery"
         subtitle="Approved photographs and highlights from DATARA '27."

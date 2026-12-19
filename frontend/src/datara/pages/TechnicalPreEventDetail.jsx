@@ -75,7 +75,7 @@ function CompetitionDetailBody({ competition }) {
       <div>
         <Link
           to="/datara/events/pre-events"
-          className="datara-mono-label inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#5B1E84] hover:text-[#E61C7A]"
+          className="ascent-mono inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-[#5E1A93] hover:text-[#C20F66]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to Technical Pre-Events
@@ -85,11 +85,11 @@ function CompetitionDetailBody({ competition }) {
       {/* A. Hero */}
       <header className="space-y-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="datara-mono-label inline-block border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#14091E]">
+          <span className="ascent-mono inline-block rounded-full bg-[#C20F66] px-3.5 py-1 text-xs font-medium uppercase tracking-[0.12em] text-white">
             {competition.competitionType || 'Technical Pre-Event'}
           </span>
           {(competition.dateDisplay || competition.timeDisplay) && (
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+            <span className="ascent-mono text-xs font-medium uppercase tracking-wider text-[#54486A]">
               {[competition.dateDisplay, competition.timeDisplay].filter(Boolean).join(' · ')}
             </span>
           )}

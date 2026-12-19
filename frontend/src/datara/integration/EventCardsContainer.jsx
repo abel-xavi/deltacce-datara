@@ -26,8 +26,15 @@ export default function EventCardsContainer({
   emptyTitle = 'Events To Be Announced',
   emptyDescription = 'Published event details will appear here once announced by the organisers.',
   renderAfterCards = null,
+  onEventsLoaded = null,
 }) {
   const { events, status, reload } = useEvents();
+
+  React.useEffect(() => {
+    if (status === 'ready' && typeof onEventsLoaded === 'function') {
+      onEventsLoaded(events);
+    }
+  }, [status, events, onEventsLoaded]);
 
   const visibleCards = useMemo(() => {
     const eligible = featuredOnly ? filterFeaturedEvents(events) : events;
@@ -76,11 +83,13 @@ export default function EventCardsContainer({
 
   return (
     <>
-      {visibleCards.map((card) => (
-        <EventCard key={card.id} event={card} />
+      {visibleCards.map((card, index) => (
+        <EventCard key={card.id} event={card} index={index} />
       ))}
       {typeof renderAfterCards === 'function' && (
-        <div className="w-full basis-full mt-8">{renderAfterCards(events)}</div>
+        <div className="col-span-full w-full basis-full mt-8">
+          {renderAfterCards(events)}
+        </div>
       )}
     </>
   );

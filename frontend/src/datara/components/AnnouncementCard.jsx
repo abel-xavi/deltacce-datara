@@ -3,42 +3,45 @@ import { Pin } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 
 /**
- * Reusable AnnouncementCard.
+ * Reusable Ascent v2 AnnouncementCard ("The Ascent, v2" .notice style).
  */
 export default function AnnouncementCard({ item }) {
   if (!item) return null;
 
   return (
     <article
-      className={`rounded-2xl border p-5 transition-all duration-200 ${
+      className={`rounded-[24px] border-2 border-[#1B0F2E] p-6 sm:p-7 transition-colors duration-200 ${
         item.pinned
-          ? 'border-[#D81B81]/40 bg-[#EAE5F0]/55 shadow-sm'
-          : 'border-[#48116D]/15 bg-white hover:border-[#48116D]/30'
+          ? 'bg-[#FFF7E6] hover:bg-[#FBEBC8]'
+          : 'bg-white hover:bg-[#FBEBC8]'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex flex-wrap items-center gap-2">
           {item.pinned && <StatusBadge status="Pinned" />}
           {item.category && (
-            <span className="rounded-full bg-[#48116D]/10 px-2.5 py-0.5 text-xs font-semibold text-[#48116D]">
+            <span className="ascent-mono rounded-full border-[1.5px] border-[#1B0F2E] px-3 py-0.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#1B0F2E]">
               {item.category}
             </span>
           )}
         </div>
         {item.publishedAt && (
-          <time dateTime={item.publishedAt} className="text-xs font-medium text-[#171717]/60">
+          <time
+            dateTime={item.publishedAt}
+            className="ascent-mono text-[12px] uppercase tracking-[0.08em] text-[#54486A]"
+          >
             {item.publishedAt}
           </time>
         )}
       </div>
 
-      <h3 className="datara-heading text-lg font-bold text-[#171717] flex items-center gap-2">
-        {item.pinned && <Pin className="h-4 w-4 text-[#D81B81] shrink-0" aria-hidden="true" />}
-        {item.title}
+      <h3 className="ascent-display text-xl sm:text-2xl font-extrabold leading-tight tracking-[-0.015em] text-[#1B0F2E] flex items-center gap-2">
+        {item.pinned && <Pin className="h-4 w-4 text-[#C20F66] shrink-0" aria-hidden="true" />}
+        <span>{item.title}</span>
       </h3>
 
       {item.summary && (
-        <p className="mt-2 text-sm leading-relaxed text-[#171717]/75">{item.summary}</p>
+        <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#54486A]">{item.summary}</p>
       )}
     </article>
   );

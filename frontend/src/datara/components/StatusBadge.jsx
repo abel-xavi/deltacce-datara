@@ -1,27 +1,29 @@
 import React from 'react';
 
 const STATUS_STYLES = {
-  Upcoming: 'bg-[#F5E11B] text-[#14091E] border-[#14091E]',
-  Live: 'bg-[#9AC21E] text-[#14091E] border-[#14091E]',
-  Completed: 'bg-white/80 text-[#574864] border-[#14091E]',
-  TBD: 'bg-[#F26D1F] text-white border-[#14091E]',
-  'To Be Announced': 'bg-[#F26D1F] text-white border-[#14091E]',
-  Pinned: 'bg-[#E61C7A] text-white border-[#14091E]',
-  'Main Day': 'bg-[#E61C7A] text-white border-[#14091E]',
-  Flagship: 'bg-[#5B1E84] text-[#F5E11B] border-[#14091E]',
+  Upcoming: 'bg-[#FFF7E6] text-[#1B0F2E] border-[#1B0F2E]',
+  Live: 'bg-[#A4E22B] text-[#1B0F2E] border-[#1B0F2E]',
+  'Under way': 'bg-[#A4E22B] text-[#1B0F2E] border-[#1B0F2E]',
+  Completed: 'bg-[#1B0F2E] text-[#FFF7E6] border-[#1B0F2E]',
+  Done: 'bg-[#1B0F2E] text-[#FFF7E6] border-[#1B0F2E]',
+  TBD: 'bg-[#F26D1F] text-[#1B0F2E] border-[#F26D1F]',
+  'To Be Announced': 'bg-[#F26D1F] text-[#1B0F2E] border-[#F26D1F]',
+  Pinned: 'bg-[#C20F66] text-white border-[#C20F66]',
+  'Main Day': 'bg-[#C20F66] text-white border-[#C20F66]',
+  Flagship: 'bg-[#6F7A0C] text-white border-[#6F7A0C]',
 };
 
 /**
- * Brochure-style status tag.
+ * Ascent v2 pill status tag.
  */
 export default function StatusBadge({ status = 'Upcoming', className = '' }) {
   const style = STATUS_STYLES[status] || STATUS_STYLES.Upcoming;
   return (
     <span
-      className={`datara-mono-label inline-flex items-center gap-1.5 border-2 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${style} ${className}`}
+      className={`ascent-mono inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-3 py-1 text-[11.5px] font-medium uppercase tracking-[0.1em] ${style} ${className}`}
     >
-      {status === 'Live' && (
-        <span className="h-2 w-2 rounded-full bg-[#14091E] animate-pulse" aria-hidden="true" />
+      {(status === 'Live' || status === 'Under way') && (
+        <span className="h-2 w-2 rounded-full bg-[#1B0F2E] animate-pulse" aria-hidden="true" />
       )}
       {status}
     </span>

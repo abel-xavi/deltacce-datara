@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Brochure-styled Countdown display component.
+ * Ascent v2 dark clock Countdown component.
  * Props contract: { parts: { days, hours, minutes, seconds }, phase: 'before' | 'during' | 'after' }
  */
 export default function Countdown({
@@ -10,25 +10,21 @@ export default function Countdown({
 }) {
   if (phase === 'during') {
     return (
-      <div
-        role="status"
-        className="inline-flex items-center gap-3 border-2 border-[#14091E] bg-[#9AC21E] px-6 py-4 text-[#14091E] shadow-[5px_5px_0_#14091E]"
-      >
-        <span className="h-3 w-3 rounded-full bg-[#E61C7A] animate-pulse" aria-hidden="true" />
-        <span className="datara-display text-lg font-extrabold tracking-wide uppercase">
-          DATARA ’27 Main Day is Live Now!
-        </span>
+      <div role="status" className="mt-3 rounded-2xl bg-[#2C1D47] px-4 py-4">
+        <div className="flex items-center gap-3">
+          <span className="h-3 w-3 shrink-0 rounded-full bg-[#A4E22B] animate-pulse" aria-hidden="true" />
+          <span className="ascent-display text-lg sm:text-xl font-extrabold leading-tight text-[#FFE600]">
+            DATARA ’27 Main Day is Live Now!
+          </span>
+        </div>
       </div>
     );
   }
 
   if (phase === 'after') {
     return (
-      <div
-        role="status"
-        className="inline-flex items-center gap-3 border-2 border-[#14091E] bg-white px-6 py-4 text-[#14091E] shadow-[5px_5px_0_#14091E]"
-      >
-        <span className="datara-display text-base font-bold">
+      <div role="status" className="mt-3 rounded-2xl bg-[#2C1D47] px-4 py-4">
+        <span className="ascent-display block text-base sm:text-lg font-extrabold leading-tight text-[#FFE600]">
           DATARA ’27 Main Day has concluded. Thank you for being part of it.
         </span>
       </div>
@@ -43,18 +39,26 @@ export default function Countdown({
   ];
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" aria-label="Countdown to Main Day">
-      {units.map((unit) => (
+    <div
+      className="mt-3 grid grid-cols-4 gap-2"
+      aria-label="Countdown to Main Day"
+      role="timer"
+    >
+      {units.map((unit, idx) => (
         <div
           key={unit.label}
-          className="border-2 border-[#14091E] bg-white px-4 py-4 text-center shadow-[4px_4px_0_#14091E]"
+          className="rounded-[14px] bg-[#2C1D47] px-1.5 py-3 text-center"
         >
-          <div className="datara-display text-3xl sm:text-4xl font-extrabold text-[#5B1E84] tabular-nums">
+          <b
+            className={`ascent-display block text-[1.75rem] min-[420px]:text-[2.1rem] sm:text-[2.6rem] font-extrabold leading-none tabular-nums tracking-[-0.03em] ${
+              idx === 0 ? 'text-[#FFE600]' : 'text-[#FFF7E6]'
+            }`}
+          >
             {String(unit.value ?? 0).padStart(2, '0')}
-          </div>
-          <div className="datara-mono-label mt-1 text-xs font-extrabold uppercase tracking-widest text-[#E61C7A]">
+          </b>
+          <span className="ascent-mono mt-1.5 block text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.11em] text-[#A4E22B]">
             {unit.label}
-          </div>
+          </span>
         </div>
       ))}
     </div>

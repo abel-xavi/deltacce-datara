@@ -116,12 +116,12 @@ export default function DataraEventDetail({ forcedSlug = null }) {
 
         <header className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="datara-mono-label inline-block border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#14091E]">
+            <span className="ascent-mono inline-block rounded-full bg-[#C20F66] px-3.5 py-1 text-xs font-medium uppercase tracking-[0.12em] text-white">
               {categoryLabel}
             </span>
             <EventStatusBadge slug={liveEvent.slug} />
             {(dateLabel !== 'TBD' || timeLabel) && (
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+              <span className="ascent-mono text-xs font-medium uppercase tracking-wider text-[#54486A]">
                 {[dateLabel !== 'TBD' ? dateLabel : null, timeLabel].filter(Boolean).join(' · ')}
               </span>
             )}
@@ -132,47 +132,45 @@ export default function DataraEventDetail({ forcedSlug = null }) {
           <EventHeroBanner event={liveEvent} title={liveEvent.title} />
 
         {slug === 'hacknsky' && (
-          <div className="rounded-[36px] border-[3px] border-[#1B0F2E] bg-[#A4E22B] p-6 sm:p-10 shadow-[8px_8px_0_#1B0F2E]">
+          <div className="rounded-[36px] bg-[#A4E22B] p-6 sm:p-10 lg:p-12">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-5">
                 <p className="ascent-eyebrow text-[#1B0F2E]">
                   Flagship · {HACKNSKY_INFO.dates}
                 </p>
-                <h2 className="ascent-display text-4xl sm:text-6xl font-extrabold leading-[0.86] tracking-tight text-[#1B0F2E]">
+                <h2 className="ascent-display--condensed text-5xl sm:text-6xl font-extrabold leading-[0.86] tracking-[-0.04em] text-[#1B0F2E]">
                   HACK<em className="not-italic text-[#5E1A93]">n</em>SKY
                 </h2>
                 <p className="text-lg sm:text-xl font-bold text-[#1B0F2E]">
                   {HACKNSKY_INFO.tagline}
                 </p>
-                <p className="text-sm sm:text-base text-[#1B0F2E]/90">
-                  A national-level overnight destination hackathon. Teams of two build through the
-                  night at a forest resort, then the top ten ride a cable car to present their work
-                  at the summit.
+                <p className="text-[15.5px] leading-relaxed text-[#1B0F2E]/90">
+                  {HACKNSKY_INFO.description}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
-                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">₹50,000</b>
-                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Prize pool</span>
+                    <b className="ascent-display--condensed block text-xl font-extrabold text-[#FFE600]">₹50,000</b>
+                    <span className="ascent-mono mt-1 block text-[11px] uppercase tracking-wider text-[#E3D9F2]">Prize pool</span>
                   </div>
                   <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
-                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">20</b>
-                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Teams</span>
+                    <b className="ascent-display--condensed block text-xl font-extrabold text-[#FFE600]">20</b>
+                    <span className="ascent-mono mt-1 block text-[11px] uppercase tracking-wider text-[#E3D9F2]">Teams</span>
                   </div>
                   <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
-                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">2</b>
-                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Destinations</span>
+                    <b className="ascent-display--condensed block text-xl font-extrabold text-[#FFE600]">2</b>
+                    <span className="ascent-mono mt-1 block text-[11px] uppercase tracking-wider text-[#E3D9F2]">Destinations</span>
                   </div>
                   <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
-                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">10</b>
-                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Finalists</span>
+                    <b className="ascent-display--condensed block text-xl font-extrabold text-[#FFE600]">10</b>
+                    <span className="ascent-mono mt-1 block text-[11px] uppercase tracking-wider text-[#E3D9F2]">Finalists</span>
                   </div>
                 </div>
-                <p className="ascent-mono text-xs uppercase tracking-[0.06em] text-[#1B0F2E]">
-                  <b className="mr-2 rounded bg-[#1B0F2E] px-2 py-0.5 font-medium text-[#A4E22B]">
-                    Registration
-                  </b>
-                  Opens 16 Dec · closes 2 Jan (Christ College, Luma) and 10 Jan (other colleges, Unstop)
-                </p>
+                <div className="rounded-[18px] bg-white/55 p-4 text-[14.5px] text-[#1B0F2E]">
+                  <span className="ascent-mono mr-2 rounded-full bg-[#1B0F2E] px-2.5 py-0.5 text-[11px] font-medium uppercase text-[#A4E22B]">
+                    Venues
+                  </span>
+                  <span>Day 1: RiverEdge Resort, Athirapilly · Day 2: Sky Storm, Chalakudy</span>
+                </div>
               </div>
               <div className="lg:col-span-5">
                 <HacknSkyJourney />
@@ -188,13 +186,13 @@ export default function DataraEventDetail({ forcedSlug = null }) {
             return (
               <div
                 key={item.label}
-                className="rounded-2xl border border-[#48116D]/15 bg-white p-5"
+                className="datara-card bg-white p-5"
               >
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
-                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <div className="ascent-mono flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#5E1A93]">
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-[#C20F66]" aria-hidden="true" />
                   <span>{item.label}</span>
                 </div>
-                <div className="mt-1 font-semibold text-[#171717] break-words">
+                <div className="ascent-display mt-1.5 font-extrabold text-[#1B0F2E] break-words">
                   {item.value}
                 </div>
               </div>
