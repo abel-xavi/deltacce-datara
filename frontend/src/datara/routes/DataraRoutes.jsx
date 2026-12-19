@@ -53,6 +53,7 @@ export default function DataraRoutes() {
       <Route path="events/women-in-excellence" element={<WomenInExcellence />} />
       <Route path="events/proshow" element={<ProShow />} />
       <Route path="events/pre-events" element={<TechnicalPreEvents />} />
+      <Route path="hacknsky" element={<DataraEventDetail forcedSlug="hacknsky" />} />
       <Route path="events/technical-pre-events/:slug" element={<TechnicalPreEventDetail />} />
       <Route path="events/:eventSlug/:itemSlug" element={<BuilderCardDetail />} />
       <Route path="events/:slug" element={<DataraEventDetail />} />

@@ -105,21 +105,27 @@ function TechnicalPreEventsContent({ liveEvent }) {
 
   return (
     <DataraLayout>
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-10">
-        <SectionHeading
-          as="h1"
-          eyebrow="15 December 2026 onwards"
-          title="Technical Pre-events"
-          subtitle={
-            liveEvent.description ||
-            "Technical competitions, collaborative challenges and innovation-driven pre-events leading up to DATARA '27 Main Day."
-          }
-        />
+      <section className="border-b-[3px] border-[#1B0F2E] bg-[#087A93] text-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+          <SectionHeading
+            as="h1"
+            dark
+            eyebrow="15 December 2026 onwards"
+            title="Technical Pre-events"
+            subtitle={
+              liveEvent.description ||
+              "Technical competitions, collaborative challenges and innovation-driven pre-events leading up to DATARA '27 Main Day."
+            }
+          />
 
-        <EventHeroBanner
-          event={liveEvent}
-          title={liveEvent.title || 'Technical Pre-Events'}
-        />
+          <EventHeroBanner
+            event={liveEvent}
+            title={liveEvent.title || 'Technical Pre-Events'}
+          />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16 space-y-10">
 
         <div className="space-y-6">
           {status === 'loading' ? (

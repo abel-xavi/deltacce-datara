@@ -190,42 +190,48 @@ function ProShowContent({ liveEvent }) {
 
   return (
     <DataraLayout>
-      <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-12">
-        <header className="space-y-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <EventStatusBadge slug="proshow" />
-            {headerMetaParts.length > 0 && (
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D81B81]">
-                {headerMetaParts.join(' · ')}
-              </span>
-            )}
-          </div>
+      <section className="border-b-[3px] border-[#1B0F2E] bg-[#F26D1F] text-[#1B0F2E]">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+          <header className="space-y-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <EventStatusBadge slug="proshow" />
+              {headerMetaParts.length > 0 && (
+                <span className="ascent-mono rounded-full border-2 border-[#1B0F2E] bg-[#FFF7E6] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1B0F2E]">
+                  {headerMetaParts.join(' · ')}
+                </span>
+              )}
+            </div>
 
-          <SectionHeading as="h1" title={title} subtitle={heroSubtitle} />
+            <SectionHeading as="h1" title={title} subtitle={heroSubtitle} />
 
-          <EventHeroBanner event={liveEvent} title={title} />
+            <EventHeroBanner event={liveEvent} title={title} />
+          </header>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
-                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 py-14 sm:py-16 space-y-12">
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="rounded-[24px] border-2 border-[#1B0F2E] bg-white p-6 shadow-[4px_4px_0_#1B0F2E]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
+                <Calendar className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
                 <span>Date</span>
               </div>
-              <div className="mt-1 font-semibold text-[#171717]">{dateDisplay}</div>
+              <div className="ascent-display mt-2 text-lg font-extrabold text-[#1B0F2E]">{dateDisplay}</div>
             </div>
-            <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="rounded-[24px] border-2 border-[#1B0F2E] bg-white p-6 shadow-[4px_4px_0_#1B0F2E]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
+                <Clock className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
                 <span>Time</span>
               </div>
-              <div className="mt-1 font-semibold text-[#171717]">{timeDisplay}</div>
+              <div className="ascent-display mt-2 text-lg font-extrabold text-[#1B0F2E]">{timeDisplay}</div>
             </div>
-            <div className="rounded-2xl border border-[#48116D]/15 bg-white p-5">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48116D]">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="rounded-[24px] border-2 border-[#1B0F2E] bg-white p-6 shadow-[4px_4px_0_#1B0F2E]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5E1A93]">
+                <MapPin className="h-3.5 w-3.5 text-[#E6177C]" aria-hidden="true" />
                 <span>Venue</span>
               </div>
-              <div className="mt-1 font-semibold text-[#171717]">{venueDisplay}</div>
+              <div className="ascent-display mt-2 text-lg font-extrabold text-[#1B0F2E]">{venueDisplay}</div>
             </div>
           </div>
 
@@ -242,7 +248,7 @@ function ProShowContent({ liveEvent }) {
               </PrimaryButton>
             )}
           </div>
-        </header>
+        </div>
 
         {(fullDescription || liveEvent.additional_details) && (
           <section aria-labelledby="proshow-about-heading" className="datara-card bg-white p-6 sm:p-8 space-y-5">

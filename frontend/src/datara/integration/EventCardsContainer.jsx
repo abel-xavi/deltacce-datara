@@ -25,6 +25,7 @@ export default function EventCardsContainer({
   featuredOnly = false,
   emptyTitle = 'Events To Be Announced',
   emptyDescription = 'Published event details will appear here once announced by the organisers.',
+  renderAfterCards = null,
 }) {
   const { events, status, reload } = useEvents();
 
@@ -73,5 +74,14 @@ export default function EventCardsContainer({
     );
   }
 
-  return visibleCards.map((card) => <EventCard key={card.id} event={card} />);
+  return (
+    <>
+      {visibleCards.map((card) => (
+        <EventCard key={card.id} event={card} />
+      ))}
+      {typeof renderAfterCards === 'function' && (
+        <div className="w-full basis-full mt-8">{renderAfterCards(events)}</div>
+      )}
+    </>
+  );
 }

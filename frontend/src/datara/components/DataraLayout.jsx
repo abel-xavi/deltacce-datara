@@ -21,9 +21,9 @@ export default function DataraLayout({ children }) {
   }, []);
 
   return (
-    <div className="datara-root min-h-screen flex flex-col">
+    <div className="datara-root min-h-screen flex flex-col bg-[#FFF7E6] text-[#1B0F2E]">
       <DataraNavbar />
-      <main className="flex-1 min-w-0 w-full">{children}</main>
+      <main className="flex-1">{children}</main>
       <DataraFooter />
     </div>
   );

@@ -15,27 +15,27 @@ function WomenInExcellenceContent({ liveEvent }) {
 
   return (
     <DataraLayout>
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 space-y-12">
-        {/* 1. Hero */}
-        <section aria-label="Hero" className="space-y-6">
+      {/* 1. Ascent Magenta Hero Band */}
+      <section aria-label="Hero" className="border-b-[3px] border-[#1B0F2E] bg-[#E6177C] text-white">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="datara-mono-label inline-block border-2 border-[#14091E] bg-[#E61C7A] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-white shadow-[3px_3px_0_#14091E]">
+            <span className="datara-mono-label inline-block border-2 border-[#1B0F2E] bg-[#FFE600] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-[#1B0F2E] shadow-[3px_3px_0_#1B0F2E]">
               A Flagship Event of DATARA ’27
             </span>
             <EventStatusBadge slug="women-in-excellence" />
           </div>
 
           <div className="space-y-3 max-w-3xl">
-            <h1 className="datara-display text-3xl min-[400px]:text-4xl sm:text-5xl font-extrabold tracking-tight text-[#14091E]">
+            <h1 className="ascent-display text-4xl min-[400px]:text-5xl sm:text-6xl font-extrabold uppercase tracking-tight text-white">
               DISHA ’27
-              <span className="mt-1.5 block text-2xl sm:text-3xl text-[#5B1E84]">
+              <span className="mt-1.5 block text-2xl sm:text-3xl text-[#FFE600]">
                 Women in Excellence
               </span>
             </h1>
-            <p className="text-base sm:text-lg font-medium text-[#574864]">
+            <p className="text-base sm:text-lg font-medium text-white/95">
               Celebrating Excellence. Honouring Leadership. Inspiring Generations.
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold uppercase tracking-wider text-[#D81B81]">
+            <div className="ascent-mono flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium uppercase tracking-wider text-[#FFE600]">
               <span>16 January 2027 | 10:00 AM onwards</span>
               <span>Christ College of Engineering (Autonomous), Irinjalakuda</span>
             </div>
@@ -45,7 +45,10 @@ function WomenInExcellenceContent({ liveEvent }) {
             event={liveEvent}
             title={liveEvent.title || 'DISHA ’27 — Women in Excellence'}
           />
-        </section>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-14 sm:py-16 space-y-12">
 
         {/* 2. About the Event */}
         <section aria-label="About the Event" className="space-y-4">

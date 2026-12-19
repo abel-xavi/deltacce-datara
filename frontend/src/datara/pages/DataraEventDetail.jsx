@@ -7,6 +7,8 @@ import EventHeroBanner from '../components/EventHeroBanner';
 import LoadingState from '../components/LoadingState';
 import PrimaryButton from '../components/PrimaryButton';
 import SectionHeading from '../components/SectionHeading';
+import { HacknSkyJourney } from '../components/AscentIllustrations';
+import { HACKNSKY_INFO } from '../data/events';
 import DataraNotFound from './DataraNotFound';
 import BuilderPageRenderer from '../builder/renderer/BuilderPageRenderer';
 import { useBuilderPage, useEvents } from '../hooks/useDataraData';
@@ -23,8 +25,9 @@ import {
  * Unknown, draft, unpublished, archived, or future-scheduled slugs resolve to
  * `DataraNotFound` without leaking hidden records.
  */
-export default function DataraEventDetail() {
-  const { slug } = useParams();
+export default function DataraEventDetail({ forcedSlug = null }) {
+  const params = useParams();
+  const slug = forcedSlug || params.slug;
   const { events, status, reload } = useEvents();
   const {
     builderPage,
@@ -127,6 +130,56 @@ export default function DataraEventDetail() {
           <SectionHeading as="h1" title={liveEvent.title} subtitle={headerSubtitle} />
 
           <EventHeroBanner event={liveEvent} title={liveEvent.title} />
+
+        {slug === 'hacknsky' && (
+          <div className="rounded-[36px] border-[3px] border-[#1B0F2E] bg-[#A4E22B] p-6 sm:p-10 shadow-[8px_8px_0_#1B0F2E]">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <p className="ascent-eyebrow text-[#1B0F2E]">
+                  Flagship · {HACKNSKY_INFO.dates}
+                </p>
+                <h2 className="ascent-display text-4xl sm:text-6xl font-extrabold leading-[0.86] tracking-tight text-[#1B0F2E]">
+                  HACK<em className="not-italic text-[#5E1A93]">n</em>SKY
+                </h2>
+                <p className="text-lg sm:text-xl font-bold text-[#1B0F2E]">
+                  {HACKNSKY_INFO.tagline}
+                </p>
+                <p className="text-sm sm:text-base text-[#1B0F2E]/90">
+                  A national-level overnight destination hackathon. Teams of two build through the
+                  night at a forest resort, then the top ten ride a cable car to present their work
+                  at the summit.
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
+                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">₹50,000</b>
+                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Prize pool</span>
+                  </div>
+                  <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
+                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">20</b>
+                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Teams</span>
+                  </div>
+                  <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
+                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">2</b>
+                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Destinations</span>
+                  </div>
+                  <div className="rounded-2xl bg-[#1B0F2E] p-3.5 text-[#FFF7E6]">
+                    <b className="ascent-display block text-xl font-extrabold text-[#FFE600]">10</b>
+                    <span className="ascent-mono mt-1 block text-[10px] uppercase tracking-wider text-[#D8CCEA]">Finalists</span>
+                  </div>
+                </div>
+                <p className="ascent-mono text-xs uppercase tracking-[0.06em] text-[#1B0F2E]">
+                  <b className="mr-2 rounded bg-[#1B0F2E] px-2 py-0.5 font-medium text-[#A4E22B]">
+                    Registration
+                  </b>
+                  Opens 16 Dec · closes 2 Jan (Christ College, Luma) and 10 Jan (other colleges, Unstop)
+                </p>
+              </div>
+              <div className="lg:col-span-5">
+                <HacknSkyJourney />
+              </div>
+            </div>
+          </div>
+        )}
         </header>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
